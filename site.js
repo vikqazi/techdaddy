@@ -53,6 +53,14 @@ const BUILDS = [
     link: "https://techdaddyhq.com/electric/", linkText: "Open (password)", locked: true
   },
   {
+    title: "3D Home Renderings", icon: "🏠", hue: ["#1f6f8b", "#6b705c"],
+    status: "live", cat: "Dad life",
+    blurb: "Our house and the attic we want to finish, modeled in 3D from tape measurements so we can try layouts before anyone swings a hammer. Password-protected — it's a family thing.",
+    points: ["Whole-house model with roofs and siding you can switch off", "Attic floor plan drawn to scale", "Five furniture layouts plus an architect's concept", "Encrypted page — the password decrypts it in your browser"],
+    tags: ["3D", "Renovation", "Encrypted"],
+    link: "https://techdaddyhq.com/house/", linkText: "Open (password)", locked: true
+  },
+  {
     title: "HotSpots", icon: "📍", hue: ["#7a2fd0", "#d02f8a"],
     status: "building", cat: "Apps",
     blurb: "A nightlife app that shows where the energy is right now — anonymous check-ins, no stalking.",
