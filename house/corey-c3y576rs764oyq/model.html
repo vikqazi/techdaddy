@@ -41,6 +41,10 @@ h1 { font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -.01e
 .walk-acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 .walkbar button { min-height: 44px; padding: 10px 13px; font-size: 14px; }
 #look-exit { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.walk-zoom { display: inline-flex; gap: 0; }
+.walk-zoom button { min-width: 44px; font-size: 22px; font-weight: 700; line-height: 1; padding: 6px 12px; }
+.walk-zoom button:first-child { border-radius: 6px 0 0 6px; } .walk-zoom button:last-child { border-radius: 0 6px 6px 0; margin-left: -1px; }
+@media (min-width: 760px) { .walk-zoom button { min-width: 56px; font-size: 26px; } .walk-zoom button:first-child { border-radius: 10px 0 0 10px; } .walk-zoom button:last-child { border-radius: 0 10px 10px 0; } }
 #walk-jump { background: var(--accent); color: var(--panel); border-color: var(--accent); font-weight: 700; animation: walkpulse 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { #walk-jump { animation: none; } }
 @media (min-width: 760px) {
@@ -268,7 +272,7 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
     <div class="grip" id="grip" role="separator" aria-orientation="vertical" aria-label="Width of the controls column" aria-valuemin="200" aria-valuemax="980" tabindex="0" title="Drag to make this column wider or narrower. Double-click to reset."></div>
     <div class="stagecol">
       <div class="stage"><canvas id="c" aria-label="3D model of the house"></canvas><p id="nogl" hidden>This device could not start 3D graphics, so the model cannot be shown here.</p>
-        <div class="walkbar" id="lookbar" hidden><span class="walk-where"><small>You are in</small><strong id="look-name"></strong></span><span class="walk-acts"><select id="walk-lay" aria-label="Furniture layout" hidden></select><button type="button" id="walk-jump" hidden></button><button type="button" id="look-exit">Leave 3D</button></span></div>
+        <div class="walkbar" id="lookbar" hidden><span class="walk-where"><small>You are in</small><strong id="look-name"></strong></span><span class="walk-acts"><select id="walk-lay" aria-label="Furniture layout" hidden></select><button type="button" id="walk-jump" hidden></button><span class="walk-zoom" role="group" aria-label="Zoom"><button type="button" id="walk-zout" aria-label="Zoom out, wider view" title="Zoom out (wider view)">−</button><button type="button" id="walk-zin" aria-label="Zoom in" title="Zoom in">+</button></span><button type="button" id="look-exit">Leave 3D</button></span></div>
         <div class="walk-tip" id="walk-tip" hidden>Drag to look around. Tap a ring on the floor to walk there.</div></div>
       <p class="hint" id="stage-hint">Drag to rotate, scroll or pinch to zoom, right-drag or two fingers to pan. Press “▶ Walk through in 3D” under the title to walk through the house, or turn the roofs off to look in from above.</p>
     </div>
@@ -289,7 +293,7 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
   <section id="walk">
     <h2>The 3D walk-through: what you can do and what is assumed</h2>
     <ul class="parts">
-      <li><strong>How to use it</strong><span>Press “▶ Walk through in 3D” under the page title. You start in the hall near the entry, looking toward the living room. Drag with one finger or the mouse to look around. White rings on the floor mark the places you can stand; tap or click one and you glide to it. A ring further off, through a doorway, works too: you walk there by the shortest way round. The box at the top left says which room you are in. “Leave 3D”, the walk button again, or the Esc key takes you back to the outside view you came from. On a keyboard the left and right arrows turn you and the up arrow steps to the ring ahead.</span><span class="src">If your device is set to reduce motion, you jump from ring to ring instead of gliding.</span></li>
+      <li><strong>How to use it</strong><span>Press “▶ Walk through in 3D” under the page title. You start in the hall near the entry, looking toward the living room. Drag with one finger or the mouse to look around. The view is wide, like a panorama. To zoom, use the mouse wheel, pinch with two fingers, press the − and + buttons at the top of the view, or press the − and + keys. − widens the view further; + zooms in to look closer. White rings on the floor mark the places you can stand; tap or click one and you glide to it. A ring further off, through a doorway, works too: you walk there by the shortest way round. The box at the top left says which room you are in. “Leave 3D”, the walk button again, or the Esc key takes you back to the outside view you came from. On a keyboard the left and right arrows turn you and the up arrow steps to the ring ahead.</span><span class="src">If your device is set to reduce motion, you jump from ring to ring instead of gliding.</span></li>
       <li><strong>Where the rings are</strong><span>About every 3 to 4 ft, wherever a person could stand: there has to be floor, nothing in the way from shin to head height, and about 6 in to spare from walls, cabinets, fixtures and railings. Your eye is 5 ft 2 in above the floor. The rings are worked out from the model as it is drawn at that moment, so when a layer or an addition idea changes, they follow.</span><span class="src">Every named room on both levels can be reached on foot; that is checked each time the model changes.</span></li>
       <li><strong>Doors</strong><span>Inside doors with one leaf are taken off their openings while you walk, so you can pass, and put back when you leave. Closet doors (the double ones) stay shut, and so does every outside door and the garage door, so the walk stays indoors: decks and the yard are for the outside view.</span><span class="src">A choice of mine. The other way would be to draw each door swung open; say if you would rather have that.</span></li>
       <li><strong>Stairs and the addition</strong><span>Between the main floor and the lower level you follow the stairs: tap the ring on the landing, then the next one. You are turned to face the way on. To go up into the addition, press “Walk up to the addition” at the top of the view, from anywhere on the main floor or the lower level: you walk to the hall and up the second-story stairs, and arrive facing into the addition’s room. “Walk down to the hall” brings you back. If no addition is showing, the button puts your final design on for the walk (Addition −2 ft with its windows and door) and the stairs up to it; both go off again when you leave 3D. If you already have another addition switched on, you walk up into that one instead. You can also tap the rings on the stairs one by one, as on the stairs down.</span><span class="src">In the addition you can stand only where there is about 5 ft 7 in of headroom, so the rings stop short of the low sides under a sloped roof.</span></li>
@@ -2123,7 +2127,7 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
     var c = WK.cur, fx = -Math.sin(yaw) * sign, fz = -Math.cos(yaw) * sign, best = null, bs = 0.5; if (!c) return null;
     c.nb.forEach(function (e) { var p = e.path[Math.min(1, e.path.length - 1)], dx = (e.path.length > 2 ? p[0] : e.to.x) - c.x, dz = (e.path.length > 2 ? p[2] : e.to.z) - c.z, l = Math.hypot(dx, dz) || 1, sc = (dx * fx + dz * fz) / l; if (sc > bs) { bs = sc; best = e.to; } }); return best;
   }
-  function wkFov() { var f = 2 * Math.atan(Math.tan(46 * Math.PI / 180) / camera.aspect) * 180 / Math.PI; f = Math.max(54, Math.min(78, f)); if (Math.abs(camera.fov - f) > 0.1) { camera.fov = f; camera.updateProjectionMatrix(); } }
+  function wkFov() { var f = 2 * Math.atan(Math.tan(54 * Math.PI / 180) / camera.aspect) * 180 / Math.PI; f = Math.max(62, Math.min(96, f)); f = 2 * Math.atan(Math.tan(f * Math.PI / 360) / (WK.z || 1)) * 180 / Math.PI; f = Math.max(18, Math.min(118, f)); if (Math.abs(camera.fov - f) > 0.1) { camera.fov = f; camera.updateProjectionMatrix(); } }
   (function tick() { requestAnimationFrame(tick); if (!look) return; wkSync(); if (!WK.spots.length) { exitLook(); return; } if (!WK.cur) wkPlace(WK.forced.start || WK.spots[0]); wkFov();
     var g = WK.glide; if (!g) return; var t = Math.min(1, (performance.now() - g.t0) / g.dur), e = t * t * (3 - 2 * t), at = e * g.len, i = 1; while (i < g.cum.length - 1 && g.cum[i] < at) i++;
     var a = g.pts[i - 1], b = g.pts[i], sl = g.cum[i] - g.cum[i - 1], u = sl ? (at - g.cum[i - 1]) / sl : 1; camera.position.set((a[0] + (b[0] - a[0]) * u) * IN, (a[1] + (b[1] - a[1]) * u + EYE) * IN, (a[2] + (b[2] - a[2]) * u) * IN);
@@ -2137,7 +2141,7 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
   function wkStairUp() { if (look && anyAddOn() && !WK.addWas && !state.stairup) wkTurnOn(function () { setLayer('stairup', true); }); WK.addWas = anyAddOn(); }   // with an addition showing, the stairs up to it are part of the walk
   function enterLook(pt) {
     pt = pt || START; var first = !look;
-    if (first) { saved = { pos: camera.position.clone(), tgt: controls.target.clone(), fov: camera.fov }; WK.put = []; }
+    if (first) { saved = { pos: camera.position.clone(), tgt: controls.target.clone(), fov: camera.fov }; WK.put = []; WK.z = 1; }
     look = WK; controls.enabled = false; camera.near = 0.3; camera.updateProjectionMatrix();
     ['main', 'lower', 'roof', 'wd'].forEach(function (k) { if (!state[k]) { setLayer(k, true); WK.put.push(k); } });   // floors, ceilings and doors have to be there to walk; they go back the way they were when you leave
     if (pt.su && !state.stairup) setLayer('stairup', true);
@@ -2154,6 +2158,12 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
     controls.enabled = true; camera.fov = saved.fov; camera.near = 1; camera.updateProjectionMatrix(); camera.position.copy(saved.pos); controls.target.copy(saved.tgt); controls.update();
     WK.put.slice().reverse().forEach(function (k) { if (state[k]) setLayer(k, false); }); WK.put = []; WK.notes.forEach(function (o) { o.visible = true; }); apply(); ui();
   }
+  function wkZoom(m) { WK.z = Math.max(0.75, Math.min(4, (WK.z || 1) * m)); wkFov(); }   // rev 4.56: zoom while walking (wheel, pinch, + and - buttons, + and - keys); above 1 zooms in, below 1 widens past the default
+  var pinch = { p: {}, d: 0 };
+  canvas.addEventListener('wheel', function (e) { if (!look) return; e.preventDefault(); wkZoom(Math.exp(-Math.max(-200, Math.min(200, e.deltaY)) * 0.0016)); }, { passive: false });
+  canvas.addEventListener('pointerdown', function (e) { if (look) pinch.p[e.pointerId] = [e.clientX, e.clientY]; var ids = Object.keys(pinch.p); if (look && ids.length === 2) { var a = pinch.p[ids[0]], b = pinch.p[ids[1]]; pinch.d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (drag) drag.far = 99; } }, true);
+  canvas.addEventListener('pointermove', function (e) { if (!look || !pinch.p[e.pointerId]) return; pinch.p[e.pointerId] = [e.clientX, e.clientY]; var ids = Object.keys(pinch.p); if (ids.length !== 2 || !pinch.d) return; var a = pinch.p[ids[0]], b = pinch.p[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (d > 0) { wkZoom(d / pinch.d); pinch.d = d; } e.stopImmediatePropagation(); }, true);
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) { canvas.addEventListener(t, function (e) { delete pinch.p[e.pointerId]; if (Object.keys(pinch.p).length < 2) pinch.d = 0; }, true); });
   canvas.addEventListener('pointerdown', function (e) { if (!look || drag) return; drag = { x: e.clientX, y: e.clientY, id: e.pointerId, far: 0 }; if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointermove', function (e) {
     if (!look) return; if (!drag) { if (e.pointerType === 'mouse') wkHover(wkPick(e.clientX, e.clientY)); return; } if (e.pointerId !== drag.id) return;
@@ -2164,9 +2174,10 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
   canvas.addEventListener('pointercancel', function () { drag = null; });
   window.addEventListener('keydown', function (e) {
     if (!look || e.altKey || e.ctrlKey || e.metaKey) return; var ae = document.activeElement, tn = ae && ae.tagName; if (tn === 'INPUT' || tn === 'TEXTAREA' || tn === 'SELECT') return;
-    if (e.key === 'Escape') { exitLook(); return; } if (e.key.indexOf('Arrow') !== 0) return; e.preventDefault();
+    if (e.key === 'Escape') { exitLook(); return; } if (e.key === '+' || e.key === '=') { wkZoom(1.25); return; } if (e.key === '-' || e.key === '_') { wkZoom(0.8); return; } if (e.key.indexOf('Arrow') !== 0) return; e.preventDefault();
     if (e.key === 'ArrowLeft') yaw += 0.26; else if (e.key === 'ArrowRight') yaw -= 0.26; else wkGo(wkAhead(e.key === 'ArrowUp' ? 1 : -1)); applyLook();
   });
+  document.getElementById('walk-zout').addEventListener('click', function () { wkZoom(0.8); }); document.getElementById('walk-zin').addEventListener('click', function () { wkZoom(1.25); });
   var bar = document.getElementById('lookbar'), barName = document.getElementById('look-name'), wbtn = document.getElementById('walk-btn'), wjump = document.getElementById('walk-jump'), wtip = document.getElementById('walk-tip'), whint = document.getElementById('stage-hint'), HINT0 = whint.textContent;
   function wkOther() {   // the button on the view that walks you up the second-story stairs into the addition, or back down to the hall
     var c = WK.cur; if (!c || WK.glide) return null; return { up: c.lev !== 'add' }; }
@@ -2179,7 +2190,7 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
     var on = !!look, c = WK.cur, o = on ? wkOther() : null; bar.hidden = !on; wbtn.setAttribute('aria-pressed', on ? 'true' : 'false'); wbtn.textContent = on ? '✕ Leave the 3D walk' : '▶ Walk through in 3D';
     if (on && c) barName.textContent = c.name || (c.lev === 'add' ? 'Addition' : c.lev === 'lower' ? 'Lower level' : 'Main floor');
     wjump.hidden = !o; if (o) wjump.textContent = o.up ? '▲ Walk up to the addition' : '▼ Walk down to the hall';
-    wtip.hidden = !on || !WK.tip; whint.textContent = on ? 'You are walking through the house. Drag to look around. Tap or click a ring on the floor to walk to it; rings on the stairs take you up and down. Arrow keys work too. “Leave 3D” goes back outside.' : HINT0;
+    wtip.hidden = !on || !WK.tip; whint.textContent = on ? 'You are walking through the house. Drag to look around; pinch, the mouse wheel or the − and + buttons zoom. Tap or click a ring on the floor to walk to it; rings on the stairs take you up and down. Arrow keys work too. “Leave 3D” goes back outside.' : HINT0;
   }
   wbtn.addEventListener('click', function () { if (look) { exitLook(); return; } enterLook(START); var st = document.querySelector('.stage'); if (st && st.scrollIntoView && window.innerWidth < 900) st.scrollIntoView({ block: 'nearest' }); });
   wjump.addEventListener('click', wkUpDown);
