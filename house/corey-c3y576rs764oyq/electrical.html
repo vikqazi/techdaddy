@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electrical Layout</title>
+<style>
+:root{--bg:#f4f6f9;--paper:#fff;--ink:#17212f;--ink2:#4d5a6c;--rule:#d6dce5;--accent:#1b5fc4;--wall:#17212f;--void:#e8ecf2;--rec:#b3541e;--lt:#1b5fc4;--sw:#0b8572;--sd:#a3261b;--hp:#6a3fb5;--warn:#8a5a00;--warnbg:#fff6df}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d131b;--paper:#151d29;--ink:#e7ecf3;--ink2:#a5b0c0;--rule:#2a3545;--accent:#86b4ff;--wall:#e7ecf3;--void:#1d2735;--rec:#f0a56b;--lt:#86b4ff;--sw:#57d3ba;--sd:#ff8a7a;--hp:#c3a6ff;--warn:#f2c35a;--warnbg:#33290f}}
+:root[data-theme="dark"]{--bg:#0d131b;--paper:#151d29;--ink:#e7ecf3;--ink2:#a5b0c0;--rule:#2a3545;--accent:#86b4ff;--wall:#e7ecf3;--void:#1d2735;--rec:#f0a56b;--lt:#86b4ff;--sw:#57d3ba;--sd:#ff8a7a;--hp:#c3a6ff;--warn:#f2c35a;--warnbg:#33290f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:0 0 4px}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--ink2);margin:0 0 16px;max-width:75ch}
+.note{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:10px 12px;margin:0 0 16px;font-size:14px;max-width:80ch}
+.note strong{color:inherit}
+.layout{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:10px}
+svg{display:block;width:100%;height:auto}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;font-size:13px;color:var(--ink2)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.seg button{font:600 13px/1 inherit;font-family:inherit;color:var(--ink);background:var(--paper);border:0;border-right:1px solid var(--rule);padding:9px 11px;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+section{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;margin:0 0 16px}
+h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:6px 8px 6px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:600}
+tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+ul{margin:0;padding-left:18px}li{margin:0 0 6px}
+.key{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 14px;font-size:13px;margin:10px 2px 2px}
+.key span{display:flex;align-items:center;gap:8px}
+.key svg{width:22px;height:22px;flex:none}
+/* drawing */
+.w{fill:var(--wall)}
+.v{fill:var(--void)}
+.dash{stroke:var(--ink2);stroke-width:.8;stroke-dasharray:4 3;fill:none}
+.lbl{font:600 7.5px system-ui,sans-serif;fill:var(--ink2);letter-spacing:.08em}
+.sm{font:6.5px system-ui,sans-serif;fill:var(--ink2)}
+.r circle{fill:var(--paper);stroke:var(--rec);stroke-width:1.3}.r line{stroke:var(--rec);stroke-width:1.3}.r text{font:700 6px system-ui,sans-serif;fill:var(--rec)}
+.l circle{fill:var(--paper);stroke:var(--lt);stroke-width:1.2}.l line{stroke:var(--lt);stroke-width:1}
+.f circle{fill:var(--paper);stroke:var(--lt);stroke-width:1.3}.f text{font:700 7px system-ui,sans-serif;fill:var(--lt)}
+.s text{font:700 8px system-ui,sans-serif;fill:var(--sw)}
+.d polygon{fill:var(--paper);stroke:var(--sd);stroke-width:1.2}.d text{font:700 5px system-ui,sans-serif;fill:var(--sd)}
+.h rect{fill:var(--paper);stroke:var(--hp);stroke-width:1.2}.h text{font:700 6px system-ui,sans-serif;fill:var(--hp)}
+.run{fill:none;stroke:var(--sw);stroke-width:.8;stroke-dasharray:3 2}
+.vw{display:none}
+#plan.wall .vw{display:inline}#plan.wall .vo{display:none}
+</style></head><body><div class="wrap">
+<p class="eyebrow">Attic addition · suggested electrical layout</p>
+<h1>Electrical Layout</h1>
+<p class="sub">Where the outlets, switches, lights, smoke and CO alarms and the heat-pump circuit could go in the new room and the finished bedroom attic, laid out to meet the electrical code New Hampshire enforces and the residential building code.</p>
+<div class="note"><strong>Suggested layout, not a stamped plan.</strong> New Hampshire enforces the 2023 National Electrical Code with state amendments. It is a model code that each state adopts; there is no separate federal electrical code for houses. The Town of Salem enforces it through its electrical permit and inspections. A licensed electrician should confirm every circuit, check the existing panel and service, and pull the permit. The positions are drawn to the attic floor plan and are good to a few inches.</div>
+
+<div class="layout">
+<div>
+<div class="ctl"><span id="dl">Design</span><div class="seg" role="group" aria-labelledby="dl"><button type="button" data-v="open" aria-pressed="true">Whole wall open</button><button type="button" data-v="wall" aria-pressed="false">Wall kept, 8 ft opening</button></div></div>
+<figure>
+<svg id="plan" viewBox="-40 70 290 270" role="img" aria-label="Electrical plan of the addition and the finished bedroom attic, with receptacles, switches, lights, smoke and CO alarms and the heat pump marked.">
+  <!-- room fill -->
+  <rect x="0" y="85" width="208.5" height="236" fill="var(--paper)"/>
+  <!-- stair void and half walls -->
+  <rect class="v" x="0" y="225" width="127" height="45"/>
+  <rect class="w" x="0" y="220.5" width="127" height="4.5"/><rect class="w" x="0" y="270" width="127" height="4.5"/>
+  <text class="sm" x="55" y="250" text-anchor="middle">STAIR DN</text>
+  <rect x="45.6" y="242.5" width="46.4" height="22.5" fill="none" stroke="var(--lt)" stroke-width=".7" stroke-dasharray="2 2"/>
+  <text class="sm" x="68.8" y="262" text-anchor="middle">skylight</text>
+  <!-- outer walls: knee wall (north), west, east, south -->
+  <rect class="w" x="-3" y="82" width="214.5" height="3"/>
+  <rect class="w" x="-5.5" y="82" width="5.5" height="245"/><rect class="w" x="208.5" y="82" width="5.5" height="245"/>
+  <rect class="w" x="-5.5" y="321" width="219.5" height="5.5"/>
+  <!-- west door to the flat roof (gap in wall) -->
+  <rect x="-5.5" y="287.9" width="5.5" height="30" fill="var(--paper)"/>
+  <path d="M0 287.9A30 30 0 0 1 30 317.9M0 287.9L30 317.9" fill="none" stroke="var(--ink2)" stroke-width=".7"/>
+  <!-- east windows -->
+  <rect x="208.5" y="218.3" width="5.5" height="24" fill="var(--paper)" stroke="var(--ink2)" stroke-width=".6"/>
+  <rect x="208.5" y="274.7" width="5.5" height="24" fill="var(--paper)" stroke="var(--ink2)" stroke-width=".6"/>
+  <!-- old wall line: open (beam above) or kept with an 8 ft opening -->
+  <line class="dash vo" x1="0" y1="181.8" x2="208.5" y2="181.8"/>
+  <text class="lbl vo" x="104" y="179" text-anchor="middle">BEAM B1 ABOVE · OPEN BELOW</text>
+  <g class="vw"><rect class="w" x="0" y="179.6" width="103" height="4.5"/><line class="dash" x1="103" y1="181.8" x2="208.5" y2="181.8"/><text class="lbl" x="156" y="179" text-anchor="middle">8 FT OPENING</text></g>
+  <text class="lbl" x="104" y="101" text-anchor="middle">KNEE WALL (ABOUT 4½ FT)</text>
+  <text class="lbl" x="104" y="150" text-anchor="middle" style="font-size:9px">ATTIC ROOM</text>
+  <text class="lbl" x="168" y="245" text-anchor="middle" style="font-size:9px">ADDITION</text>
+  <text class="sm" x="-36" y="303">roof door</text>
+
+  <!-- circuit runs (switch legs), indicative -->
+  <path class="run" d="M124 224 Q140 205 155 215"/><path class="run" d="M124 224 Q118 240 115 247"/>
+  <path class="run" d="M203 165 Q170 150 158 135"/><path class="run" d="M4 284 Q-10 284 -16 283"/>
+
+  <!-- receptacles: R = 20 A AFCI, tamper-resistant -->
+  <g class="r">
+    <g transform="translate(55 88)"><circle r="4"/><line x1="-2" y1="-4" x2="-2" y2="4"/><line x1="2" y1="-4" x2="2" y2="4"/></g>
+    <g transform="translate(155 88)"><circle r="4"/><line x1="-2" y1="-4" x2="-2" y2="4"/><line x1="2" y1="-4" x2="2" y2="4"/></g>
+    <g transform="translate(4 135)"><circle r="4"/><line x1="-4" y1="-2" x2="4" y2="-2"/><line x1="-4" y1="2" x2="4" y2="2"/></g>
+    <g transform="translate(204.5 135)"><circle r="4"/><line x1="-4" y1="-2" x2="4" y2="-2"/><line x1="-4" y1="2" x2="4" y2="2"/></g>
+    <g transform="translate(4 200)"><circle r="4"/><line x1="-4" y1="-2" x2="4" y2="-2"/><line x1="-4" y1="2" x2="4" y2="2"/></g>
+    <g transform="translate(95 216.5)"><circle r="4"/><line x1="-2" y1="-4" x2="-2" y2="4"/><line x1="2" y1="-4" x2="2" y2="4"/></g>
+    <g transform="translate(70 278.5)"><circle r="4"/><line x1="-2" y1="-4" x2="-2" y2="4"/><line x1="2" y1="-4" x2="2" y2="4"/></g>
+    <g transform="translate(204.5 200)"><circle r="4"/><line x1="-4" y1="-2" x2="4" y2="-2"/><line x1="-4" y1="2" x2="4" y2="2"/></g>
+    <g transform="translate(204.5 258)"><circle r="4"/><line x1="-4" y1="-2" x2="4" y2="-2"/><line x1="-4" y1="2" x2="4" y2="2"/></g>
+    <g transform="translate(204.5 310)"><circle r="4"/><line x1="-4" y1="-2" x2="4" y2="-2"/><line x1="-4" y1="2" x2="4" y2="2"/></g>
+    <g transform="translate(50 317)"><circle r="4"/><line x1="-2" y1="-4" x2="-2" y2="4"/><line x1="2" y1="-4" x2="2" y2="4"/></g>
+    <g transform="translate(150 317)"><circle r="4"/><line x1="-2" y1="-4" x2="-2" y2="4"/><line x1="2" y1="-4" x2="2" y2="4"/></g>
+    <g class="vw"><g transform="translate(70 175.6)"><circle r="4"/><line x1="-2" y1="-4" x2="-2" y2="4"/><line x1="2" y1="-4" x2="2" y2="4"/></g>
+      <g transform="translate(75 188.1)"><circle r="4"/><line x1="-2" y1="-4" x2="-2" y2="4"/><line x1="2" y1="-4" x2="2" y2="4"/></g></g>
+    <!-- outside the roof door: weather-resistant GFCI in an in-use cover -->
+    <g transform="translate(-12 272)"><circle r="4"/><line x1="-4" y1="-2" x2="4" y2="-2"/><line x1="-4" y1="2" x2="4" y2="2"/><text x="-7" y="-6" text-anchor="middle">WP GFCI</text></g>
+  </g>
+  <!-- recessed LED lights -->
+  <g class="l">
+    <g transform="translate(50 135)"><circle r="4.5"/><line x1="-3" y1="-3" x2="3" y2="3"/><line x1="-3" y1="3" x2="3" y2="-3"/></g>
+    <g transform="translate(104 135)"><circle r="4.5"/><line x1="-3" y1="-3" x2="3" y2="3"/><line x1="-3" y1="3" x2="3" y2="-3"/></g>
+    <g transform="translate(158 135)"><circle r="4.5"/><line x1="-3" y1="-3" x2="3" y2="3"/><line x1="-3" y1="3" x2="3" y2="-3"/></g>
+    <g transform="translate(60 200)"><circle r="4.5"/><line x1="-3" y1="-3" x2="3" y2="3"/><line x1="-3" y1="3" x2="3" y2="-3"/></g>
+    <g transform="translate(155 215)"><circle r="4.5"/><line x1="-3" y1="-3" x2="3" y2="3"/><line x1="-3" y1="3" x2="3" y2="-3"/></g>
+    <g transform="translate(190 215)"><circle r="4.5"/><line x1="-3" y1="-3" x2="3" y2="3"/><line x1="-3" y1="3" x2="3" y2="-3"/></g>
+    <g transform="translate(155 288)"><circle r="4.5"/><line x1="-3" y1="-3" x2="3" y2="3"/><line x1="-3" y1="3" x2="3" y2="-3"/></g>
+    <g transform="translate(190 288)"><circle r="4.5"/><line x1="-3" y1="-3" x2="3" y2="3"/><line x1="-3" y1="3" x2="3" y2="-3"/></g>
+    <g transform="translate(40 300)"><circle r="4.5"/><line x1="-3" y1="-3" x2="3" y2="3"/><line x1="-3" y1="3" x2="3" y2="-3"/></g>
+    <g transform="translate(95 300)"><circle r="4.5"/><line x1="-3" y1="-3" x2="3" y2="3"/><line x1="-3" y1="3" x2="3" y2="-3"/></g>
+    <!-- stair light and the exterior light at the roof door -->
+    <g transform="translate(115 247)"><circle r="4.5"/><line x1="-3" y1="-3" x2="3" y2="3"/><line x1="-3" y1="3" x2="3" y2="-3"/></g>
+    <g transform="translate(-16 283)"><circle r="4.5"/><line x1="-3" y1="-3" x2="3" y2="3"/><line x1="-3" y1="3" x2="3" y2="-3"/></g>
+  </g>
+  <!-- fan-rated ceiling box -->
+  <g class="f" transform="translate(172 251)"><circle r="6"/><text y="2.5" text-anchor="middle">F</text></g>
+  <!-- switches -->
+  <g class="s">
+    <text x="124" y="232" text-anchor="middle">S3·S·S</text>
+    <text x="198" y="168" text-anchor="middle">S</text>
+    <text x="9" y="285">S</text>
+  </g>
+  <!-- smoke + CO alarms -->
+  <g class="d"><g transform="translate(130 300)"><polygon points="-7,0 -3.5,-6 3.5,-6 7,0 3.5,6 -3.5,6"/><text y="2" text-anchor="middle">S/CO</text></g>
+    <g transform="translate(104 165)"><polygon points="-7,0 -3.5,-6 3.5,-6 7,0 3.5,6 -3.5,6"/><text y="2" text-anchor="middle">SD</text></g></g>
+  <!-- heat pump head and data -->
+  <g class="h"><g transform="translate(104 315)"><rect x="-16" y="-5" width="32" height="7"/><text y="0.5" text-anchor="middle">HP HEAD</text></g>
+    <g transform="translate(198 236)"><rect x="-5" y="-5" width="10" height="10"/><text y="2.5" text-anchor="middle">D</text></g></g>
+  <!-- north arrow-free scale bar -->
+  <g transform="translate(0 335)"><rect x="0" y="0" width="48" height="2.5" fill="var(--ink)"/><rect x="48" y="0" width="48" height="2.5" fill="none" stroke="var(--ink)" stroke-width=".6"/><text class="sm" x="0" y="-2">0</text><text class="sm" x="44" y="-2">4 ft</text><text class="sm" x="92" y="-2">8 ft</text></g>
+</svg>
+<div class="key">
+  <span><svg viewBox="-6 -6 12 12"><g class="r"><circle r="4"/><line x1="-2" y1="-4" x2="-2" y2="4"/><line x1="2" y1="-4" x2="2" y2="4"/></g></svg>Receptacle, 20 A, tamper-resistant, AFCI</span>
+  <span><svg viewBox="-6 -6 12 12"><g class="l"><circle r="4.5"/><line x1="-3" y1="-3" x2="3" y2="3"/><line x1="-3" y1="3" x2="3" y2="-3"/></g></svg>Light: IC-rated airtight LED, or wall/stair light</span>
+  <span><svg viewBox="-7 -7 14 14"><g class="f"><circle r="6"/><text y="2.5" text-anchor="middle">F</text></g></svg>Ceiling box listed for a fan</span>
+  <span><svg viewBox="-8 -8 16 16"><g class="s"><text y="3" text-anchor="middle">S</text></g></svg>Switch; S3 = three-way</span>
+  <span><svg viewBox="-8 -8 16 16"><g class="d"><polygon points="-7,0 -3.5,-6 3.5,-6 7,0 3.5,6 -3.5,6"/></g></svg>Smoke alarm (SD) or smoke/CO alarm</span>
+  <span><svg viewBox="-17 -6 34 12"><g class="h"><rect x="-16" y="-5" width="32" height="7"/></g></svg>Heat pump head · D = data/TV</span>
+</div>
+</figure>
+</div>
+
+<div>
+<section>
+<h2>Circuits</h2>
+<div class="tw"><table>
+<tr><th>#</th><th>Circuit</th><th>Serves</th></tr>
+<tr><td>1</td><td>20 A, 120 V, combination AFCI breaker, 12 AWG</td><td>The 8 receptacles in the addition (and the 2 on the kept wall in the wall-kept design)</td></tr>
+<tr><td>2</td><td>20 A, 120 V, combination AFCI breaker, 12 AWG</td><td>The 4 receptacles in the attic room, and the weather-resistant GFCI receptacle outside the roof door</td></tr>
+<tr><td>3</td><td>15 A, 120 V, combination AFCI breaker, 14 AWG</td><td>All the lights, the fan box, the stair light, the exterior light, and the hard-wired smoke and CO alarms</td></tr>
+<tr><td>4</td><td>Dedicated circuit for the heat pump, sized from its nameplate (minimum circuit ampacity and maximum breaker)</td><td>The Pioneer 9,000 BTU outdoor unit, which feeds its indoor head. A disconnect within sight of the outdoor unit</td></tr>
+</table></div>
+<p style="margin:10px 0 0;font-size:14px;color:var(--ink2)">That is three single-pole and one breaker for the heat pump (two-pole if it runs on 240 V). If the panel has no room, a small subpanel is the usual answer.</p>
+</section>
+
+<section>
+<h2>Switching</h2>
+<ul>
+<li><strong>Top of the new stairs</strong> (on the end of the half wall): a three-way for the stair light, a dimmer for the addition's recessed lights, and a switch for the fan box.</li>
+<li><strong>Bottom of the new stairs</strong>, in the hall: the other three-way for the stair light.</li>
+<li><strong>Attic room</strong>: a switch for its three recessed lights on the end wall beside the opening.</li>
+<li><strong>Roof door</strong>: a switch inside the door for the exterior light.</li>
+</ul>
+</section>
+</div>
+</div>
+
+<section>
+<h2>Code requirements this layout follows</h2>
+<div class="tw"><table>
+<tr><th>Requirement</th><th>Where it comes from</th><th>In this layout</th></tr>
+<tr><td>Receptacles along every wall so that no point along the floor line is more than 6 ft from one; any wall space 2 ft or wider counts, and so do the faces of the half walls round the stair</td><td>NEC 210.52(A)</td><td>12 receptacles (14 in the wall-kept design), never more than 12 ft apart along a wall and within 6 ft of each doorway and corner</td></tr>
+<tr><td>Arc-fault (AFCI) protection on all 120 V, 15 and 20 A circuits feeding bedrooms, family rooms, dens, hallways and similar rooms, and on extensions of existing circuits into them</td><td>NEC 210.12(A) and (D)</td><td>Circuits 1 to 3 on combination AFCI breakers</td></tr>
+<tr><td>Tamper-resistant receptacles throughout the dwelling</td><td>NEC 406.12</td><td>All receptacles</td></tr>
+<tr><td>Ground-fault (GFCI) protection outdoors; weather-resistant receptacle with an in-use (bubble) cover in a wet location</td><td>NEC 210.8(A), 406.9</td><td>The receptacle outside the roof door</td></tr>
+<tr><td>A receptacle reachable from a deck or balcony that you get onto from inside the house, no more than 6½ ft above it</td><td>NEC 210.52(E)(3)</td><td>The outside receptacle. Required only if the flat roof is used as a deck; worth having either way</td></tr>
+<tr><td>A wall-switched light in every habitable room; a light at every stair with switches at each floor level when the stair has 6 or more risers</td><td>NEC 210.70(A)</td><td>The switches at the top and bottom of the new stairs, and in the attic room</td></tr>
+<tr><td>A switched light at outdoor entrances and exits that have grade-level access</td><td>NEC 210.70(A)(2)</td><td>The roof door has no grade-level access, so this is not strictly required; the exterior light there is recommended</td></tr>
+<tr><td>Disconnect within sight of the heat pump's outdoor unit; branch circuit sized from the nameplate</td><td>NEC 440.14, 440.4(B)</td><td>Circuit 4</td></tr>
+<tr><td>A 120 V service receptacle within 25 ft of heating and cooling equipment, on the same level</td><td>NEC 210.63</td><td>The outside receptacle, if the outdoor unit goes on the flat roof; otherwise one near wherever it goes</td></tr>
+<tr><td>Ground-fault protection for outdoor outlets, including heat-pump outdoor units</td><td>NEC 210.8(F)</td><td>Several states have amended this for heat pumps; the electrician should confirm New Hampshire's amendment</td></tr>
+<tr><td>A ceiling box where a fan is likely, listed to carry a fan, when a separately switched conductor is run to it</td><td>NEC 314.27(C)</td><td>The fan box in the middle of the addition</td></tr>
+<tr><td>Cables in bored holes kept 1¼ in from the stud or joist edge, or covered with steel nail plates</td><td>NEC 300.4</td><td>Everywhere, especially in the 2×4 half walls and the knee wall</td></tr>
+<tr><td>Hard-wired smoke alarms with battery backup, interconnected with the rest of the house, in sleeping rooms, outside sleeping areas and on each story; required throughout when a permitted addition is built</td><td>IRC R314</td><td>A smoke/CO alarm in the addition, a smoke alarm at the high side of the attic room's sloped ceiling, both tied to the existing alarms</td></tr>
+<tr><td>Carbon monoxide alarms outside sleeping areas, because the house has propane appliances and an attached garage</td><td>IRC R315</td><td>The combination smoke/CO alarm in the addition</td></tr>
+<tr><td>High-efficacy lamps in at least 90% of the permanently installed fixtures; recessed lights in an insulated ceiling rated for insulation contact and airtight</td><td>2018 IECC R404.1, R402.4.5</td><td>LED recessed lights, IC-rated airtight</td></tr>
+<tr><td>Load calculation to show the service can carry the new loads</td><td>NEC 220.83</td><td>See below</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>Before the work starts</h2>
+<ul>
+<li><strong>The service size is not on record.</strong> The house already has a 4-ton heat pump with a 20 kW electric backup heater (the range, water heater and fireplace are propane), and the new heat pump adds its own load. The electrician should do the existing-dwelling load calculation and confirm the panel has space.</li>
+<li><strong>Permit.</strong> Salem issues the electrical permit and inspects the rough wiring before insulation and drywall, and the finished work. Ask the building department who may do the work under the permit.</li>
+<li><strong>The outdoor unit's location</strong> is not settled. It decides where circuit 4 runs, where the disconnect goes and where the service receptacle needs to be.</li>
+<li><strong>Receptacles in the knee wall</strong> sit about 12 to 16 in above the floor, like the others; the knee wall is about 4½ ft tall.</li>
+<li><strong>Heights:</strong> switches about 48 in to the top of the box, receptacles 12 to 16 in. The outside receptacle no more than 6½ ft above the roof surface.</li>
+</ul>
+</section>
+</div>
+<script>
+(function(){var p=document.getElementById('plan'),b=[].slice.call(document.querySelectorAll('[data-v]'));
+b.forEach(function(x){x.addEventListener('click',function(){p.classList.toggle('wall',x.dataset.v==='wall');b.forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false');});});});})();
+</script>
+</body></html>
