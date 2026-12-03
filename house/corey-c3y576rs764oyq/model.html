@@ -422,7 +422,7 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
   // Stairs between the two levels, as both floor plans draw them: a flight 42 in wide going down toward the living-room end, a landing there, then three steps turning
   // down into the lower hall. STW is the opening in the main floor, STR one riser, STX the landing's edge, STT one tread, STZ the three steps into the lower hall.
   // work/build.py says how the two plans' 8 in disagreement about the stairwell's place is settled.
-  var STW = [-95.2, -28.9, 22.3, 12.7], STZS = STW[3] - 6.5, STR = -LOW / 13, STX = -55.4, STT = (STW[2] - STX) / 9, STZ = [STW[3], STW[3] + 9.4, STW[3] + 18.8];
+  var STW = [-95.2, -28.9, 22.3, 16.1], STZS = STW[3] - 9, STR = -LOW / 13, STX = -55.4, STT = (STW[2] - STX) / 9, STZ = [STW[3], STW[3] + 9.4, STW[3] + 18.8];
   var SUP = { g: new THREE.Group(), rail: new THREE.Group(), plug: [] };   // main session, what-if layer "Stair up from the hall": the new stair (g), the stretch of hall rail it replaces (rail), the patches that close its openings while it is off (plug)
   var DWO = { old: new THREE.Group(), neu: new THREE.Group() };   // what-if layer "Dining wall out": the stretch of wall and the doorway that it removes (old), and the wide opening that takes their place (neu); built at the level() calls
   var SKYF = (function () { var cx = (STW[0] + STW[2]) / 2, cz = (STW[1] + STW[3]) / 2; return { o: [cx - 23.25, cz - 11.25, cx + 23.25, cz + 11.25], w: [cx - 21.75, cz - 9.75, cx + 21.75, cz + 9.75] }; })();   // the final design's skylight (rev 4.41): VELUX FCM 2246, 22 1/2 x 46 1/2 in outside of its curb (o), 19 1/2 x 43 1/2 in inside (w), centred over the second-story stair flight, long side along it
@@ -846,7 +846,7 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
         k.wht.box(xb - 0.8, y, Z0, xb, y + R - (i > 1 ? 1.1 : 0), ZS); k.tread.box(xa - 1, y - 1.1, Z0, xb - 0.8, y, ZS);                                           // riser up to the step above; the tread with its nosing
         k.wht.box(xa, y - 10, ZS, xb, y + 0.5, ZS + 1);                                                                                                           // skirt board on the hall side, under the guard
         if (xa < XC) k.wht.box(Math.max(xa, STX + HW), LOW, ZS, Math.min(xb, XC), y + 34, Z1 + HW); }                                                             // half wall beside the lowest steps of this flight, filling the gap
-      // rev 4.58 (the owner's photos of 3 Dec 2026): the flight is 6 1/2 in narrower than the opening on the hall side. Its own guard (white balusters and a flat
+      // rev 4.58 (the owner's photos of 3 Dec 2026): the flight is narrower than the opening on the hall side (rev 4.59: by 9 in, the owner's 8-10 in). Its own guard (white balusters and a flat
       // wood rail on edge, like the hall rail's cap) climbs with it, and between that guard and the hall rail is an open gap down past the hall floor's edge.
       // At the top the hall rail turns across the gap (a short return) to meet the stair's guard; the stair is entered beside it.
       var ny = function (x) { return -(X1 - x) * R / T; };                                                                                                        // the line of the nosings
