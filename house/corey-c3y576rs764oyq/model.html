@@ -1041,8 +1041,10 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
   // stair's wall, down to a 24 x 24 x 12 in concrete pad in the basement slab, and up through the hall floor to H1. Shown with the finished addition
   // and the second-story stairs. Rev 4.57 (the owner's note of 3 Dec 2026): the post moved to the opening's corner, its east face flush with the opening's end
   // (STW[2]) and its north face on the opening's edge (STW[3]), so the hall rail ends into it; H1 ends on it. Rev 4.58 (his photos of the stairs): the post stands in the
-  // 6 1/2 in gap between the stair's own guard and the hall rail (STZS..STW[3]), just west of the return at the top; H1 is over the gap, its hall-side face on the floor's edge. ----
-  var H1 = (function () { var gm = new THREE.Group(), gl = new THREE.Group(), lv = new Batch(), pm = new Batch(), pl = new Batch(), pd = new Batch(), x0 = -103.2, px1 = STW[2] - 4, px0 = px1 - 5.5, pz0 = STW[3] - 5.5, pz1 = STW[3], z0 = STW[3] - 5.25, z1 = STW[3], yt = AFL - 0.75, yb = yt - 16;
+  // 6 1/2 in gap between the stair's own guard and the hall rail (STZS..STW[3]), just west of the return at the top; H1 is over the gap, its hall-side face on the floor's edge.
+  // Rev 4.60 (the owner's answer of 3 Dec 2026): the post stands on the lower-hall face of the wall between the lower hall and the stairs (z 18.9), so upstairs it
+  // rises 2.8 in out from the hall floor's edge, at the end of the hall rail beside the return; H1 sits over it, z 18.9..24.15. ----
+  var H1 = (function () { var gm = new THREE.Group(), gl = new THREE.Group(), lv = new Batch(), pm = new Batch(), pl = new Batch(), pd = new Batch(), x0 = -103.2, px1 = STW[2] - 4, px0 = px1 - 5.5, pz0 = 18.9, pz1 = pz0 + 5.5, z0 = pz0, z1 = pz0 + 5.25, yt = AFL - 0.75, yb = yt - 16;
     lv.box(x0, yb, z0, px1, yt, z1); pm.box(px0, 0, pz0, px1, yb, pz1); pl.box(px0, LOW, pz0, px1, -10.3, pz1); pd.box((px0 + px1) / 2 - 12, LOW - 12, (pz0 + pz1) / 2 - 12, (px0 + px1) / 2 + 12, LOW + 0.15, (pz0 + pz1) / 2 + 12);
     var lvm = new THREE.MeshLambertMaterial({ color: 0xc8a06a, side: THREE.DoubleSide }), cm = new THREE.MeshLambertMaterial({ color: 0xa9a6a0, side: THREE.DoubleSide });
     gm.add(lv.mesh(lvm)); gm.add(pm.mesh(lvm)); gl.add(pl.mesh(lvm)); gl.add(pd.mesh(cm)); [gm, gl].forEach(function (g) { g.userData.isNew = true; g.visible = false; scene.add(g); });
