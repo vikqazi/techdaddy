@@ -113,6 +113,8 @@ tr.est th, tr.est td { color: var(--est); }
 #plan .fwin { fill: var(--paper); stroke: var(--dim); stroke-width: 1.2; }
 #plan .fwin-l { stroke: var(--dim); stroke-width: 1; }
 #plan .fdoor { fill: none; stroke: var(--dim); stroke-width: 1; }
+#plan .h1b { fill: none; stroke: var(--dim); stroke-width: 1.3; stroke-dasharray: 8 3 2 3; }
+#plan .h1p { fill: var(--dim); }
 #plan .fsky { fill: none; stroke: var(--dim); stroke-width: 2; }
 #plan .sky line { stroke: var(--dim); stroke-width: .9; }
 #plan .t-sky { fill: var(--dim); font-size: 9.5px; font-weight: 600; letter-spacing: .1em; }
@@ -137,29 +139,18 @@ tr.est th, tr.est td { color: var(--est); }
       <p class="lede">Drawn to scale from your tape measurements, in inches. The hatched zone is where the roof gets too low to stand.</p>
     </div>
     <div class="controls">
-      <div class="seg" role="group" aria-label="Side wall nearest the primary bedroom">
-        <button type="button" id="w-full" aria-pressed="true">Full width</button>
-        <button type="button" id="w-in" aria-pressed="false">Wall set in 3 ft</button>
-      </div>
-      <div class="seg" role="group" aria-label="Dormer on the bedroom roof">
-        <button type="button" data-d="" aria-pressed="true">No dormer</button>
-        <button type="button" data-d="A" aria-pressed="false">A</button>
-        <button type="button" data-d="B" aria-pressed="false">B</button>
-        <button type="button" data-d="C" aria-pressed="false">C</button>
-        <button type="button" data-d="D" aria-pressed="false">D</button>
-      </div>
       <button class="toggle" id="toggle-below" type="button" aria-pressed="false"><span id="toggle-label">Show first-floor rooms below</span></button>
     </div>
   </header>
 
   <div class="layout">
-    <figure class="sheet"><svg id="plan" viewBox="0 0 565 1178" role="img" aria-label="Attic floor plan: 208.5 inches wide, 200 inches of standing-height depth, stairs down at lower left, and a 120 inch low-headroom zone hatched at top under a roof pitched 8.5 in 12. A dashed box marks the skylight in the hall roof below the addition. Buttons above the drawing switch to the plan with the side wall set in 3 feet and show each dormer option. A side view shows headroom rising from the floor at the outer edge to about 7 feet 1 inch at the standing-height limit.">
+    <figure class="sheet"><svg id="plan" viewBox="0 0 565 1178" role="img" aria-label="Attic floor plan: 208.5 inches wide, 200 inches of standing-height depth, stairs down at lower left, and a 120 inch low-headroom zone hatched at top under a roof pitched 8.5 in 12. A dashed box marks the skylight in the hall roof below the addition. A side view shows headroom rising from the floor at the outer edge to about 7 feet 1 inch at the standing-height limit.">
   <defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch-line" x1="0" y1="0" x2="0" y2="9"/></pattern></defs>
   <rect class="paper" x="0" y="0" width="565" height="1178"/>
   <rect class="low-fill" x="76" y="30" width="417" height="240"/>
   <rect fill="url(#hatch)" x="76" y="30" width="417" height="240"/>
   <line class="contour" x1="76" y1="233.29" x2="493" y2="233.29"/><rect class="knock" x="459" y="225.29" width="26" height="16" rx="2"/><text class="t-contour" x="472" y="236.89" text-anchor="middle">6′</text><line class="contour" x1="76" y1="199.41" x2="493" y2="199.41"/><rect class="knock" x="459" y="191.41" width="26" height="16" rx="2"/><text class="t-contour" x="472" y="203.01" text-anchor="middle">5′</text><line class="contour" x1="76" y1="165.53" x2="493" y2="165.53"/><rect class="knock" x="459" y="157.53" width="26" height="16" rx="2"/><text class="t-contour" x="472" y="169.13" text-anchor="middle">4′</text>
-  <g class="dorm dorm-A"><rect class="dorm-fill" x="115.8" y="69.8" width="339.6" height="200.2"/><text class="t-dorm" x="285.6" y="167.9" text-anchor="middle">DORMER A</text><text class="t-sub" x="285.6" y="183.9" text-anchor="middle">7′-1″ at the windows, 10′-4″ at the high wall</text></g><g class="dorm dorm-B"><rect class="dorm-fill" x="153.8" y="117.8" width="263.6" height="152.2"/><text class="t-dorm" x="285.6" y="191.9" text-anchor="middle">DORMER B</text><text class="t-sub" x="285.6" y="207.9" text-anchor="middle">7′-7″ at the windows, 10′-4″ at the high wall</text></g><g class="dorm dorm-C"><rect class="dorm-fill" x="76" y="30" width="417" height="240"/><text class="t-dorm" x="284.5" y="148" text-anchor="middle">DORMER C</text><text class="t-sub" x="284.5" y="164" text-anchor="middle">7′-3″ at the windows, 10′-4″ at the high wall</text></g><g class="dorm dorm-D"><rect class="dorm-fill" x="76" y="30" width="417" height="240"/><rect class="dorm-low" x="76" y="30" width="417" height="82.6"/><line class="contour" x1="76" y1="112.6" x2="493" y2="112.6"/><text class="t-contour" x="472" y="107.6" text-anchor="middle">7′</text><text class="t-dorm" x="284.5" y="148" text-anchor="middle">DORMER D</text><text class="t-sub" x="284.5" y="164" text-anchor="middle">5′-11″ at the windows, 10′-4″ at the high wall</text></g>
+  
   <g class="below">
   <line x1="76" y1="292.4" x2="493" y2="292.4"/><line x1="348.8" y1="292.4" x2="348.8" y2="381.2"/><line x1="348.8" y1="381.2" x2="414.8" y2="381.2"/>
   <line x1="414.8" y1="381.2" x2="414.8" y2="530.6"/><line x1="414.8" y1="530.6" x2="493" y2="530.6"/><line x1="330" y1="475.5" x2="414.8" y2="475.5"/>
@@ -195,6 +186,8 @@ tr.est th, tr.est td { color: var(--est); }
   <text class="t-sky" x="487" y="460.54" text-anchor="end">WINDOWS 24″ × 63″ CASEMENT, SILL 22″</text>
   <text class="t-sky" x="81" y="660.7" text-anchor="start">DOOR 30″</text>
   <text class="t-sky" x="213.7" y="509.9" text-anchor="middle">SKYLIGHT 22″ × 46″ ABOVE</text></g>
+  <g class="h1"><rect class="h1b" x="80.2" y="579" width="278.2" height="10.5"/><rect class="h1p" x="347.4" y="579.5" width="11" height="11"/>
+  <text class="t-sky" x="343.4" y="574" text-anchor="end">BEAM + POST BELOW</text></g>
   <g class="dim est"><line x1="76" y1="637" x2="330" y2="637"/>
   <line x1="330" y1="583" x2="330" y2="643"/><path class="tick " d="M72 641L80 633"/><path class="tick " d="M326 641L334 633"/>
   <text class="t-pri sm" x="203" y="631" text-anchor="middle">≈ 127″</text><text class="t-alt" x="203" y="651" text-anchor="middle">≈ 10′-7″</text></g>
@@ -252,8 +245,8 @@ tr.est th, tr.est td { color: var(--est); }
     <g class="sky"><rect x="306" y="1135" width="20" height="11"/></g>
     <text class="t-legend" x="334" y="1145" text-anchor="start">Skylight in the hall roof below, approximate</text>
     <text class="t-legend" x="334" y="1159" text-anchor="start">Solid blue: final design windows, door and skylight</text>
-    <rect class="dorm-fill" x="306" y="1153" width="20" height="11"/>
-    <text class="t-legend" x="334" y="1163" text-anchor="start">Standing height gained under a dormer</text>
+    
+    
   </g>
 </g>
 </svg></figure>
@@ -270,7 +263,6 @@ tr.est th, tr.est td { color: var(--est); }
             <tr><th scope="row">Stairs to far wall</th><td>46.5″</td><td class="alt">3′-10½″</td></tr>
             <tr><th scope="row">Low-roof zone depth</th><td>120″</td><td class="alt">10′-0″</td></tr>
             <tr class="est"><th scope="row">Stair length, estimated</th><td>≈ 127″</td><td class="alt">≈ 10′-7″</td></tr>
-            <tr><th scope="row">Width with the wall set in 3 ft</th><td>172.5″</td><td class="alt">14′-4½″</td></tr>
             <tr class="est"><th scope="row">Hallway skylight below, approximate</th><td>≈ 48″ × 42″</td><td class="alt">≈ 4′ × 3′-6″</td></tr>
           </tbody>
         </table>
@@ -299,16 +291,7 @@ tr.est th, tr.est td { color: var(--est); }
           <li><strong>Orientation.</strong> The hatched zone sits over the first-floor bedroom. The bottom wall is the dining room and kitchen side.</li>
         </ul>
       </section>
-      <section>
-        <h2>Which 3D layers this plan goes with</h2>
-        <ul class="notes">
-          <li><strong>Every roof version shares this plan.</strong> Addition to peak, Addition −2 ft, Addition −3 ft, Roof link idea and Third shed idea differ in height and roof shape, not in floor plan.</li>
-          <li><strong>Wall set in 3 ft</strong> is the plan for the “Front-door wall in 3 ft” layer. The side wall nearest the primary bedroom moves in 36″, which makes the addition 172.5″ wide and leaves a 3 ft strip of the flat roof outside.</li>
-          <li><strong>Dormers A to D</strong> show what each dormer layer does to the low zone. The outlined area gets standing height; what stays hatched stays low.</li>
-          <li><strong>Hallway skylight.</strong> The dashed box is the skylight in the hall’s flat roof, which is under the addition’s floor. Building the addition covers it unless a shaft is carried up through the room, and with the wall set in, the new wall crosses it. Its position is read off two of your hall photos and is good to a foot or two, so measure it in the hall before relying on the set-in wall. The 3D model marks the same spot on the addition’s floor.</li>
-        </ul>
-      </section>
-    </aside>
+      </aside>
   </div>
 </main>
 
@@ -320,15 +303,6 @@ tr.est th, tr.est td { color: var(--est); }
     var on = plan.classList.toggle('show-below'); press(btn, on);
     label.textContent = (on ? 'Hide' : 'Show') + ' first-floor rooms below';
   });
-  var wf = document.getElementById('w-full'), wi = document.getElementById('w-in');
-  function wall(inset) { plan.classList.toggle('wall-in', inset); press(wf, !inset); press(wi, inset); }
-  wf.addEventListener('click', function () { wall(false); }); wi.addEventListener('click', function () { wall(true); });
-  var ds = Array.prototype.slice.call(document.querySelectorAll('[data-d]'));
-  function dormer(k) { ['A', 'B', 'C', 'D'].forEach(function (d) { plan.classList.toggle('dorm-' + d, d === k); }); ds.forEach(function (b) { press(b, b.dataset.d === k); }); }
-  ds.forEach(function (b) { b.addEventListener('click', function () { dormer(b.dataset.d); }); });
-  // a link can open a variant: #wall-in, #dormer-a to #dormer-d
-  var h = (location.hash || '').toLowerCase(), m = h.match(/dormer-([abcd])/);
-  if (h.indexOf('wall-in') >= 0) wall(true); if (m) dormer(m[1].toUpperCase());
 })();
 </script>
 
