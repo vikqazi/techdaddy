@@ -41,6 +41,16 @@ h1 { font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -.01e
 .walk-acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 .walkbar button { min-height: 44px; padding: 10px 13px; font-size: 14px; }
 #look-exit { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+#walk-jump { background: var(--accent); color: var(--panel); border-color: var(--accent); font-weight: 700; animation: walkpulse 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { #walk-jump { animation: none; } }
+@media (min-width: 760px) {
+  .walkbar { left: 14px; right: 14px; top: 14px; gap: 12px; }
+  .walk-acts { gap: 10px; }
+  .walkbar button { min-height: 56px; padding: 14px 24px; font-size: 18px; font-weight: 700; border-radius: 10px; border-width: 2px; box-shadow: 0 4px 14px rgba(0,0,0,.28); }
+  .walk-where { padding: 12px 18px; font-size: 18px; border-radius: 10px; }
+  .walk-where small { font-size: 13px; }
+  .walkbar select { min-height: 56px; font-size: 16px; }
+}
 .walk-tip { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); margin: 0; padding: 8px 12px; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; font-size: 13px; text-align: center; pointer-events: none; }
 .newbar { display: flex; align-items: center; justify-content: space-between; gap: 8px 10px; margin: 0 0 10px; padding: 7px 7px 7px 11px; background: var(--panel); border: 1px solid var(--accent); border-radius: 6px; font-size: 13px; line-height: 1.3; break-inside: avoid; }
 .newbar button { flex: none; padding: 8px 11px; font-size: 13px; font-weight: 600; }
@@ -2168,7 +2178,7 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
   function ui() {
     var on = !!look, c = WK.cur, o = on ? wkOther() : null; bar.hidden = !on; wbtn.setAttribute('aria-pressed', on ? 'true' : 'false'); wbtn.textContent = on ? '✕ Leave the 3D walk' : '▶ Walk through in 3D';
     if (on && c) barName.textContent = c.name || (c.lev === 'add' ? 'Addition' : c.lev === 'lower' ? 'Lower level' : 'Main floor');
-    wjump.hidden = !o; if (o) wjump.textContent = o.up ? 'Walk up to the addition' : 'Walk down to the hall';
+    wjump.hidden = !o; if (o) wjump.textContent = o.up ? '▲ Walk up to the addition' : '▼ Walk down to the hall';
     wtip.hidden = !on || !WK.tip; whint.textContent = on ? 'You are walking through the house. Drag to look around. Tap or click a ring on the floor to walk to it; rings on the stairs take you up and down. Arrow keys work too. “Leave 3D” goes back outside.' : HINT0;
   }
   wbtn.addEventListener('click', function () { if (look) { exitLook(); return; } enterLook(START); var st = document.querySelector('.stage'); if (st && st.scrollIntoView && window.innerWidth < 900) st.scrollIntoView({ block: 'nearest' }); });
