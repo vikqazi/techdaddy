@@ -1026,8 +1026,9 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
   // main floor's ceiling framing, flush (top under the addition's subfloor, bottom above the hall ceiling, so it is hidden with the roofs on), from 8 in into
   // the bar wall (on its foundation) to a post at the stair's corner. The post, 5 1/2 in square, stands just outside the lower closet at the end of the
   // stair's wall, down to a 24 x 24 x 12 in concrete pad in the basement slab, and up through the hall floor to H1. Shown with the finished addition
-  // and the second-story stairs. ----
-  var H1 = (function () { var gm = new THREE.Group(), gl = new THREE.Group(), lv = new Batch(), pm = new Batch(), pl = new Batch(), pd = new Batch(), x0 = -103.2, px0 = 30.4, px1 = 35.9, pz0 = 12.95, pz1 = 18.45, z0 = STW[3], z1 = STW[3] + 5.25, yt = AFL - 0.75, yb = yt - 16;
+  // and the second-story stairs. Rev 4.57 (the owner's note of 3 Dec 2026): the post moved to the opening's corner, its east face flush with the opening's end
+  // (STW[2]) and its north face on the opening's edge (STW[3]), so the hall rail ends into it; H1 ends on it. ----
+  var H1 = (function () { var gm = new THREE.Group(), gl = new THREE.Group(), lv = new Batch(), pm = new Batch(), pl = new Batch(), pd = new Batch(), x0 = -103.2, px1 = STW[2], px0 = px1 - 5.5, pz0 = STW[3], pz1 = STW[3] + 5.5, z0 = STW[3], z1 = STW[3] + 5.25, yt = AFL - 0.75, yb = yt - 16;
     lv.box(x0, yb, z0, px1, yt, z1); pm.box(px0, 0, pz0, px1, yb, pz1); pl.box(px0, LOW, pz0, px1, -10.3, pz1); pd.box((px0 + px1) / 2 - 12, LOW - 12, (pz0 + pz1) / 2 - 12, (px0 + px1) / 2 + 12, LOW + 0.15, (pz0 + pz1) / 2 + 12);
     var lvm = new THREE.MeshLambertMaterial({ color: 0xc8a06a, side: THREE.DoubleSide }), cm = new THREE.MeshLambertMaterial({ color: 0xa9a6a0, side: THREE.DoubleSide });
     gm.add(lv.mesh(lvm)); gm.add(pm.mesh(lvm)); gl.add(pl.mesh(lvm)); gl.add(pd.mesh(cm)); [gm, gl].forEach(function (g) { g.userData.isNew = true; g.visible = false; scene.add(g); });
