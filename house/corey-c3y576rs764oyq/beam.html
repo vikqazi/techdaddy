@@ -1,0 +1,200 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow,noarchive"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Beam Sheet Final v3</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: an engineer's calculation package. Title block, then numbered sheets in the order a reviewer checks them. */
+:root{--paper:#fbfbf8;--ink:#1b2430;--muted:#5b6573;--line:#d6d9de;--soft:#eef0f2;--accent:#1d4e89;--accent-soft:#e3ecf7;--warn:#8a5a00;--warn-soft:#fbf0d9;--ok:#1f6b3a;--ng:#9b1c1c;--fill:#c9d6e6;--wood:#d9c3a0;
+--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#14181e;--ink:#e3e7ec;--muted:#9aa4b1;--line:#333b46;--soft:#1d232b;--accent:#8db8ea;--accent-soft:#1f2d40;--warn:#f0c062;--warn-soft:#3a2d12;--ok:#7fd19b;--ng:#f19a9a;--fill:#2b3d55;--wood:#5e4c32;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#14181e;--ink:#e3e7ec;--muted:#9aa4b1;--line:#333b46;--soft:#1d232b;--accent:#8db8ea;--accent-soft:#1f2d40;--warn:#f0c062;--warn-soft:#3a2d12;--ok:#7fd19b;--ng:#f19a9a;--fill:#2b3d55;--wood:#5e4c32;color-scheme:dark}
+*{box-sizing:border-box} body{background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans)}
+.wrap{max-width:1040px;margin:0 auto;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:30px}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance} h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700} h2{font-size:1.25rem;font-weight:700;display:flex;gap:10px;align-items:baseline} h2 .no{font:600 .85rem var(--mono);color:var(--accent)} h3{font-size:1rem}
+p,li{max-width:72ch} p{margin:0} ul,ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+section{display:flex;flex-direction:column;gap:12px;min-width:0}
+.tb{border:2px solid var(--ink);display:grid;grid-template-columns:1fr;}
+.tb>div{padding:10px 14px;border-bottom:1px solid var(--line)} .tb>div:last-child{border-bottom:0}
+@media(min-width:760px){.tb{grid-template-columns:2fr 1fr 1fr} .tb>div{border-bottom:0;border-right:1px solid var(--line)} .tb>div:last-child{border-right:0} .tb .full{grid-column:1/-1;border-top:1px solid var(--line)}}
+.k{font:600 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stamp{border:2px solid var(--warn);background:var(--warn-soft);color:var(--ink);padding:12px 14px} .stamp b{color:var(--warn)}
+.box{overflow-x:auto;border:1px solid var(--line);background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:.9rem} th,td{padding:6px 9px;border-bottom:1px solid var(--soft);text-align:left;vertical-align:top}
+th{font:600 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap}
+td.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.ok td:last-child{color:var(--ok);font-weight:600} tr.ng td:last-child{color:var(--ng);font-weight:600} tr.pick td{background:var(--accent-soft)}
+.calc{font:13.5px/1.7 var(--mono);background:var(--soft);padding:12px 14px;overflow-x:auto;white-space:pre}
+.rec{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+.grid2{display:grid;gap:18px} @media(min-width:900px){.grid2{grid-template-columns:1fr 1fr}} .grid2>*{min-width:0}
+figure{margin:0;display:flex;flex-direction:column;gap:6px} figcaption{color:var(--muted);font-size:.85rem}
+svg{width:100%;height:auto;display:block;font-family:var(--mono)}
+svg .ln{stroke:var(--ink);fill:none;stroke-width:1.5} svg .th{stroke:var(--muted);fill:none;stroke-width:1;stroke-dasharray:4 3}
+svg .bm{fill:var(--fill);stroke:var(--accent);stroke-width:2} svg .wd{fill:var(--wood);stroke:var(--ink);stroke-width:1} svg .dm{stroke:var(--muted);stroke-width:1;fill:none}
+svg text{fill:var(--ink);font-size:16px} svg .t2{fill:var(--muted);font-size:14px} svg .ta{fill:var(--accent);font-weight:600} svg .ar{fill:var(--accent)}
+.cap{color:var(--muted);font-size:.85rem} a{color:var(--accent)}
+</style>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:14px">
+<p class="k">Preliminary structural sheet · gravity design check</p>
+<h1>Header over the opening between the addition and the bedroom attic</h1>
+<div class="tb">
+<div><div class="k">Project</div>Attic addition, single-family house, Salem, New Hampshire (Rockingham County). 1980 shed-style house. Covers both cases issued: <b>Final v3</b> (full-width opening, one 16 in LVL) and <b>Final v3 with wall</b> (8 ft opening, separate addition-roof beam).</div>
+<div><div class="k">Prepared</div>3 December 2026, by Claude (AI assistant) for the owner, from the owner’s measurements and a 3D model</div>
+<div><div class="k">Status</div>Preliminary. For contractor and engineer review.</div>
+</div>
+<p class="stamp"><b>Not an engineered design and not for construction.</b> These are hand-check numbers to start the conversation with your framer and a New Hampshire licensed structural engineer, who must confirm member sizes, bearing, load path, lateral bracing and connections before any wall is removed. All dimensions come from the owner's measurements and a 3D model; verify in the field.</p>
+</header>
+
+<section><h2><span class="no">1</span>What is being built</h2>
+<p>The bedroom wing's high wall (the wall the bedroom rafters bear on at their top end) becomes an interior wall once the addition is built against it. The owner wants to remove that wall at attic level across the full attic width, about <b>17 ft 4 in clear (208.5 in, owner-measured)</b>, and carry the bedroom roof on a beam set directly under the existing double top plate. The earlier plan was an 8 ft opening; both are checked below.</p>
+<p>The beam sits inside the bedroom wing's wall, which stands about 124 in above the attic floor, so it does not depend on the height of the new addition roof. In both cases the addition ceiling is level at about 8 ft 0 in above the attic floor (2×10 roof joists hung level, roof 2 ft below the peaks at its drain edge), leaving about 24 in between the ceiling line and the underside of the existing plate.</p><p><b>Which section applies:</b> Final v3 = section 5, case B (the addition roof hangs on this beam), 3-ply 1¾ × 16. Final v3 with wall = section 6, case A (8 ft header carrying the bedroom roof only) plus the separate addition-roof beam in section 7b.</p>
+</section>
+
+<section><h2><span class="no">2</span>Design criteria</h2>
+<div class="box"><table>
+<tr><th>Item</th><th>Value</th><th>Basis</th></tr>
+<tr><td>Code</td><td>NH State Building Code (IRC/IBC with NH amendments); loads per ASCE 7-16, ASD combinations</td><td>Confirm edition in force with Salem Inspectional Services</td></tr>
+<tr><td>Ground snow load p<sub>g</sub></td><td class=n>55 psf</td><td>CRREL TR-02-6, Table 1: Salem 55 lb/ft² at 300 ft elevation. Adjust about +2 to 2.5 psf per 100 ft above 300 ft.</td></tr>
+<tr><td>Flat-roof snow p<sub>f</sub> = 0.7 C<sub>e</sub> C<sub>t</sub> I<sub>s</sub> p<sub>g</sub></td><td class=n>38.5 psf</td><td>C<sub>e</sub> = 1.0 (partially exposed), C<sub>t</sub> = 1.0 (heated, finished attic), I<sub>s</sub> = 1.0</td></tr>
+<tr><td>Sloped-roof snow p<sub>s</sub> = C<sub>s</sub> p<sub>f</sub></td><td class=n>38.5 psf</td><td>C<sub>s</sub> taken as 1.0 (conservative; ASCE 7 allows about 0.87 for 8.5:12 warm roof)</td></tr>
+<tr><td>Roof live load L<sub>r</sub></td><td class=n>20 psf</td><td>Does not govern; snow is larger</td></tr>
+<tr><td>Drift on bedroom roof</td><td>None</td><td>Bedroom roof is the upper roof; it slopes up toward the addition</td></tr>
+<tr><td>Deflection limits</td><td>Snow L/360, total L/240</td><td>Roof member supporting a drywall ceiling (IBC Table 1604.3)</td></tr>
+<tr><td>LVL (generic 2.0E)</td><td>F<sub>b</sub> 2,900 psi (12 in), F<sub>v</sub> 285 psi, E 2.0×10⁶ psi, F<sub>c⊥</sub> 750 psi</td><td>Typical 2.0E-2900F<sub>b</sub> values (LP SolidStart, RedBuilt RedLam). C<sub>D</sub> = 1.15 for snow; F<sub>b</sub> × (12/d)<sup>0.136</sup> for d &gt; 12 in. Use the supplier's own values.</td></tr>
+<tr><td>Posts and plates</td><td>SPF No. 2: F<sub>c</sub> 1,150 psi, F<sub>c⊥</sub> 425 psi, E<sub>min</sub> 510,000 psi</td><td>NDS Supplement; plate crushing governs bearing length</td></tr>
+</table></div></section>
+
+<section><h2><span class="no">3</span>Geometry</h2>
+<div style="display:flex;flex-direction:column;gap:22px">
+<figure><svg viewBox="0 0 800 470" role="img" aria-label="Elevation of the wall from the addition side, showing the 17 ft 4 in opening, the LVL under the top plate, and posts at each end">
+<line class="ln" x1="40" y1="420" x2="720" y2="420"/><text x="40" y="440" class="t2">Attic floor = addition floor (datum 0)</text>
+<rect class="wd" x="60" y="40" width="640" height="9"/><rect class="wd" x="60" y="49" width="640" height="9"/>
+<text x="380" y="34" text-anchor="middle" class="t2">Existing double top plate, kept continuous · rafters bear above</text>
+<rect class="bm" x="60" y="58" width="640" height="48"/><text x="380" y="88" text-anchor="middle" class="ta">3-ply 1¾ × 16 LVL (verify)</text>
+<rect class="wd" x="60" y="106" width="14" height="314"/><rect class="wd" x="686" y="106" width="14" height="314"/>
+<text x="82" y="270" class="t2">(3) 2×6 post</text><text x="678" y="270" text-anchor="end" class="t2">(3) 2×6 post</text>
+<line class="th" x1="74" y1="124" x2="686" y2="124"/><text x="380" y="142" text-anchor="middle" class="t2">Addition ceiling ≈ 99 in (Addition −2 ft)</text>
+<line class="dm" x1="74" y1="395" x2="686" y2="395"/><path class="dm" d="M74 389v12M686 389v12"/><text x="380" y="388" text-anchor="middle">208.5 in (17 ft 4½ in) clear, owner-measured</text>
+<line class="dm" x1="730" y1="40" x2="730" y2="420"/><path class="dm" d="M724 40h12M724 420h12M724 106h12"/><text x="744" y="250" class="t2" transform="rotate(90 744 250)">≈124 in to top of plate</text>
+<text x="742" y="88" class="t2">16 in beam</text>
+</svg><figcaption>Elevation from the addition side. Not to scale for construction.</figcaption></figure>
+<figure style="max-width:620px"><svg viewBox="0 0 560 470" role="img" aria-label="Section through the wall: bedroom rafters bearing on the top plate over the beam, addition roof on the other side at a lower height">
+<line class="ln" x1="20" y1="420" x2="500" y2="420"/><text x="24" y="440" class="t2">Attic floor (0)</text>
+<rect class="wd" x="230" y="54" width="44" height="8"/><rect class="wd" x="230" y="62" width="44" height="8"/>
+<rect class="bm" x="232" y="70" width="40" height="64"/><text x="252" y="106" text-anchor="middle" class="ta" style="font-size:10px">LVL</text>
+<path class="wd" d="M274 54 L20 234 L20 222 L264 48 Z"/><text x="60" y="186" class="t2" transform="rotate(-35 60 186)">Bedroom rafters 8.5:12</text>
+<text x="40" y="280" class="t2">BEDROOM ATTIC</text><text x="40" y="296" class="t2">(finished room)</text>
+<rect class="wd" x="274" y="150" width="226" height="12"/><text x="282" y="144" class="t2">Addition roof (case A or B)</text>
+<line class="th" x1="274" y1="162" x2="500" y2="162"/><text x="300" y="180" class="t2">Addition ceiling ≈ 99 in</text>
+<text x="330" y="300" class="t2">ADDITION</text>
+<line class="dm" x1="500" y1="54" x2="500" y2="420"/><text x="506" y="240" class="t2" transform="rotate(90 506 240)">≈124 in</text>
+<line class="dm" x1="300" y1="70" x2="300" y2="134"/><text x="306" y="106" class="t2">16 in</text>
+<rect class="wd" x="240" y="134" width="24" height="286" style="opacity:.35"/><text x="252" y="380" text-anchor="middle" class="t2" transform="rotate(-90 252 380)">opening</text>
+</svg><figcaption>Section through the wall. The beam goes under the existing plates, so rafters keep their present bearing.</figcaption></figure>
+</div>
+<div class="box"><table>
+<tr><th>Dimension</th><th>Value</th><th>Source</th></tr>
+<tr><td>Clear opening (full width)</td><td class=n>208.5 in</td><td>Owner's measurement of attic standing width</td></tr>
+<tr><td>Design span (bearing centre to centre, rounded up)</td><td class=n>18.0 ft</td><td>208.5 in + 4.5 in bearing, rounded up</td></tr>
+<tr><td>Bedroom rafter span, horizontal, wall centre to wall centre</td><td class=n>15.5 ft</td><td>Wing depth 16 ft (model) less one 2×6 wall</td></tr>
+<tr><td>Tributary width to the beam</td><td class=n>8.0 ft</td><td>Half the rafter span + 3 in overhang, rounded up. Assumes no purlin or bearing knee wall under the rafters.</td></tr>
+<tr><td>Top of plate above attic floor</td><td class=n>≈124 in</td><td>Owner's measurement to the underside of the roof at its high point. Verify.</td></tr>
+<tr><td>Addition ceiling above attic floor</td><td class=n>≈99 in</td><td>Model, Addition −2 ft. Real joists and insulation may lower it 2 to 3 in.</td></tr>
+</table></div></section>
+
+<section><h2><span class="no">4</span>Loads</h2>
+<div class="grid2">
+<div class="box"><table>
+<tr><th>Roof dead load</th><th class=n>psf on slope</th></tr>
+<tr><td>Asphalt shingles, allow 2 layers</td><td class=n>5.0</td></tr><tr><td>Underlayment</td><td class=n>0.5</td></tr><tr><td>Roof sheathing</td><td class=n>2.0</td></tr><tr><td>Rafters 2×8 to 2×10 at 16 in</td><td class=n>2.5</td></tr>
+<tr><td>Insulation (foam and batts, finished attic)</td><td class=n>1.5</td></tr><tr><td>½ in drywall ceiling</td><td class=n>2.2</td></tr><tr><td>Lights, misc.</td><td class=n>1.3</td></tr>
+<tr><td><b>Total on slope</b></td><td class=n><b>15.0</b></td></tr><tr><td>Per horizontal ft (× 1.225 for 8.5:12)</td><td class=n>18.4</td></tr></table></div>
+<div class="calc">Case A: the addition roof has its own beam
+  wD = 18.4 psf × 8.0 ft + 10 plf wall above
+     = 157 plf  (+ beam self-weight)
+  wS = 38.5 psf × 8.0 ft = 308 plf
+
+Case B: addition roof joists hang on this wall
+  adds half the addition span, 5.9 ft:
+  wD = 157 + 15 psf × 5.9 = 245 plf
+  wS = 308 + 38.5 psf × 5.9 = 535 plf
+  (drift on the addition roof not required:
+   h_c/h_b &lt; 0.2, ASCE 7-16 §7.7.1)
+
+ASD governing combination: D + S</div>
+</div>
+<p class="cap">The owner's earlier plan assumed case A, with the addition roof carried on its own beam beside this wall so nothing new bears on the bedroom wing. If the framer instead ledgers the addition roof to this wall, case B applies and the beam, posts and footings carry about 65% more.</p>
+</section>
+
+<section><h2><span class="no">5</span>Beam check, full width (18.0 ft design span)</h2>
+<div class="box"><table><tr><th>Case</th><th>Member</th><th class=n>w plf</th><th class=n>M ft·lb</th><th class=n>R lb each end</th><th class=n>f<sub>b</sub>/F′<sub>b</sub></th><th class=n>f<sub>v</sub>/F′<sub>v</sub></th><th class=n>Δ snow</th><th class=n>Δ total</th><th>Result</th></tr><tr class='ok'><td>A</td><td>3-ply 1¾ × 11-7/8</td><td class=n>483</td><td class=n>19,571</td><td class=n>4,349</td><td class=n>0.57</td><td class=n>0.28</td><td class=n>L/435</td><td class=n>L/277</td><td>Passes</td></tr><tr class='ok'><td>A</td><td>3-ply 1¾ × 14</td><td class=n>486</td><td class=n>19,703</td><td class=n>4,378</td><td class=n>0.42</td><td class=n>0.24</td><td class=n>L/713</td><td class=n>L/451</td><td>Passes</td></tr><tr class='ok'><td>A</td><td>3-ply 1¾ × 16</td><td class=n>490</td><td class=n>19,827</td><td class=n>4,406</td><td class=n>0.33</td><td class=n>0.20</td><td class=n>L/1,064</td><td class=n>L/669</td><td>Passes</td></tr><tr class='ok'><td>A</td><td>4-ply 1¾ × 16</td><td class=n>498</td><td class=n>20,158</td><td class=n>4,479</td><td class=n>0.25</td><td class=n>0.16</td><td class=n>L/1,419</td><td class=n>L/878</td><td>Passes</td></tr><tr class='ng'><td>B</td><td>3-ply 1¾ × 11-7/8</td><td class=n>798</td><td class=n>32,337</td><td class=n>7,186</td><td class=n>0.94</td><td class=n>0.47</td><td class=n>L/251</td><td class=n>L/168</td><td>Fails deflection</td></tr><tr class='ok'><td>B</td><td>3-ply 1¾ × 14</td><td class=n>802</td><td class=n>32,469</td><td class=n>7,215</td><td class=n>0.70</td><td class=n>0.39</td><td class=n>L/411</td><td class=n>L/274</td><td>Passes</td></tr><tr class='ok'><td>B</td><td>3-ply 1¾ × 16</td><td class=n>805</td><td class=n>32,593</td><td class=n>7,243</td><td class=n>0.54</td><td class=n>0.34</td><td class=n>L/613</td><td class=n>L/407</td><td>Passes</td></tr><tr class='ok'><td>B</td><td>4-ply 1¾ × 16</td><td class=n>813</td><td class=n>32,923</td><td class=n>7,316</td><td class=n>0.41</td><td class=n>0.25</td><td class=n>L/817</td><td class=n>L/538</td><td>Passes</td></tr></table></div>
+<div class="calc">Worked example, case A, 3-ply 1¾ × 16 LVL (b = 5.25 in, d = 16 in)
+  w  = 182 D + 308 S = 490 plf
+  M  = wL²/8 = 490 × 18.0² / 8 = 19,827 ft·lb
+  S  = bd²/6 = 224.0 in³      fb = 1,062 psi   F′b = 2,900 × 1.15 × (12/16)^0.136 = 3,207 psi
+  V  = wL/2 = 4,406 lb   fv = 1.5V/A at d = 67 psi   F′v = 285 × 1.15 = 328 psi
+  I  = bd³/12 = 1,792 in⁴
+  Δs = 5 wS L⁴ / 384EI = 0.20 in = L/1,064  (limit L/360)
+  Δt = 0.32 in = L/669  (limit L/240)
+  Bearing on SPF plate: R / (5.25 × 425) = 1.97 in needed → (3) 2×6 posts give 4.5 in</div>
+</section>
+
+<section><h2><span class="no">6</span>For comparison: the 8 ft opening (8.5 ft design span)</h2>
+<div class="box"><table><tr><th>Case</th><th>Member</th><th class=n>w plf</th><th class=n>M ft·lb</th><th class=n>R lb each end</th><th class=n>f<sub>b</sub>/F′<sub>b</sub></th><th class=n>f<sub>v</sub>/F′<sub>v</sub></th><th class=n>Δ snow</th><th class=n>Δ total</th><th>Result</th></tr><tr class='ok'><td>A</td><td>3-ply 1¾ × 11-7/8</td><td class=n>483</td><td class=n>4,364</td><td class=n>2,054</td><td class=n>0.13</td><td class=n>0.12</td><td class=n>L/4,131</td><td class=n>L/2,633</td><td>Passes</td></tr><tr class='ok'><td>A</td><td>3-ply 1¾ × 14</td><td class=n>486</td><td class=n>4,394</td><td class=n>2,068</td><td class=n>0.09</td><td class=n>0.09</td><td class=n>L/6,770</td><td class=n>L/4,286</td><td>Passes</td></tr><tr class='ok'><td>A</td><td>3-ply 1¾ × 16</td><td class=n>490</td><td class=n>4,421</td><td class=n>2,081</td><td class=n>0.07</td><td class=n>0.08</td><td class=n>L/10,106</td><td class=n>L/6,358</td><td>Passes</td></tr><tr class='ok'><td>A</td><td>4-ply 1¾ × 16</td><td class=n>498</td><td class=n>4,495</td><td class=n>2,115</td><td class=n>0.06</td><td class=n>0.06</td><td class=n>L/13,474</td><td class=n>L/8,338</td><td>Passes</td></tr><tr class='ok'><td>B</td><td>3-ply 1¾ × 11-7/8</td><td class=n>798</td><td class=n>7,211</td><td class=n>3,393</td><td class=n>0.21</td><td class=n>0.19</td><td class=n>L/2,379</td><td class=n>L/1,594</td><td>Passes</td></tr><tr class='ok'><td>B</td><td>3-ply 1¾ × 14</td><td class=n>802</td><td class=n>7,240</td><td class=n>3,407</td><td class=n>0.16</td><td class=n>0.15</td><td class=n>L/3,899</td><td class=n>L/2,601</td><td>Passes</td></tr><tr class='ok'><td>B</td><td>3-ply 1¾ × 16</td><td class=n>805</td><td class=n>7,268</td><td class=n>3,420</td><td class=n>0.12</td><td class=n>0.13</td><td class=n>L/5,820</td><td class=n>L/3,868</td><td>Passes</td></tr><tr class='ok'><td>B</td><td>4-ply 1¾ × 16</td><td class=n>813</td><td class=n>7,342</td><td class=n>3,455</td><td class=n>0.09</td><td class=n>0.10</td><td class=n>L/7,759</td><td class=n>L/5,105</td><td>Passes</td></tr></table></div>
+<p class="cap">At 8 ft the 3-ply 11-7/8 LVL in the current plan has large reserve, which is why opening wider is mainly a question of beam depth and of what is under each end.</p>
+</section>
+
+<section><h2><span class="no">7</span>Preliminary recommendation</h2>
+<div class="rec">
+<p><b>Beam (Final v3):</b> 3-ply 1¾ × 16 in 2.0E LVL, about 17 ft 4½ in long on posts in the wing corners, set level with its bottom flush with the addition ceiling joists and cripples up to the existing double top plate, plies nailed or through-bolted per the manufacturer's multi-ply schedule. It passes both case A and case B. A 3-ply 1¾ × 14 in also passes both on these numbers but with less margin in case B (L/274 total against L/240). A 3-ply 11-7/8 passes case A only marginally and fails case B; do not use it at full width.</p>
+<p><b>Bearing at each end:</b> (3) 2×6 SPF No. 2 posts, full height from the attic floor to the beam, inside the bedroom wing's side wall. Allowable axial load about 23,374 lb against a reaction of 4,406 lb (case A) or 7,243 lb (case B).</p>
+<p><b>Load path:</b> solid squash blocking under each post through the attic floor framing, a matching (3) 2×6 post in the wall below, and so on to the foundation wall or a footing. Each end delivers about 4.4 kips (case A) or 7.2 kips (case B).</p>
+<p><b>Footing, if a post does not land on the foundation wall:</b> at an assumed 1,500 psf soil bearing (IRC presumptive minimum), case A needs 2.9 ft² (a 24 × 24 × 12 in pad gives 4.0 ft²); case B needs 4.8 ft² (use 30 × 30 × 12 in).</p>
+<p><b>Connections:</b> keep the double top plate continuous over the beam; tie the beam to the posts and the posts to the floor framing with metal connectors chosen by the engineer.</p>
+</div></section>
+
+<section><h2><span class="no">7b</span>Final v3 with wall: the 8 ft header and the addition-roof beam</h2>
+<div class="rec">
+<p><b>Header over the 8 ft opening (O1):</b> 3-ply 1¾ × 11-7/8 in 2.0E LVL, about 105 in long (96 in clear). It carries the top of the bedroom roof only (case A). Section 6 gives bending about 13%, deflection about L/4,100 snow and L/2,600 total, and about 2.05 kips per end. Use (3) 2×6 posts. The west post lands mid-wall, so trace what is under it on every level.</p>
+<p><b>Addition-roof beam (B1):</b> 3-ply 1¾ × 11-7/8 in 2.0E LVL against the old wall on the addition side, full width (about 18 ft 8 in span), on (3) 2×6 posts at the bedroom end of the addition's two side walls. Load: the addition roof only, about 5.9 ft tributary at 38.5 psf snow plus 15 psf dead. Hand check: bending about 43%, snow deflection about L/522, total about L/356, reactions about 3.15 kips per post. The posts land on the new addition floor over the hall's side walls: squash blocks, and a load path down to the foundation.</p>
+<p><b>Clear height:</b> B1 is flush with the tops of the 2×10 roof joists and hangs 2⅝ in below the 8 ft ceiling, leaving about 7 ft 9⅜ in clear. The O1 header bottom is set level with B1.</p>
+</div></section>
+
+<section><h2><span class="no">8</span>Second beam: the stair-opening LVL (H1)</h2>
+<p>Separate from the header above. The plan places a 3-ply 1¾ × 16 in LVL in line with the new stair, at the hallway ceiling (which becomes the addition floor), to pick up the ceiling joists cut for the stair opening. Supports, as the owner confirmed on 2 December 2026: the west end bears on the wall shared with the bar, which sits on the foundation. The east end bears on a post at the corner of the stairs, just outside the closet under the stair in the lower level. That post runs straight down onto a new 24 × 24 × 12 in pad cut into the basement slab. Span from the bar wall to the post: about 10 ft 8 in (house plan: beam x −103.2 to +35.9 in with 8 in bearing in the bar wall; post at x +30.4 to +35.9 in).</p>
+<p>Its span and the length of the joists it picks up were not given, so it is checked over a range: spans 8 to 14 ft, and a tributary width of 6 ft (joists spanning about 12 ft, half to the beam) or 9 ft (to cover longer joists or the new stair's top bearing). Loads: floor live 40 psf (IRC Table R301.5, rooms other than sleeping rooms; 30 psf if it is a bedroom), dead 15 psf (existing roof framing becoming floor, sleepers, subfloor, oak, ceiling below). No snow: the addition roof covers it. C<sub>D</sub> = 1.0. Limits L/360 live, L/240 total.</p>
+<div class="box"><table><tr><th>Tributary</th><th>Span</th><th>Member</th><th class=n>w plf</th><th class=n>R lb each end</th><th class=n>f<sub>b</sub>/F′<sub>b</sub></th><th class=n>Δ live</th><th class=n>Δ total</th><th>Result</th></tr><tr class='ok'><td class=n>6 ft</td><td class=n>8 ft</td><td>3-ply 1¾ × 11-7/8</td><td class=n>348</td><td class=n>1,393</td><td class=n>0.09</td><td class=n>L/6,360</td><td class=n>L/4,384</td><td>Passes</td></tr><tr class='ok'><td class=n>6 ft</td><td class=n>8 ft</td><td>3-ply 1¾ × 16</td><td class=n>354</td><td class=n>1,418</td><td class=n>0.05</td><td class=n>L/15,556</td><td class=n>L/10,531</td><td>Passes</td></tr><tr class='ok'><td class=n>6 ft</td><td class=n>10 ft</td><td>3-ply 1¾ × 11-7/8</td><td class=n>348</td><td class=n>1,741</td><td class=n>0.15</td><td class=n>L/3,256</td><td class=n>L/2,244</td><td>Passes</td></tr><tr class='ok'><td class=n>6 ft</td><td class=n>10 ft</td><td>3-ply 1¾ × 16</td><td class=n>354</td><td class=n>1,772</td><td class=n>0.09</td><td class=n>L/7,964</td><td class=n>L/5,392</td><td>Passes</td></tr><tr class='ok'><td class=n>6 ft</td><td class=n>12 ft</td><td>3-ply 1¾ × 11-7/8</td><td class=n>348</td><td class=n>2,089</td><td class=n>0.21</td><td class=n>L/1,884</td><td class=n>L/1,299</td><td>Passes</td></tr><tr class='ok'><td class=n>6 ft</td><td class=n>12 ft</td><td>3-ply 1¾ × 16</td><td class=n>354</td><td class=n>2,127</td><td class=n>0.12</td><td class=n>L/4,609</td><td class=n>L/3,120</td><td>Passes</td></tr><tr class='ok'><td class=n>6 ft</td><td class=n>14 ft</td><td>3-ply 1¾ × 11-7/8</td><td class=n>348</td><td class=n>2,437</td><td class=n>0.29</td><td class=n>L/1,187</td><td class=n>L/818</td><td>Passes</td></tr><tr class='ok'><td class=n>6 ft</td><td class=n>14 ft</td><td>3-ply 1¾ × 16</td><td class=n>354</td><td class=n>2,482</td><td class=n>0.17</td><td class=n>L/2,902</td><td class=n>L/1,965</td><td>Passes</td></tr><tr class='ok'><td class=n>9 ft</td><td class=n>8 ft</td><td>3-ply 1¾ × 11-7/8</td><td class=n>513</td><td class=n>2,053</td><td class=n>0.14</td><td class=n>L/4,240</td><td class=n>L/2,974</td><td>Passes</td></tr><tr class='ok'><td class=n>9 ft</td><td class=n>8 ft</td><td>3-ply 1¾ × 16</td><td class=n>520</td><td class=n>2,078</td><td class=n>0.08</td><td class=n>L/10,370</td><td class=n>L/7,186</td><td>Passes</td></tr><tr class='ok'><td class=n>9 ft</td><td class=n>10 ft</td><td>3-ply 1¾ × 11-7/8</td><td class=n>513</td><td class=n>2,566</td><td class=n>0.22</td><td class=n>L/2,171</td><td class=n>L/1,523</td><td>Passes</td></tr><tr class='ok'><td class=n>9 ft</td><td class=n>10 ft</td><td>3-ply 1¾ × 16</td><td class=n>520</td><td class=n>2,598</td><td class=n>0.12</td><td class=n>L/5,310</td><td class=n>L/3,679</td><td>Passes</td></tr><tr class='ok'><td class=n>9 ft</td><td class=n>12 ft</td><td>3-ply 1¾ × 11-7/8</td><td class=n>513</td><td class=n>3,079</td><td class=n>0.31</td><td class=n>L/1,256</td><td class=n>L/881</td><td>Passes</td></tr><tr class='ok'><td class=n>9 ft</td><td class=n>12 ft</td><td>3-ply 1¾ × 16</td><td class=n>520</td><td class=n>3,117</td><td class=n>0.18</td><td class=n>L/3,073</td><td class=n>L/2,129</td><td>Passes</td></tr><tr class='ok'><td class=n>9 ft</td><td class=n>14 ft</td><td>3-ply 1¾ × 11-7/8</td><td class=n>513</td><td class=n>3,592</td><td class=n>0.42</td><td class=n>L/791</td><td class=n>L/555</td><td>Passes</td></tr><tr class='ok'><td class=n>9 ft</td><td class=n>14 ft</td><td>3-ply 1¾ × 16</td><td class=n>520</td><td class=n>3,636</td><td class=n>0.24</td><td class=n>L/1,935</td><td class=n>L/1,341</td><td>Passes</td></tr></table></div>
+<div class="rec">
+<p><b>The 3-ply 16 in LVL has a large margin</b> for floor loads alone at any span up to 14 ft: end reactions about 1.4 to 3.6 kips. A 24 × 24 in pad at 1,500 psf carries 6,000 lb, so the bar-wall end is fine if the pad sits on undisturbed soil.</p>
+<p><b>The stair-corner post now has a complete path:</b> beam, then post, then pad, then soil. At about 12 ft and the 9 ft tributary width, each end carries about 2.9 kips; the 24 × 24 in pad carries about 6 kips at 1,500 psf, so it has about twice what it needs. The post runs about 16 ft 10 in from the slab to the underside of the beam, past the main-floor framing at the stair corner. A 5¼ × 5¼ in PSL (Parallam 1.8E) carries roughly 13 kips even unbraced over that height, and much more if it is tied to the main-floor framing where it passes. Use a post base on the pad (for example Simpson CBSQ or ABU) and a post cap or strap at the beam. The engineer confirms the soil, the pad, and how the post is braced and fire-blocked where it passes the main floor.</p><p><b>Bar-wall end:</b> check that the beam bears on a stud pack (at least 3 plies, about 3½ in of bearing) that continues down to the foundation, not on a lone stud or a window header.</p>
+<p><b>Keep the two beams' loads apart, or re-run both.</b> If a post from the attic-opening header, or from the addition roof's own beam, lands on this stair LVL or on its posts, these numbers no longer hold.</p>
+</div></section>
+
+<section><h2><span class="no">9</span>Load path</h2>
+<figure><svg viewBox="0 0 760 200" role="img" aria-label="Load path from the bedroom roof to the foundation">
+<rect class="wd" x="10" y="60" width="110" height="64" rx="3"/><text x="65" y="88" text-anchor="middle" style="font-size:13px">Snow + roof</text><text x="65" y="104" text-anchor="middle" class="t2" style="font-size:11px">~490 plf</text><path class="ar" d="M122 92 l10 -6 v12 z"/><rect class="wd" x="135" y="60" width="110" height="64" rx="3"/><text x="190" y="88" text-anchor="middle" style="font-size:13px">Rafters</text><text x="190" y="104" text-anchor="middle" class="t2" style="font-size:11px">8 ft tributary</text><path class="ar" d="M247 92 l10 -6 v12 z"/><rect class="wd" x="260" y="60" width="110" height="64" rx="3"/><text x="315" y="88" text-anchor="middle" style="font-size:13px">Top plate</text><text x="315" y="104" text-anchor="middle" class="t2" style="font-size:11px">continuous</text><path class="ar" d="M372 92 l10 -6 v12 z"/><rect class="wd" x="385" y="60" width="110" height="64" rx="3"/><text x="440" y="88" text-anchor="middle" style="font-size:13px">LVL beam</text><text x="440" y="104" text-anchor="middle" class="t2" style="font-size:11px">18 ft span</text><path class="ar" d="M497 92 l10 -6 v12 z"/><rect class="wd" x="510" y="60" width="110" height="64" rx="3"/><text x="565" y="88" text-anchor="middle" style="font-size:13px">(3) 2×6 posts</text><text x="565" y="104" text-anchor="middle" class="t2" style="font-size:11px">4.4 kips each</text><path class="ar" d="M622 92 l10 -6 v12 z"/><rect class="wd" x="635" y="60" width="110" height="64" rx="3"/><text x="690" y="88" text-anchor="middle" style="font-size:13px">Floor + wall below</text><text x="690" y="104" text-anchor="middle" class="t2" style="font-size:11px">to foundation</text>
+<text x="380" y="160" text-anchor="middle" class="t2">Case A values shown. Every level down to the foundation must carry the post load without a gap.</text>
+</svg></figure></section>
+
+<section><h2><span class="no">10</span>What must be checked before anyone cuts</h2>
+<ol>
+<li><b>Rafter span and any intermediate support.</b> Confirm the bedroom rafters run clear from the front wall to this wall, with no purlin or bearing knee wall. If there is one, the beam load drops.</li>
+<li><b>Plate height and wall framing.</b> Measure the top of plate above the attic floor (taken here as about 124 in) and confirm whether the wall is platform- or balloon-framed.</li>
+<li><b>What is under each post.</b> Trace each end down through the attic floor, the main-floor wall and the lower level to the foundation. If a post lands mid-span on a floor joist or over a slab, it needs a new post and footing.</li>
+<li><b>Lateral bracing.</b> This wall is today an exterior braced wall line at the attic level. Removing 17 ft of it changes the house's wall bracing (IRC R602.10). The engineer must show where that bracing goes, likely in the addition's new side walls and the remaining wall segments.</li>
+<li><b>How the addition roof is supported:</b> on its own beam (case A) or ledgered to this wall (case B).</li>
+<li><b>Site elevation.</b> The snow load above is for 300 ft. Add about 2 to 2.5 psf per 100 ft above that.</li>
+<li><b>Temporary shoring.</b> Shore the bedroom rafters on both sides of the wall before removing studs.</li>
+<li><b>Manufacturer values.</b> Recheck with the actual LVL supplier's design values and multi-ply fastening schedule.</li>
+</ol></section>
+
+<section><h2><span class="no">11</span>Sources</h2>
+<ul class="cap">
+<li>Tobiasson, W. and Greatorex, A., <i>Ground Snow Loads for New Hampshire</i>, ERDC/CRREL TR-02-6 (2002), Table 1: Salem 55 lb/ft² at 300 ft. <a href="https://www.merrimacknh.gov/sites/g/files/vyhlif3456/f/file/file/tr02-6.pdf" target="_blank" rel="noopener">PDF</a>, <a href="https://archive.org/stream/DTIC_ADA399953/DTIC_ADA399953_djvu.txt" target="_blank" rel="noopener">text</a></li>
+<li>ASCE 7-16, Chapter 7 (snow) and §2.4 (ASD combinations); IBC Table 1604.3 (deflection); IRC R602.10 (wall bracing), R401.4.1 (presumptive soil bearing)</li>
+<li>NH building code adoption: <a href="https://firemarshal.dos.nh.gov/laws-rules-regulatory/fire-building-codes" target="_blank" rel="noopener">NH State Fire Marshal, State Fire &amp; Building Codes</a></li>
+<li>LVL design values: <a href="https://lpcorp.com/resources/product-literature/technical-guides/lvl-beam-header-technical-guide" target="_blank" rel="noopener">LP LVL Beam and Header Technical Guide</a>; <a href="https://www.redbuilt.com/wp-content/uploads/2019/06/0037-RedLamLVL-FINAL_2026_03.pdf" target="_blank" rel="noopener">RedBuilt RedLam LVL</a></li>
+<li>Calculations: hand-check script, available from the owner.</li>
+</ul></section>
+</div>
+</body></html>
