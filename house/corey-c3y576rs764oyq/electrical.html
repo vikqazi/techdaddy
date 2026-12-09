@@ -56,7 +56,6 @@ ul{margin:0;padding-left:18px}li{margin:0 0 6px}
 
 <div class="layout">
 <div>
-<div class="ctl"><span id="dl">Design</span><div class="seg" role="group" aria-labelledby="dl"><button type="button" data-v="open" aria-pressed="true">Whole wall open</button><button type="button" data-v="wall" aria-pressed="false">Wall kept, 8 ft opening</button></div></div>
 <figure>
 <svg id="plan" viewBox="-40 70 290 270" role="img" aria-label="Electrical plan of the addition and the finished bedroom attic, with receptacles, switches, lights, smoke and CO alarms and the heat pump marked.">
   <!-- room fill -->
@@ -80,7 +79,6 @@ ul{margin:0;padding-left:18px}li{margin:0 0 6px}
   <!-- old wall line: open (beam above) or kept with an 8 ft opening -->
   <line class="dash vo" x1="0" y1="181.8" x2="208.5" y2="181.8"/>
   <text class="lbl vo" x="104" y="179" text-anchor="middle">BEAM B1 ABOVE · OPEN BELOW</text>
-  <g class="vw"><rect class="w" x="0" y="179.6" width="103" height="4.5"/><line class="dash" x1="103" y1="181.8" x2="208.5" y2="181.8"/><text class="lbl" x="156" y="179" text-anchor="middle">8 FT OPENING</text></g>
   <text class="lbl" x="104" y="101" text-anchor="middle">KNEE WALL (ABOUT 4½ FT)</text>
   <text class="lbl" x="104" y="150" text-anchor="middle" style="font-size:9px">ATTIC ROOM</text>
   <text class="lbl" x="168" y="245" text-anchor="middle" style="font-size:9px">ADDITION</text>
@@ -104,8 +102,6 @@ ul{margin:0;padding-left:18px}li{margin:0 0 6px}
     <g transform="translate(204.5 310)"><circle r="4"/><line x1="-4" y1="-2" x2="4" y2="-2"/><line x1="-4" y1="2" x2="4" y2="2"/></g>
     <g transform="translate(50 317)"><circle r="4"/><line x1="-2" y1="-4" x2="-2" y2="4"/><line x1="2" y1="-4" x2="2" y2="4"/></g>
     <g transform="translate(150 317)"><circle r="4"/><line x1="-2" y1="-4" x2="-2" y2="4"/><line x1="2" y1="-4" x2="2" y2="4"/></g>
-    <g class="vw"><g transform="translate(70 175.6)"><circle r="4"/><line x1="-2" y1="-4" x2="-2" y2="4"/><line x1="2" y1="-4" x2="2" y2="4"/></g>
-      <g transform="translate(75 188.1)"><circle r="4"/><line x1="-2" y1="-4" x2="-2" y2="4"/><line x1="2" y1="-4" x2="2" y2="4"/></g></g>
     <!-- outside the roof door: weather-resistant GFCI in an in-use cover -->
     <g transform="translate(-12 272)"><circle r="4"/><line x1="-4" y1="-2" x2="4" y2="-2"/><line x1="-4" y1="2" x2="4" y2="2"/><text x="-7" y="-6" text-anchor="middle">WP GFCI</text></g>
   </g>
@@ -158,7 +154,7 @@ ul{margin:0;padding-left:18px}li{margin:0 0 6px}
 <h2>Circuits</h2>
 <div class="tw"><table>
 <tr><th>#</th><th>Circuit</th><th>Serves</th></tr>
-<tr><td>1</td><td>20 A, 120 V, combination AFCI breaker, 12 AWG</td><td>The 8 receptacles in the addition (and the 2 on the kept wall in the wall-kept design)</td></tr>
+<tr><td>1</td><td>20 A, 120 V, combination AFCI breaker, 12 AWG</td><td>The 8 receptacles in the addition</td></tr>
 <tr><td>2</td><td>20 A, 120 V, combination AFCI breaker, 12 AWG</td><td>The 4 receptacles in the attic room, and the weather-resistant GFCI receptacle outside the roof door</td></tr>
 <tr><td>3</td><td>15 A, 120 V, combination AFCI breaker, 14 AWG</td><td>All the lights, the fan box, the stair light, the exterior light, and the hard-wired smoke and CO alarms</td></tr>
 <tr><td>4</td><td>Dedicated circuit for the heat pump, sized from its nameplate (minimum circuit ampacity and maximum breaker)</td><td>The Pioneer 9,000 BTU outdoor unit, which feeds its indoor head. A disconnect within sight of the outdoor unit</td></tr>
@@ -182,7 +178,7 @@ ul{margin:0;padding-left:18px}li{margin:0 0 6px}
 <h2>Code requirements this layout follows</h2>
 <div class="tw"><table>
 <tr><th>Requirement</th><th>Where it comes from</th><th>In this layout</th></tr>
-<tr><td>Receptacles along every wall so that no point along the floor line is more than 6 ft from one; any wall space 2 ft or wider counts, and so do the faces of the half walls round the stair</td><td>NEC 210.52(A)</td><td>12 receptacles (14 in the wall-kept design), never more than 12 ft apart along a wall and within 6 ft of each doorway and corner</td></tr>
+<tr><td>Receptacles along every wall so that no point along the floor line is more than 6 ft from one; any wall space 2 ft or wider counts, and so do the faces of the half walls round the stair</td><td>NEC 210.52(A)</td><td>12 receptacles, never more than 12 ft apart along a wall and within 6 ft of each doorway and corner</td></tr>
 <tr><td>Arc-fault (AFCI) protection on all 120 V, 15 and 20 A circuits feeding bedrooms, family rooms, dens, hallways and similar rooms, and on extensions of existing circuits into them</td><td>NEC 210.12(A) and (D)</td><td>Circuits 1 to 3 on combination AFCI breakers</td></tr>
 <tr><td>Tamper-resistant receptacles throughout the dwelling</td><td>NEC 406.12</td><td>All receptacles</td></tr>
 <tr><td>Ground-fault (GFCI) protection outdoors; weather-resistant receptacle with an in-use (bubble) cover in a wet location</td><td>NEC 210.8(A), 406.9</td><td>The receptacle outside the roof door</td></tr>
@@ -212,8 +208,4 @@ ul{margin:0;padding-left:18px}li{margin:0 0 6px}
 </ul>
 </section>
 </div>
-<script>
-(function(){var p=document.getElementById('plan'),b=[].slice.call(document.querySelectorAll('[data-v]'));
-b.forEach(function(x){x.addEventListener('click',function(){p.classList.toggle('wall',x.dataset.v==='wall');b.forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false');});});});})();
-</script>
 </body></html>
