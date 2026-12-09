@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta name="robots" content="noindex,nofollow,noarchive"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<style>#newbar,#ask-claude,#ask-hint,.laysel,#walk-lay,#dormers,div[aria-labelledby="lg-dorms"],section.panel:has(#colors-tab),.lgroup-s,.lgroup-h small,#l-final,#l-finalv2,#l-attic,#l-add2,#l-add3,#l-link,#l-shed3,#l-awd,#l-stairup,#l-inset,#l-rdeck,#l-dwall,#l-glass,#l-overhang,#l-dormA,#l-dormB,#l-dormC,#l-dormD,#l-shrubs,#l-trees,#l-lot,#l-septic{display:none!important}</style><title>For Corey: attic addition 3D model</title>
+<style>#newbar,#ask-claude,#ask-hint,.laysel,#walk-lay,#dormers,div[aria-labelledby="lg-dorms"],section.panel:has(#colors-tab),.lgroup-s,.lgroup-h small,#l-final,#l-finalv2,#l-kroom,#l-attic,#l-add2,#l-add3,#l-link,#l-shed3,#l-awd,#l-stairup,#l-inset,#l-rdeck,#l-dwall,#l-glass,#l-overhang,#l-dormA,#l-dormB,#l-dormC,#l-dormD,#l-shrubs,#l-trees,#l-lot,#l-septic{display:none!important}</style><title>For Corey: attic addition 3D model</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -196,8 +196,11 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
               <button type="button" id="l-finalv2" data-layer="finalv2" aria-pressed="false">Final v2</button>
               <button type="button" id="l-finalv3" data-layer="finalv3" aria-pressed="false">Final v3: whole wall open</button>
               <button type="button" id="l-finalv3w" data-layer="finalv3w" aria-pressed="false">Final v3: wall kept, 8 ft opening</button>
+              <button type="button" id="l-kroom" data-layer="kroom" aria-pressed="false">Room over the kitchen</button>
             </div>
             <div class="laysel"><label for="lay-sel">Furniture layout, from your attic page</label><select id="lay-sel"></select></div>
+            <div class="laysel"><label for="sid-sel">Addition siding, Final v3</label><select id="sid-sel"></select></div>
+            <div class="laysel"><label for="hc-sel">House colour, the house and the addition</label><select id="hc-sel" class="hc-sel"></select></div>
             <div class="lgrid">
               <button type="button" id="l-attic" data-layer="attic" aria-pressed="false">Addition to peak</button>
               <button type="button" id="l-add2" data-layer="add2" aria-pressed="false">Addition −2 ft</button>
@@ -259,6 +262,7 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
       <section class="panel">
         <button type="button" class="panel-tab" id="colors-tab" aria-expanded="false" aria-controls="colors-box">Colors</button>
         <div class="colors" id="colors-box" hidden>
+          <div class="laysel"><label for="hc-sel2">House colour, one click</label><select id="hc-sel2" class="hc-sel"></select></div>
           <div class="seg" role="group" aria-label="What to color">
             <button type="button" id="c-siding" aria-pressed="true">House</button>
             <button type="button" id="c-trim" aria-pressed="false">Window trim</button>
@@ -426,7 +430,7 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
   var SUP = { g: new THREE.Group(), rail: new THREE.Group(), plug: [] };   // main session, what-if layer "Stair up from the hall": the new stair (g), the stretch of hall rail it replaces (rail), the patches that close its openings while it is off (plug)
   var DWO = { old: new THREE.Group(), neu: new THREE.Group() };   // what-if layer "Dining wall out": the stretch of wall and the doorway that it removes (old), and the wide opening that takes their place (neu); built at the level() calls
   var SKYF = (function () { var cx = (STW[0] + STW[2]) / 2, cz = (STW[1] + STW[3]) / 2; return { o: [cx - 23.25, cz - 11.25, cx + 23.25, cz + 11.25], w: [cx - 21.75, cz - 9.75, cx + 21.75, cz + 9.75] }; })();   // the final design's skylight (rev 4.41): VELUX FCM 2246, 22 1/2 x 46 1/2 in outside of its curb (o), 19 1/2 x 43 1/2 in inside (w), centred over the second-story stair flight, long side along it
-  var AFIN = [], AFIN3 = [], HSKF = [];   // AFIN: the final design's finished inside, one per position of the front-door side wall (inset 0, 36), built in the fixtures block: { g floor, walls, trim, plates, steps; c ceiling, lights, skylight well (they go with the roofs); flat / hole the oak floor without and with the stairwell }. HSKF: the hall skylight's marks on the addition floor, hidden in the finished room
+  var AFIN = [], AFIN3 = [], HSKF = [], KRM = null;   // AFIN: the final design's finished inside, one per position of the front-door side wall (inset 0, 36), built in the fixtures block: { g floor, walls, trim, plates, steps; c ceiling, lights, skylight well (they go with the roofs); flat / hole the oak floor without and with the stairwell }. HSKF: the hall skylight's marks on the addition floor, hidden in the finished room
   var minus = function (r, h) { return [[r[0], r[1], h[0], r[3]], [h[2], r[1], r[2], r[3]], [h[0], r[1], h[2], h[1]], [h[0], h[3], h[2], r[3]]].filter(function (q) { return q[2] > q[0] && q[3] > q[1]; }); };   // a plan rectangle with a rectangular hole left out, in up to four pieces
   var AFL = MODEL.plan.top - 131;   // addition floor: level with the bedroom attic floor, i.e. 124 in below the underside of the roof at its highest point (owner's measurement)
   var AOP = { x0: MODEL.attic.x, x1: MODEL.attic.x + MODEL.attic.w, ow: MODEL.attic.x + 4.5, rt: 4.5, xi: MODEL.plan.r[2] - 36 - 6, y0: AFL, y1: MODEL.plan.top - 24 - 8.3, yb: AFL + 0.2 + 88.5, ybF: AFL + 0.2 + 88.5, yb3: AFL + 0.2 + 96, yc3: AFL + 0.2 + 96, z: MODEL.caps[0].r[3], kz: MODEL.attic.z + 85, plug: [], mark: [] }, LAYG = {};   // AOP (rev 4.47, the owner's decision of 2 Dec 2026: open the entire space; sized by the costs session, framing sheet v4): "Final" opens the old wall across the attic's width less a (3) 2x6 post, 4 1/2 in, at each end (ow = x0 + rt; the east end rt short of x1 or of the set-in wall), under a 3-ply 1 3/4 x 11 7/8 in 2.0E LVL whose bottom is level with the B1 soffit: yb = 88 1/2 in (7 ft 4 1/2 in) clear above the oak floor; ybF the same for "Final, no wall"; the 8 ft opening (ow 7, yb 96 in clear) of rev 4.44-4.46 is retired. Earlier notes: the bedroom attic opened to the addition (rev 4.43 with a furniture layout, full width; since rev 4.44 in the final design itself, the owner's answers of 1 Dec 2026: an opening about 8 ft wide at the front-door end of the bedroom wing's tall wall, where the new stairs arrive). x0..x1 the attic's inside width; the opening runs ow..x1 (ow..xi with the front-door wall set in 3 ft), from the floor y0 up to yb, the underside of the drywall round its LVL header, 96 in clear above the oak floor (3-ply 1 3/4 x 11 7/8 in, about 2 1/2 in below the flat ceiling y1); the plug pieces of the wall run ow..x1 from y0 to y1. ("Final, no wall", revs 4.45-4.47, is dropped in rev 4.48.) Final v3 (rev 4.48, state.v3): ceiling yc3 = 96 in clear, its header's underside yb3 = 93 3/8 in clear; plug kinds: 'w' x0..ow (open only with no wall), 'a' ow..xi, 'b' xi..x1 (closed while the wall is set in); kz the knee wall (the attic page's z 85); plug the pieces of wall and siding that fill it otherwise; mark the attic floor's zone marks. LAYG: the layouts' furniture
@@ -1004,6 +1008,49 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
         kf.flush(); kh.flush(); k.flush(); kc.flush(); ko.flush(); k8.flush(); k2.flush(); kF.flush(); ka.flush(); ks.flush(); v.flat = kf.g; v.hole = kh.g; v.g.add(kf.g); v.g.add(kh.g); v.g.add(dw.mesh(M.wall));
         v.o.add(dq.mesh(M.wall)); v.o8.add(d8.mesh(M.wall)); if (d2.p.length) v.o2.add(d2.mesh(M.wall)); v.oF.add(dF.mesh(M.wall)); v.o.add(v.o8); v.o.add(v.o2); v.o.add(v.oF); v.g.add(v.o); v.c.add(v.ac); v.ac.add(v.sl);
         v.g.userData.isNew = v.c.userData.isNew = true; v.g.visible = v.c.visible = false; scene.add(v.g); scene.add(v.c); SET[1].push(v); }); });
+    // ---- layer "Room over the kitchen" (rev 4.63, the owner's request of 9 Dec 2026): a door from the finished addition through the kitchen wing's tall wall into the
+    // attic over the kitchen, finished like the bedroom attic: oak floor at the addition's floor level (assumed: the same framing as over the bedrooms), a 4 ft knee
+    // wall where the kitchen roof's underside comes down to 4 ft, end walls at the kitchen-dining wall (KR.xk) and the house's end wall, and a sloped drywall ceiling
+    // under the roof, which goes with the roofs. A 60 x 24 in desk with a chair against the knee wall, and the room's sizes. The door is drawn shut, 30 x 80 in in a
+    // cased opening; the walk does not go through it. Shown with the final design (apply()). ----
+    KRM = (function () { var g = new THREE.Group(), gr = new THREE.Group(), gl = new THREE.Group(), k = new Kit(g), kr = new Kit(gr), cK = MODEL.caps[1], y = AFL;
+      var ky = function (z) { return EAVE + cK.pitch * (cK.r[3] - z) - 8.5; }, x0 = KR.xk + 4.5, x1 = KR.x1, z0 = KR.z0, kz = cK.r[3] - (y + 48 - EAVE + 8.5) / cK.pitch, zw = cK.r[1] - 1;   // zw: the addition's face of that wall
+      var Q = function (a) { return [a[0] * IN, a[1] * IN, a[2] * IN]; }, Qd = function (bt, pts) { bt.quad.apply(bt, pts.map(Q)); };
+      tq(k.T.oak, [x0, y + 0.2, z0], [x1, y + 0.2, z0], [x0, y + 0.2, kz], 72, 18, x0, z0);   // oak floor to the knee wall
+      k.wht.box(x0, y, kz, x1, y + 48, kz + 0.5); k.wht.box(x0, y, kz - 0.6, x1, y + 4.5, kz);   // the knee wall and its baseboard
+      [x0, x1].forEach(function (x) { Qd(k.wht, [[x, y, z0], [x, y, kz], [x, ky(kz), kz], [x, ky(z0), z0]]); k.wht.box(x0 === x ? x : x - 0.6, y, z0, x0 === x ? x + 0.6 : x, y + 4.5, kz); });   // end walls, baseboards
+      var dx0 = 47, dx1 = 77, dh = 80;   // the doorway: 30 x 80 in
+      Qd(k.wht, [[x0, y, z0], [dx0, y, z0], [dx0, ky(z0), z0], [x0, ky(z0), z0]]); Qd(k.wht, [[dx1, y, z0], [x1, y, z0], [x1, ky(z0), z0], [dx1, ky(z0), z0]]); Qd(k.wht, [[dx0, y + dh, z0], [dx1, y + dh, z0], [dx1, ky(z0), z0], [dx0, ky(z0), z0]]);   // the tall wall's room face, open at the door
+      Qd(kr.wht, [[x0, ky(z0) - 0.5, z0], [x1, ky(z0) - 0.5, z0], [x1, ky(kz) - 0.5, kz], [x0, ky(kz) - 0.5, kz]]);   // sloped drywall ceiling under the roof
+      var kd = function (bt, x, z, rr, off) { var p = -cK.pitch, nn = Math.sqrt(1 + p * p), yz = ky(z) - 0.5 - off, P = function (a) { var d = rr * Math.sin(a) / nn; return [(x + rr * Math.cos(a)) * IN, (yz + p * d) * IN, (z + d) * IN]; };   // a disc in the sloped ceiling
+        for (var i = 0; i < 16; i++) { var a0 = i / 16 * 2 * Math.PI, a1 = (i + 1) / 16 * 2 * Math.PI; bt.p.push.apply(bt.p, [x * IN, yz * IN, z * IN].concat(P(a0), P(a1))); } };
+      [x0 + 21, x1 - 21].forEach(function (x) { kd(kr.wht, x, 118, 3.3, 0.1); kd(kr.lit, x, 118, 2.3, 0.18); });   // two recessed lights
+      var cas = function (z, sg) { var f = z + sg * 0.6, za = Math.min(z, f), zb = Math.max(z, f); k.wht.box(dx0 - 3.5, y, za, dx0, y + dh + 3.5, zb); k.wht.box(dx1, y, za, dx1 + 3.5, y + dh + 3.5, zb); k.wht.box(dx0 - 3.5, y + dh, za, dx1 + 3.5, y + dh + 3.5, zb); };
+      cas(zw, -1); cas(z0, 1);   // flat casings on both faces
+      k.wht.box(dx0 - 0.75, y, zw, dx0, y + dh, z0); k.wht.box(dx1, y, zw, dx1 + 0.75, y + dh, z0); k.wht.box(dx0, y + dh - 0.75, zw, dx1, y + dh, z0);   // the opening lined through the wall
+      tq(k.T.oak, [dx0, y + 0.2, zw], [dx1, y + 0.2, zw], [dx0, y + 0.2, z0], 72, 18, dx0, zw);   // the floor carried through
+      var lf = new Batch(), lk = new Batch(); lf.box(dx0 + 0.3, y + 0.5, z0 + 0.6, dx0 + 1.7, y + dh - 0.2, z0 + 30.6);   // the door, 30 x 80 in, standing open against the room's wall, hinged at the dining end
+      [[z0 + 3.6, z0 + 27.6, 8, 38], [z0 + 3.6, z0 + 27.6, 42, 76]].forEach(function (q) { lf.box(dx0 + 1.7, y + q[2], q[0], dx0 + 2, y + q[3], q[1]); lf.box(dx0, y + q[2], q[0], dx0 + 0.3, y + q[3], q[1]); });
+      lk.box(dx0 + 1.7, y + 35, z0 + 26, dx0 + 3.9, y + 37, z0 + 27); lk.box(dx0 + 3.3, y + 35.4, z0 + 21.5, dx0 + 3.9, y + 36.6, z0 + 27); lk.box(dx0 - 1.9, y + 35, z0 + 26, dx0 + 0.3, y + 37, z0 + 27);
+      // rev 4.66 (the owner, 9 Dec 2026: "the kitchen can just stay open"): no door, an open cased doorway; the leaf above is no longer added
+      plate(k, (dx1 + 6), zw, 0, -1, y + 48, 's'); plate(k, 40, kz - 0.6, 0, -1, y + 14, 'o'); plate(k, 84, kz - 0.6, 0, -1, y + 14, 'o');   // switch by the door in the addition; outlets on the knee wall
+      var dm = function (c) { return new THREE.MeshLambertMaterial({ color: c, side: THREE.DoubleSide }); }, DW = dm(0x8b6b49), DL = dm(0x2e3338), DC = dm(0x3a444c), DS = dm(0x10151a), dt = new Batch(), dl = new Batch(), dc = new Batch(), ds = new Batch();
+      var cx = (x0 + x1) / 2, ze = kz - 0.6, zf = ze - 24;   // the desk: 60 x 24 in, 30 in high, against the knee wall, centred on the room
+      dt.box(cx - 30, y + 28.5, zf, cx + 30, y + 30, ze); [[-29, zf + 1], [27, zf + 1], [-29, ze - 3], [27, ze - 3]].forEach(function (q) { dl.box(cx + q[0], y, q[1], cx + q[0] + 2, y + 28.5, q[1] + 2); });
+      ds.box(cx - 12, y + 34, ze - 5, cx + 12, y + 47, ze - 4); dl.box(cx - 1, y + 30, ze - 6, cx + 1, y + 34, ze - 4); dl.box(cx - 4, y + 30, ze - 8, cx + 4, y + 30.5, ze - 3);   // monitor on a stand
+      dc.box(cx - 10, y + 17, zf - 18, cx + 10, y + 19.5, zf + 2); dc.box(cx - 10, y + 19.5, zf - 20, cx + 10, y + 38, zf - 17.5); dl.box(cx - 1, y + 3, zf - 9, cx + 1, y + 17, zf - 7); dl.box(cx - 11, y, zf - 19, cx + 11, y + 3, zf + 1);   // chair
+      g.add(dt.mesh(DW)); g.add(dl.mesh(DL)); g.add(dc.mesh(DC)); g.add(ds.mesh(DS));
+      // the room's sizes: lines on the floor and on the end wall, with labels
+      var KDC = css('--m-dim'), L = [], s2 = function (a, b) { L.push(a[0] * IN, a[1] * IN, a[2] * IN, b[0] * IN, b[1] * IN, b[2] * IN); }, yl = y + 1, hs = function (h) { return cK.r[3] - (y + h - EAVE + 8.5) / cK.pitch; };
+      s2([x0, yl, z0 + 6], [x1, yl, z0 + 6]); s2([x0 + 6, yl, z0], [x0 + 6, yl, kz]); s2([x1 - 3, y, z0 + 2], [x1 - 3, ky(z0) - 1, z0 + 2]); s2([x1 - 3, y, kz - 2], [x1 - 3, y + 48, kz - 2]);
+      s2([x0 + 2, yl, hs(80)], [x1 - 2, yl, hs(80)]);
+      var gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(L, 3)); gl.add(new THREE.LineSegments(gg, new THREE.LineBasicMaterial({ color: new THREE.Color(KDC) })));
+      label('Room ≈ ' + ftin(x1 - x0) + ' × ' + ftin(kz - z0) + ' to the knee wall (≈ ' + Math.round((x1 - x0) * (kz - z0) / 144) + ' sq ft)', cx, z0 + 22, y + 92, gl, 0.75, KDC);
+      label('Ceiling ≈ ' + ftin(ky(z0) - y) + ' at the door wall', x1 - 14, z0 + 10, y + 70, gl, 0.6, KDC);
+      label('Knee wall 4′0″', x1 - 14, kz - 10, y + 56, gl, 0.6, KDC);
+      label('6′8″ headroom line: ' + ftin(hs(80) - z0) + ' from the door wall', cx, hs(80), y + 6, gl, 0.55, KDC);
+      label('Desk 5′0″ × 2′0″', cx, zf - 4, y + 44, gl, 0.55, KDC);
+      k.flush(); kr.flush(); [g, gr, gl].forEach(function (q) { q.userData.isNew = true; q.visible = false; scene.add(q); }); return { g: g, r: gr, l: gl, kz: kz, hole: [dx0, dx1, y + 0.3, y + dh, zw - 2.5, z0 - 0.3], room: [x0, z0, x1, kz] }; })();
     Km.flush(); Kl.flush(); Kr.flush(); Kc.flush();
   })();
   // ---- furniture layouts from the attic page (rev 4.43; the owner, 1 Dec 2026: "I want to make sure that I can see the different layouts based on the inside").
@@ -1460,8 +1507,8 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
       ar.quad(P(a, 0, c), P(a, 0, d), P(b, 0, d), P(b, 0, c)); ar.quad(P(a, -8, c), P(b, -8, c), P(b, -8, d), P(a, -8, d));
       ar.quad(P(a, -8, c), P(a, -8, d), P(a, 0, d), P(a, 0, c)); ar.quad(P(b, -8, c), P(b, 0, c), P(b, 0, d), P(b, -8, d)); ar.quad(P(a, -8, c), P(a, 0, c), P(b, 0, c), P(b, -8, c)); ar.quad(P(a, -8, d), P(b, -8, d), P(b, 0, d), P(a, 0, d)); });   // the roof, flush with both walls: no overhang; the final design's has the skylight's opening
     // diagonal boards that carry on the angle of the wing on each side and meet at the middle of the wall
-    var cB = MODEL.caps[0], cK = MODEL.caps[1], fB = riseFn(cB), fK = riseFn(cK), zm = (z0 + z1) / 2;
-    var sq = function (x, za, zb, ya, yb) { if (yb - ya < 0.01) return;
+    var cB = MODEL.caps[0], cK = MODEL.caps[1], fB = riseFn(cB), fK = riseFn(cK), zm = (z0 + z1) / 2, FC = gS.userData.faces = []; gS.userData.cx = (PL.r[0] + xe) / 2;   // FC: the outside wall faces, for "Addition siding" (rev 4.61)
+    var sq = function (x, za, zb, ya, yb) { if (yb - ya < 0.01) return; FC.push([x, za, zb, ya, yb]);
       [[za, Math.min(zb, zm), cB, fB], [Math.max(za, zm), zb, cK, fK]].forEach(function (h) { if (h[1] - h[0] > 0.01) asd.wallQuad(x, h[0], x, h[1], ya, ya, yb, yb, { p: h[2].pitch, sa: h[3](x, h[0]), sb: h[3](x, h[1]) }); }); };
     // Layer "Roof overhang" (rev 4.42, the owner's request of 1 Dec 2026): the roof carried 2 ft past both long side walls, as on the roof link idea, for every version
     // here (the final design's too). Its edge is like the house's flat-roof edges: an 8 in board in the house colour under a thin dark metal edge, the underside in the
@@ -1524,10 +1571,10 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
             B(tr, za, za + 2.5, ya, yb, 0.75, -6.75); B(tr, zb - 2.5, zb, ya, yb, 0.75, -6.75); B(tr, za + 2.5, zb - 2.5, ya, ya + 2.5, 0.75, -6.75); B(tr, za + 2.5, zb - 2.5, yb - 2.5, yb, 0.75, -6.75);   // the frame, as the kitchen window's: 2 1/2 in, through the wall
             B(gl, za + 2.5, zb - 2.5, ya + 2.5, yb - 2.5, -2.4, -3.6);   // one tall pane
             var zk = (za + zb) / 2 + 4; B(tr, zk - 2.2, zk + 2.2, ya + 0.5, ya + 2, -6.75, -8.1); B(hk, zk - 0.45, zk + 0.45, ya + 1.2, ya + 1.9, -8.1, -10.6);   // the casement's crank: its housing on the frame, the folded handle
-          } else {   // the door: like the back door by the hot tub, a dark leaf with three panes, white on its room side; a black lever and deadbolt on both faces; one step up inside
+          } else {   // the door: a full-glass door (rev 4.65; three panes like the back door by the hot tub before), dark frame, white on its room side; a black lever and deadbolt on both faces; one step up inside
             var um = -3, a = za + 3.3, yk = ya + 36, lh = (80 - 8 - 6 - 6) / 3;
-            B(dr, za + 0.5, zb - 0.5, ya, yb, um + 1.25, um - 1.25); B(di, za + 0.5, zb - 0.5, ya, yb, um - 1.25, um - 1.65);
-            for (var li = 0; li < 3; li++) B(gl, za + 6, zb - 6, ya + 8 + li * (lh + 3), ya + 8 + li * (lh + 3) + lh, um + 1.7, um - 1.7);
+            [[za + 0.5, za + 4.5, ya, yb], [zb - 4.5, zb - 0.5, ya, yb], [za + 4.5, zb - 4.5, ya, ya + 9], [za + 4.5, zb - 4.5, yb - 4.5, yb]].forEach(function (q) { B(dr, q[0], q[1], q[2], q[3], um + 1.25, um - 1.25); B(di, q[0], q[1], q[2], q[3], um - 1.25, um - 1.65); });
+            B(gl, za + 4.5, zb - 4.5, ya + 9, yb - 4.5, um + 0.25, um - 0.25);   // rev 4.65 (the owner, 9 Dec 2026): one full pane of clear glass in a frame, in place of three panes in a solid leaf, so you can see through
             [[um + 1.25, 1], [um - 1.65, -1]].forEach(function (f) { var q2 = function (y0z, y1z, y0, y1, t0, t1) { B(hk, y0z, y1z, y0, y1, f[0] + f[1] * t0, f[0] + f[1] * t1); };
               q2(a - 1.3, a + 1.3, yk - 1.3, yk + 1.3, 0, 0.3); q2(a - 0.45, a + 0.45, yk - 0.45, yk + 0.45, 0.3, 1.5); q2(a - 0.5, a + 4.6, yk - 0.4, yk + 0.4, 1.1, 1.7); q2(a - 1.25, a + 1.25, yk + 5, yk + 7.5, 0, 0.6); });
             B(st, za - 3, zb + 3, AFL, ya, -6, -17);
@@ -1547,6 +1594,48 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
   })();
   var AWD = [0, 36].map(function (ins) { var g = newG(); g.d = addition(ADDV.add2, g.w, g.r, g.s, ins, AWIN, false, 4.75, 'joist'); return g; });   // rev 4.48: Final's 2x12 joists slope ¼ in per ft to the drain on the front-door side
   var AWD3 = [0, 36].map(function (ins) { var g = newG(); g.d = addition(ADDV.add2, g.w, g.r, g.s, ins, AWIN, false, 4.75, 'deck'); return g; });   // Final v3 (rev 4.48): the same with the roof sloping 1/4 in per ft, 218 in at the front-door side to about 222 3/4 in at the living-room side
+  // ---- "Addition siding" (rev 4.61, the owner's request of 5 Dec 2026, options researched by the attic session): other cladding for Final v3's outside walls only; the
+  // house keeps its own. Each option is its own mesh on the same wall faces (g.s.userData.faces), shown in place of the diagonal boards; options other than "match"
+  // also make the addition's window frames and roof-edge boards matte black. Board sizes: wood and charred boards 5 1/2 in, metal panels 16 in with a raised seam,
+  // board-and-batten 12 in boards with 2 1/2 in battens. Outside only: the walk does not change. ----
+  var ASID = (function () {   // (named ADS in rev 4.61, which clashed with the stair patch ADS above and left that patch showing; renamed in rev 4.65)
+    var tx = function (w, h, fn, tw, th) { var c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); var t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.userData = { tw: tw, th: th }; return t; };
+    var rnd = rgen(4611), boards = function (base, dark, lite, groove) { return function (c, w, h) {   // one 5 1/2 in board, 48 in tall, with grain and a groove at its edge
+      c.fillStyle = base; c.fillRect(0, 0, w, h);
+      for (var k = 0; k < 26; k++) { c.strokeStyle = rnd() < 0.5 ? dark : lite; c.globalAlpha = 0.18 + rnd() * 0.25; c.lineWidth = 0.6 + rnd() * 1.4; var x = 4 + rnd() * (w - 8); c.beginPath(); c.moveTo(x, 0); for (var y = 0; y <= h; y += 16) c.lineTo(x + Math.sin(y / 40 + k) * 2.2, y); c.stroke(); }
+      c.globalAlpha = 1; c.fillStyle = groove; c.fillRect(0, 0, 3, h); c.fillStyle = 'rgba(255,255,255,0.08)'; c.fillRect(3, 0, 2, h); }; };
+    var T = {
+      wood: tx(64, 512, boards('#a97a4e', '#6f4a2a', '#c99a6c', '#3e2816'), 5.5, 48),
+      char: tx(64, 512, function (c, w, h) { boards('#211e1c', '#0d0c0b', '#3a3430', '#070606')(c, w, h); c.strokeStyle = 'rgba(70,62,56,0.55)'; c.lineWidth = 1;   // the alligator crazing of charred boards
+        for (var y = 6; y < h; y += 7 + rnd() * 6) { c.beginPath(); c.moveTo(4, y); c.lineTo(w, y + (rnd() - 0.5) * 3); c.stroke(); } }, 5.5, 48),
+      metal: tx(128, 64, function (c, w, h) { var g = c.createLinearGradient(0, 0, w, 0); g.addColorStop(0, '#26292c'); g.addColorStop(0.5, '#2e3134'); g.addColorStop(1, '#26292c'); c.fillStyle = g; c.fillRect(0, 0, w, h); }, 16, 16),
+      bb: tx(64, 64, function (c, w, h) { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(0,0,0,0.05)'; for (var k = 0; k < 60; k++) c.fillRect(rnd() * w, rnd() * h, 1, 3); }, 12, 12) };
+    var lm = function (o) { return new THREE.MeshLambertMaterial(Object.assign({ side: THREE.DoubleSide }, o)); };
+    var MT = { wood: lm({ map: T.wood }), char: lm({ map: T.char }), metal: lm({ map: T.metal }), seam: lm({ color: 0x3a3e42 }), bbC: lm({ map: T.bb, color: 0x35383c }), bbB: lm({ map: T.bb, color: 0x4b5866 }), black: lm({ color: 0x1d1e20 }) };
+    var OPTS = [['match', 'Match the house: diagonal, blue-gray'], ['wood', 'Natural wood, vertical'], ['metal', 'Dark metal, vertical'], ['bbC', 'Board-and-batten, charcoal'], ['bbB', 'Board-and-batten, deep blue-gray'], ['char', 'Charred wood (shou sugi ban)'], ['mix', 'Mixed: dark metal with wood at the roof door']];
+    function face(bt, f, o, tw, th) { var x = f[0] + o * 0.05, P = function (z, y) { return [x * IN, y * IN, z * IN]; }, a = P(f[1], f[3]), b = P(f[2], f[3]), c = P(f[2], f[4]), d = P(f[1], f[4]);
+      bt.p.push.apply(bt.p, a.concat(b, c, a, c, d)); var U = function (z, y) { return [z / tw, y / th]; }; bt.uv.push.apply(bt.uv, U(f[1], f[3]).concat(U(f[2], f[3]), U(f[2], f[4]), U(f[1], f[3]), U(f[2], f[4]), U(f[1], f[4]))); }
+    function ribs(bt, f, o, step, wd, dp) { for (var z = Math.ceil(f[1] / step) * step; z < f[2]; z += step) { var za = Math.max(f[1], z - wd / 2), zb = Math.min(f[2], z + wd / 2); if (zb - za > 0.3) bt.box(o < 0 ? f[0] - dp : f[0], f[3], za, o < 0 ? f[0] : f[0] + dp, f[4], zb); } }
+    function mk(g) {   // the options' meshes for one of Final v3's groups
+      var F = g.s.userData.faces, cx = g.s.userData.cx, alt = {};
+      var geo = function (bt) { var gm = new THREE.BufferGeometry(); gm.setAttribute('position', new THREE.Float32BufferAttribute(bt.p, 3)); gm.setAttribute('uv', new THREE.Float32BufferAttribute(bt.uv, 2)); gm.computeVertexNormals(); return gm; };
+      var skin = function (fs, key) { var bt = { p: [], uv: [] }, t = MT[key].map.userData; fs.forEach(function (f) { face(bt, f, f[0] < cx ? -1 : 1, t.tw, t.th); }); return new THREE.Mesh(geo(bt), MT[key]); };
+      var grp = function (parts) { var q = new THREE.Group(); parts.forEach(function (m) { q.add(m); }); q.visible = false; g.s.add(q); return q; };
+      var rb = function (fs, step, wd, dp, mat) { var b = new Batch(); fs.forEach(function (f) { ribs(b, f, f[0] < cx ? -1 : 1, step, wd, dp); }); return b.mesh(mat); };
+      var W = F.filter(function (f) { return f[0] < cx; }), E = F.filter(function (f) { return f[0] >= cx; });
+      alt.wood = grp([skin(F, 'wood')]); alt.char = grp([skin(F, 'char')]);
+      alt.metal = grp([skin(F, 'metal'), rb(F, 16, 0.8, 1, MT.seam)]);
+      alt.bbC = grp([skin(F, 'bbC'), rb(F, 12, 2.5, 0.75, MT.bbC)]); alt.bbB = grp([skin(F, 'bbB'), rb(F, 12, 2.5, 0.75, MT.bbB)]);
+      alt.mix = grp([skin(E, 'metal'), rb(E, 16, 0.8, 1, MT.seam), skin(W, 'wood')]);   // metal on the front-door side, natural wood on the living-room side wall with the door to the roof
+      g.alt = alt; g.trim = []; [g.d, g.r].forEach(function (root) { if (root) root.traverse(function (m) { if (m.isMesh && (m.material === M.trim || m.material === M.fascia)) g.trim.push({ m: m, o: m.material }); }); });
+    }
+    AWD3.forEach(mk);
+    return { opts: OPTS, show: function (g, k) {   // apply(): which cladding the group shows
+      MT.bbB.color.copy(M.siding.color).multiplyScalar(0.78);   // a shade darker than the house colour, following the colour wheel
+      g.s.children.forEach(function (c) { if (!g.alt || Object.keys(g.alt).every(function (a) { return g.alt[a] !== c; })) c.visible = k === 'match'; });
+      Object.keys(g.alt).forEach(function (a) { g.alt[a].visible = a === k; });
+      g.trim.forEach(function (t) { t.m.material = k === 'match' ? t.o : MT.black; }); } };
+  })();
 
   var AGG = {}; Object.keys(ADDV).forEach(function (k) { AGG[k] = [0, 36].map(function (ins) { var g = newG(); addition(ADDV[k], g.w, g.r, g.s, ins, null, true); return g; }); });   // the same three additions with glass side walls ("Glass side walls" layer)
   // The hall skylight (HSKY) is in the flat roof that every addition covers. With an addition on, its curb and glass are hidden and its place
@@ -1961,7 +2050,7 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
   POINTS.push({ name: 'Addition', level: 'add', x: A.x + A.w / 2, z: A.z + A.low + A.stand / 2 });
   var SUV = [20, 52, 1.0, 0.18]; POINTS.push({ name: 'Second-story stairs', level: 'main', su: 1, x: SUV[0], z: SUV[1], yaw: SUV[2], pitch: SUV[3] });   // in the hall beside the planned stair up; starting here switches its layer on
   var START = { name: 'Hall', level: 'main', x: 150, z: 30, yaw: 1.57, pitch: -0.2 };   // where the "3D" button puts you: in the hall by the entry, looking along it toward the living room
-  var WNAME = { main: [[69.9, -2, 245.6, 66.3, 'Hall'], [-95.2, 12.7, 69.9, 66.3, 'Hall'], [171.1, -77, 245.6, -2, 'Entry']], lower: [[-97.2, -37, 97.8, 82.7, 'Lower hall'], [30.4, -106.1, 97.8, -37, 'Lower hall']], add: [[AOP.x0, AOP.kz, AOP.x1, AOP.z, 'Attic room']] };   // rooms whose name is settled by where you stand (plan rectangles); anywhere else takes the name of the nearest room label
+  var WNAME = { main: [[69.9, -2, 245.6, 66.3, 'Hall'], [-95.2, 12.7, 69.9, 66.3, 'Hall'], [171.1, -77, 245.6, -2, 'Entry']], lower: [[-97.2, -37, 97.8, 82.7, 'Lower hall'], [30.4, -106.1, 97.8, -37, 'Lower hall']], add: [[AOP.x0, AOP.kz, AOP.x1, AOP.z, 'Attic room']].concat(KRM ? [[KRM.room[0], KRM.room[1] - 6, KRM.room[2], KRM.room[3], 'Room over the kitchen']] : []) };   // rooms whose name is settled by where you stand (plan rectangles); anywhere else takes the name of the nearest room label
   var EYE = 62, look = null, yaw = 0, pitch = 0, saved = null, drag = null;
   function applyLook() { camera.rotation.set(pitch, yaw, 0, 'YXZ'); }
   // WK: the walk's own data. c = grid cell in inches; x0, z0, nx, nz = the plan grid; spots = standing spots; cur = where you stand; doors = inside door leaves, hidden while walking.
@@ -2100,7 +2189,7 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
     WK.cur = null; WK.glide = null; WK.next = null; WK.hover = null; WK.ms = Math.round(performance.now() - t0);
     if (look && old) { var s2 = wkNear(old.x, old.z, old.lev === 'stair' ? 'main' : old.lev) || wkNear(old.x, old.z, 'main') || wkNear(old.x, old.z, 'lower'); if (s2) wkPlace(s2); }
   }
-  function wkSig() { return ['main', 'lower', 'roof', 'wd', 'attic', 'add2', 'add3', 'link', 'shed3', 'inset', 'stairup', 'dormA', 'dormB', 'dormC', 'dormD', 'rdeck', 'dwall', 'glass', 'awd', 'v2', 'v3', 'v3w'].map(function (k) { return state[k] ? 1 : 0; }).join('') + (state.layout || ''); }
+  function wkSig() { return ['main', 'lower', 'roof', 'wd', 'attic', 'add2', 'add3', 'link', 'shed3', 'inset', 'stairup', 'dormA', 'dormB', 'dormC', 'dormD', 'rdeck', 'dwall', 'glass', 'awd', 'v2', 'v3', 'v3w', 'kroom'].map(function (k) { return state[k] ? 1 : 0; }).join('') + (state.layout || ''); }
   function wkSync() { if (WK.sig !== wkSig()) { wkStairUp(); apply(); wkBuild(); } }
   function wkNear(x, z, lev) { var best = null, bd = 1e9; WK.spots.forEach(function (s) { if (lev && s.lev !== lev) return; var d = Math.hypot(s.x - x, s.z - z); if (d < bd) { bd = d; best = s; } }); return best; }
   function wkRoute(a, b) {   // shortest way from one spot to another along the links, as one line of points
@@ -2274,6 +2363,26 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
   document.getElementById('c-reset').addEventListener('click', function () { COL[ctarget].hsv = hex2hsv(COL[ctarget].orig); applyColor(true); });
   ['siding', 'trim'].forEach(function (k) { document.getElementById('c-' + k).addEventListener('click', function () {
     ctarget = k; document.getElementById('c-siding').setAttribute('aria-pressed', k === 'siding' ? 'true' : 'false'); document.getElementById('c-trim').setAttribute('aria-pressed', k === 'trim' ? 'true' : 'false'); applyColor(false); }); });
+  // "House colour" presets (rev 4.62, the owner's request of 5 Dec 2026, colours researched by the attic session): one click sets the siding colour (the house and the
+  // addition's matching boards) and the window-trim colour through the colour wheel above, which stays for fine-tuning; "black edges" also turns the roof-edge
+  // boards (M.fascia, otherwise the house colour) matte black. "Charcoal and wood" puts the addition in natural wood unless another addition siding is chosen.
+  var HCP = [['today', 'Today: blue-gray, cream trim', COL.siding.orig, COL.trim.orig, false], ['wb', 'White and black: warm white, black trim', '#ece9e2', '#1d1e20', true],
+    ['white', 'All white: warm white, white trim', '#ece9e2', '#f4f2ec', false], ['cw', 'Charcoal and wood: charcoal, black trim, wood addition', '#2e3033', '#1d1e20', true],
+    ['green', 'Deep green, black trim', '#2f3a32', '#1d1e20', true], ['putty', 'Putty and black: warm greige, black trim', '#b9ae9c', '#1d1e20', true]];
+  var HCS = document.querySelectorAll('.hc-sel'), EDGE = new THREE.Color(0x1d1e20), HCW = false;   // HCW: the addition's wood was put on by "Charcoal and wood"
+  HCS.forEach(function (se) { var o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'Your own (colour wheel)'; se.appendChild(o0);
+    HCP.forEach(function (p) { var op = document.createElement('option'); op.value = p[0]; op.textContent = p[1]; se.appendChild(op); }); });
+  function houseColour(k, keepWheel) { var p = HCP.filter(function (q) { return q[0] === k; })[0];
+    if (p && !keepWheel) { COL.siding.hsv = hex2hsv(p[2]); COL.trim.hsv = hex2hsv(p[3]); applyColor(true); }
+    M.fascia.color = p && p[4] ? EDGE : M.siding.color;
+    var ss = document.getElementById('sid-sel');
+    if (p && k === 'cw' && !keepWheel && (!state.sid || state.sid === 'match')) { state.sid = 'wood'; HCW = true; if (ss) ss.value = 'wood'; apply(); }
+    else if (!keepWheel && k !== 'cw' && HCW && state.sid === 'wood') { state.sid = 'match'; HCW = false; if (ss) ss.value = 'match'; apply(); }   // the wood came with "Charcoal and wood": it goes with it
+    HCS.forEach(function (se) { se.value = p ? k : ''; }); try { localStorage.setItem('house3d-preset', p ? k : ''); } catch (e) {} }
+  HCS.forEach(function (se) { se.addEventListener('change', function () { houseColour(se.value); }); });
+  try { var hcs = localStorage.getItem('house3d-preset'); if (hcs) houseColour(hcs, true); } catch (e) {}
+  [wheel, cval, cnat].forEach(function (el) { el.addEventListener('input', function () { HCS.forEach(function (se) { se.value = ''; }); }); }); wheel.addEventListener('pointerdown', function () { HCS.forEach(function (se) { se.value = ''; }); });
+  document.getElementById('c-reset').addEventListener('click', function () { HCS.forEach(function (se) { se.value = ''; }); });
   var cotab = document.getElementById('colors-tab'), cobox = document.getElementById('colors-box');
   function openColors(on) { cobox.hidden = !on; cotab.setAttribute('aria-expanded', on ? 'true' : 'false'); }
   cotab.addEventListener('click', function () { if (window.innerWidth < 900) openColors(cobox.hidden); });
@@ -2648,6 +2757,27 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
     return '<svg class="sec" viewBox="-70 -264 312 302" role="img" aria-label="Section through the bedroom wing with dormer option ' + d.L + '. Ceiling ' + ftin(cF) + ' at the windows and ' + ftin(cH) + ' at the high wall."><title>Section, option ' + d.L + '</title>' + o.join('') + '</svg>';
   }
 
+  // rev 4.64 (the owner, 9 Dec 2026: "I want to be able to walk through it as well"): the doorway to the room over the kitchen is cut through every surface of the
+  // house that crosses it (the kitchen wing's tall wall, its siding, the addition's drywall), as copies with the hole in them; apply() shows the copies while the
+  // room is on and the originals otherwise. Only faces that look along z are cut, each into the pieces left, right, below and above the opening.
+  var KCUT = (function () { if (!KRM) return []; var H = KRM.hole, out = [], mine = [KRM.g, KRM.r, KRM.l];
+    var inMine = function (o) { for (var q = o; q; q = q.parent) if (mine.indexOf(q) >= 0) return true; return false; };
+    var clip = function (poly, ax, sg, lim) { var r = []; for (var i = 0; i < poly.length; i++) { var A = poly[i], B = poly[(i + 1) % poly.length], ina = sg * (A.v[ax] - lim) <= 0, inb = sg * (B.v[ax] - lim) <= 0;
+      if (ina) r.push(A); if (ina !== inb) { var t = (lim - A.v[ax]) / (B.v[ax] - A.v[ax]); r.push({ v: A.v.map(function (q, j) { return q + (B.v[j] - q) * t; }) }); } } return r; };
+    var X0 = H[0] * IN, X1 = H[1] * IN, Y0 = H[2] * IN, Y1 = H[3] * IN, ZA = H[4] * IN, ZB = H[5] * IN;
+    var cands = []; scene.traverse(function (o) { if (o.isMesh && !inMine(o) && o.geometry && o.geometry.attributes.position && !o.geometry.index) cands.push(o); });
+    cands.forEach(function (o) { o.updateMatrixWorld(true); if (!o.matrixWorld.equals(new THREE.Matrix4())) return;
+      var pa = o.geometry.attributes.position.array, ua = o.geometry.attributes.uv ? o.geometry.attributes.uv.array : null, P = [], U = [], hit = false;
+      for (var t = 0; t < pa.length / 9; t++) { var vs = [0, 1, 2].map(function (j) { var i = t * 3 + j; return { v: [pa[i * 3], pa[i * 3 + 1], pa[i * 3 + 2]].concat(ua ? [ua[i * 2], ua[i * 2 + 1]] : []) }; });
+        var zs = vs.map(function (q) { return q.v[2]; }), xs = vs.map(function (q) { return q.v[0]; }), ys = vs.map(function (q) { return q.v[1]; });
+        var flatZ = Math.max.apply(null, zs) - Math.min.apply(null, zs) < 0.002, zc = zs[0];
+        if (!(flatZ && zc > ZA && zc < ZB && Math.max.apply(null, xs) > X0 && Math.min.apply(null, xs) < X1 && Math.max.apply(null, ys) > Y0 && Math.min.apply(null, ys) < Y1)) { vs.forEach(function (q) { P.push(q.v[0], q.v[1], q.v[2]); if (ua) U.push(q.v[3], q.v[4]); }); continue; }
+        hit = true;
+        [[[0, 1, X0]], [[0, -1, X1]], [[0, -1, X0], [0, 1, X1], [1, 1, Y0]], [[0, -1, X0], [0, 1, X1], [1, -1, Y1]]].forEach(function (cs) {   // left, right, below, above the opening
+          var poly = vs; cs.forEach(function (c) { if (poly.length) poly = clip(poly, c[0], c[1], c[2]); }); for (var k = 1; k + 1 < poly.length; k++) [poly[0], poly[k], poly[k + 1]].forEach(function (q) { P.push(q.v[0], q.v[1], q.v[2]); if (ua) U.push(q.v[3], q.v[4]); }); }); }
+      if (!hit) return; var gm = new THREE.BufferGeometry(); gm.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); if (ua) gm.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); gm.computeVertexNormals();
+      var c = new THREE.Mesh(gm, o.material); c.castShadow = o.castShadow; c.receiveShadow = o.receiveShadow; c.userData = Object.assign({}, o.userData); c.visible = false; o.parent.add(c); out.push({ o: o, c: c }); });
+    return out; })();
   var state = { real: true, roof: true, attic: false, add2: false, add3: false, main: true, lower: true, ground: true, labels: true, siding: true, wd: true, decks: true, drive: true, trees: false, shrubs: true, rdeck: false, meas: false, inset: false, link: false, shed3: false, dormA: false, dormB: false, dormC: false, dormD: false, lot: false, septic: false, stairup: false, dwall: false, glass: false, awd: false, final: false, finalv2: false, finalv3: false, finalv3w: false, v2: false, v3: false, v3w: false, overhang: false, layout: '' };
   var WLAY = document.getElementById('walk-lay');   // the furniture-layout choice on the walk bar
   function apply() {
@@ -2663,7 +2793,8 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
     LG.forEach(function (g, j) { var on = state.link && j === ii; g.w.visible = on; g.r.visible = on && state.roof; g.s.visible = on && state.siding; });
     [[AG, false], [AGG, true]].forEach(function (S) { Object.keys(S[0]).forEach(function (k) { S[0][k].forEach(function (g, j) { var on = state[k] && j === ii && !!state.glass === S[1] && !(k === 'add2' && state.awd); g.w.visible = on; g.r.visible = on && state.roof; g.s.visible = on && state.siding; }); }); });   // with "Glass side walls" on, the glass version of the addition shows instead
     Object.keys(MADD).forEach(function (k) { MADD[k].forEach(function (g, j) { g.visible = !!(state.meas && !look && state[k] && j === ii); }); });   // the addition's roof dimensions (main session, rev 4.33)
-    AWD3.forEach(function (g, j) { var on = state.add2 && state.awd && !state.glass && !!state.v3 && j === ii; g.w.visible = on; g.r.visible = on && state.roof; g.s.visible = on && state.siding; g.d.visible = !!state.wd; });   // Final v3 (rev 4.48): the final design with the sloped roof and the 8 ft ceiling
+    if (KRM) { var kon = !!(state.kroom || state.v3) && state.add2 && state.awd && !state.glass && state.main; KRM.g.visible = kon; KRM.r.visible = kon && state.roof; KRM.l.visible = kon && !look; KCUT.forEach(function (q) { q.o.visible = !kon; q.c.visible = kon; }); }   // rev 4.63: the room over the kitchen; rev 4.64: its doorway cut through the wall
+    AWD3.forEach(function (g, j) { var on = state.add2 && state.awd && !state.glass && !!state.v3 && j === ii; g.w.visible = on; g.r.visible = on && state.roof; g.s.visible = on && state.siding; g.d.visible = !!state.wd; ASID.show(g, state.sid || 'match'); });   // Final v3 (rev 4.48): the final design with the sloped roof and the 8 ft ceiling
     AWD.forEach(function (g, j) { var on = state.add2 && state.awd && !state.glass && !state.v3 && j === ii; g.w.visible = on; g.r.visible = on && state.roof; g.s.visible = on && state.siding; g.d.visible = !!state.wd; });   // the final design: Addition −2 ft with its windows and door
     var fin = state.add2 && state.awd && !state.glass, sfin = !!(state.stairup && state.main), lay = fin && state.main && state.layout ? state.layout : '', dorm = state.dormA || state.dormB || state.dormC || state.dormD;
     [[AFIN, false], [AFIN3, true]].forEach(function (S) { S[0].forEach(function (v, j) { var on = fin && j === ii && state.main && !!state.v3 === S[1]; v.g.visible = on; v.c.visible = on && state.roof; v.flat.visible = !sfin; v.hole.visible = sfin; v.sl.visible = !dorm; }); }); HSKF.forEach(function (m) { m.visible = !fin; });   // its finished inside; no hall-skylight marks on its floor
@@ -2678,7 +2809,7 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
     G.rdeck.visible = state.rdeck && state.roof; G.rdeckDoor.visible = state.rdeck && state.roof && (state.attic || state.add3 || state.shed3 || (state.add2 && !state.awd));   // the roof link has its own door onto the living-room roof, and so does the final design (layer "Addition windows and doors")
     setReal(state.real);
   }
-  function setLayer(k, on) { if (k === 'real' && on && PRES) setStyle(false); state[k] = on;
+  function setLayer(k, on) { if (k === 'real' && on && PRES) setStyle(false); state[k] = on; if (k === 'kroom' && on && !(state.add2 && state.awd && !state.glass)) setLayer('finalv3', true);
     [['attic', 'add2', 'add3', 'link', 'shed3'], ['dormA', 'dormB', 'dormC', 'dormD']].forEach(function (grp) {   // only one addition version and one dormer option at a time
       if (on && grp.indexOf(k) >= 0) grp.forEach(function (ok) { if (ok !== k) { state[ok] = false; var ob = document.getElementById('l-' + ok); if (ob) ob.setAttribute('aria-pressed', 'false'); } }); });
     if (k === 'glass' && on && !state.attic && !state.add2 && !state.add3) { ['link', 'shed3'].forEach(function (o) { if (state[o]) { state[o] = false; var bo = document.getElementById('l-' + o); if (bo) bo.setAttribute('aria-pressed', 'false'); } }); state.add2 = true; var bg = document.getElementById('l-add2'); if (bg) bg.setAttribute('aria-pressed', 'true'); }   // glass walls are drawn for the three plain additions; with none on, show them on Addition −2 ft
@@ -2706,6 +2837,8 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: u
   // off switches it on ("Addition windows and doors", which keeps the front-door wall where it is); the walk re-reads the scene by itself (layout is in wkSig).
   var LSEL = [document.getElementById('lay-sel'), WLAY];
   LSEL.forEach(function (s) { LAYD.names.forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; s.appendChild(op); }); s.addEventListener('change', function () { setLayout(s.value); }); });
+  (function () { var se = document.getElementById('sid-sel'); ASID.opts.forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; se.appendChild(op); });
+    se.addEventListener('change', function () { state.sid = se.value; HCW = false; if (!state.v3) setLayer('finalv3', true); apply(); }); })();   // rev 4.61: Addition siding
   function setLayout(v) { v = LAYD.L[v] ? v : ''; if (v && !(state.add2 && state.awd && !state.glass)) setLayer('awd', true); if (v && !state.main) setLayer('main', true); state.layout = v; LSEL.forEach(function (s) { s.value = v; }); apply(); }
   Array.prototype.forEach.call(document.querySelectorAll('[data-view]'), function (b) { b.addEventListener('click', function () { setView(b.dataset.view); }); });
 
