@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The box that holds my files (home lab part 3) · TechDaddy</title>
+<meta name="description" content="Set up a NAS, then back it up properly, because spare drives aren&#x27;t a backup.">
+<meta property="og:title" content="The box that holds my files (home lab part 3)">
+<meta property="og:description" content="Set up a NAS, then back it up properly, because spare drives aren&#x27;t a backup.">
+<meta name="theme-color" content="#f3eee2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css?v=20261225b">
+<link rel="stylesheet" href="../guide.css?v=20261225b">
+</head>
+<body>
+<div class="noise"></div>
+
+<nav><div class="bar">
+  <a class="logo" href="../../"><span class="mark">TD</span><span>tech<b>daddy</b></span></a>
+  <div class="links">
+    <a href="../../builds.html">builds</a>
+    <a href="../../services.html">services</a>
+    <a href="../" aria-current="page">guides</a>
+    <a href="../../log.html">log</a>
+    <a href="../../about.html">about</a>
+  </div>
+</div></nav>
+
+<main>
+<header class="page-head"><div class="wrap g-wrap">
+  <div class="eyebrow">// HOME LAB · PART 3 OF 10</div>
+  <h1>The box that holds my files</h1>
+  <p>A NAS is a small box of drives the whole house can reach. Set it up so a dead drive is a shrug, and add a real backup so a mistake is one too.</p>
+</div></header>
+
+<div class="wrap g-wrap guide">
+<section class="g-sec need"><h2>What you need</h2><ul><li>A NAS with two or more drive bays. An old PC running free software such as TrueNAS works too.</li><li>Matching drives made for NAS use. Look for “CMR” in the specs and avoid “SMR”.</li><li>A separate USB drive at least as big as the files you can't lose.</li><li>A wired connection to your router or switch.</li></ul></section>
+<details class="toc"><summary>Jump to a step</summary><ol><li><a href="#s1">Decide how many drives can fail</a></li><li><a href="#s2">Set up the box</a></li><li><a href="#s3">Make shared folders and people</a></li><li><a href="#s4">Connect your computers</a></li><li><a href="#s5">Turn on snapshots</a></li><li><a href="#s6">Back up to a separate drive</a></li><li><a href="#s7">Practice getting a file back</a></li><li><a href="#s8">Turn on alerts</a></li></ol></details>
+<section class="g-sec"><h2>Steps</h2><ol class="steps"><li id="s1"><h3>Decide how many drives can fail</h3><p>Drives wear out. Pick a layout that lets you swap a dead one and carry on.</p><table class="gt"><thead><tr><th>Layout</th><th>Fewest drives</th><th>Can lose</th><th>Space you keep (equal drives)</th></tr></thead><tbody><tr><td data-l="Layout">Mirror (RAID 1)</td><td data-l="Fewest drives">2</td><td data-l="Can lose">1</td><td data-l="Space you keep (equal drives)">Half</td></tr><tr><td data-l="Layout">RAID 5 / RAIDZ1</td><td data-l="Fewest drives">3</td><td data-l="Can lose">1</td><td data-l="Space you keep (equal drives)">All but one drive</td></tr><tr><td data-l="Layout">RAID 6 / RAIDZ2</td><td data-l="Fewest drives">4</td><td data-l="Can lose">2</td><td data-l="Space you keep (equal drives)">All but two drives</td></tr></tbody></table><p>Some brands have their own version that does the same thing and lets you mix drive sizes. Check how many failures it allows.</p><div class="note warn"><b>Careful</b><p>Creating a storage pool erases every drive you put in it. Copy anything you want off those drives first.</p></div></li><li id="s2"><h3>Set up the box</h3><ul><li>Fit the drives, plug it into the network, and follow the maker's first-run page.</li><li>Install every update before you copy files on.</li><li>Make your own admin account with a long, unique password, and turn off the built-in “admin” or guest account if there is one.</li><li>Turn on two-factor sign-in.</li></ul></li><li id="s3"><h3>Make shared folders and people</h3><p>Create a folder for each kind of thing, like Photos, Documents and Movies. Then give each person their own login and only the folders they need. If one laptop gets infected, it can only reach what that person can reach.</p></li><li id="s4"><h3>Connect your computers</h3><p>Use the NAS's name or its address.</p><div class="code"><div class="code-hd"><span>Where to type it</span><button type="button" class="copy">Copy</button></div><pre><code>Windows (File Explorer address bar):   \\NAS-NAME\Photos
+Mac (Finder, Go, Connect to Server):   smb://NAS-NAME/Photos</code></pre></div></li><li id="s5"><h3>Turn on snapshots</h3><p>If your NAS supports them, snapshots keep earlier versions of files so you can undo a delete. Daily, kept for two to four weeks, suits most homes. They live on the same drives, so they still aren't a backup.</p></li><li id="s6"><h3>Back up to a separate drive</h3><p>Extra drives in the NAS copy your mistakes instantly. Delete a file, or catch ransomware, and it's gone from all of them. So use the common 3-2-1 plan:</p><ul><li><b>3</b> copies of anything important</li><li><b>2</b> different kinds of storage</li><li><b>1</b> copy kept away from home</li></ul><p>Plug in the USB drive and open your NAS's backup app. Pick the folders you can't replace, run it at least weekly, and keep several versions. Turn on encryption, and store the key in your password manager and on paper, <b>not</b> only on the NAS.</p><div class="note warn"><b>Careful</b><p>A backup drive that stays plugged in can be erased or hit by a power surge along with everything else. Two USB drives that you swap, with one kept somewhere else, fixes that.</p></div></li><li id="s7"><h3>Practice getting a file back</h3><p>Restore one photo and one whole folder to a different place, and open them. Do this now, and again every few months. A backup you've never restored is only a hope.</p></li><li id="s8"><h3>Turn on alerts</h3><p>Have the NAS email or message you when a drive reports errors, a backup fails, or space runs low. Schedule a monthly drive health test.</p></li></ol></section>
+<section class="g-sec ok"><h2>How to tell it worked</h2><ul><li>You can open the shared folder from two different devices.</li><li>The backup job says “success”, with today's date.</li><li>You restored a file from the USB drive and it opened.</li></ul></section>
+<section class="g-sec"><h2>Common mistakes</h2><ul><li><b>Calling RAID a backup.</b> It protects you from a dead drive and nothing else.</li><li><b>Putting the NAS on the open internet.</b> Don't forward ports to it. Use the private way in from <a href="../7/">Part 7</a>.</li><li><b>Losing the encryption key.</b> Without it, the backup is unreadable, even to you.</li><li><b>Filling it to the top.</b> Plan to add space at about 80% full.</li></ul></section>
+<section class="g-sec"><h2>Official docs</h2><ul class="docs"><li><a href="https://www.truenas.com/blog/raid-levels-explained/" target="_blank" rel="noopener">TrueNAS: RAID levels compared, and why RAID isn&#x27;t a backup</a></li><li><a href="https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data" target="_blank" rel="noopener">CISA: the 3-2-1 rule and testing backups</a></li><li><a href="https://jellyfin.org/docs/general/administration/hardware-selection/" target="_blank" rel="noopener">Jellyfin: why to avoid SMR drives</a></li></ul>
+<p class="fine">Checked against these pages on December 24, 2026. Menus and commands change, so if something here doesn't match your screen, trust the official page.</p></section>
+
+<div class="pn"><a href="../2/"><em>← Back</em><b>Part 2: The rack, piece by piece</b></a><a href="../4/"><em>Next →</em><b>Part 4: Two laptops as servers</b></a></div>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> TECHDADDY // VIK QAZI</span>
+  <a href="#">↑ back to top</a>
+</div></footer>
+
+<script src="../../site.js?v=20261225b"></script>
+<script src="../guide.js?v=20261225b"></script>
+</body>
+</html>

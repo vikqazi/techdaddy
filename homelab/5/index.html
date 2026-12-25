@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What I actually run (home lab part 5) · TechDaddy</title>
+<meta name="description" content="Jellyfin for movies, Home Assistant for smart devices, Frigate for cameras. Pick one first.">
+<meta property="og:title" content="What I actually run (home lab part 5)">
+<meta property="og:description" content="Jellyfin for movies, Home Assistant for smart devices, Frigate for cameras. Pick one first.">
+<meta name="theme-color" content="#f3eee2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css?v=20261225b">
+<link rel="stylesheet" href="../guide.css?v=20261225b">
+</head>
+<body>
+<div class="noise"></div>
+
+<nav><div class="bar">
+  <a class="logo" href="../../"><span class="mark">TD</span><span>tech<b>daddy</b></span></a>
+  <div class="links">
+    <a href="../../builds.html">builds</a>
+    <a href="../../services.html">services</a>
+    <a href="../" aria-current="page">guides</a>
+    <a href="../../log.html">log</a>
+    <a href="../../about.html">about</a>
+  </div>
+</div></nav>
+
+<main>
+<header class="page-head"><div class="wrap g-wrap">
+  <div class="eyebrow">// HOME LAB · PART 5 OF 10</div>
+  <h1>What I actually run</h1>
+  <p>Three jobs a home lab does well. Each section stands alone, so set up the one you'd use this week and leave the rest for later.</p>
+</div></header>
+
+<div class="wrap g-wrap guide">
+<section class="g-sec need"><h2>What you need</h2><ul><li>The app server with Docker from <a href="../4/">Part 4</a>, for Jellyfin and Frigate.</li><li>Proxmox itself, for Home Assistant.</li><li>For movies: files you own, on your NAS or a drive.</li><li>For cameras: wired cameras that offer an RTSP stream.</li></ul></section>
+<details class="toc"><summary>Jump to a step</summary><ol><li><a href="#s1">Jellyfin: connect your movies</a></li><li><a href="#s2">Jellyfin: start it</a></li><li><a href="#s3">Home Assistant: install it</a></li><li><a href="#s4">Frigate: check the hardware</a></li><li><a href="#s5">Frigate: start it</a></li><li><a href="#s6">Keep cameras private</a></li></ol></details>
+<section class="g-sec"><h2>Steps</h2><ol class="steps"><li id="s1"><h3>Jellyfin: connect your movies</h3><p>Jellyfin plays your own movies and shows like a private streaming app. If they're on a NAS, give the app server read-only access to that folder. Make a NAS login just for this.</p><div class="code"><div class="code-hd"><span>In the app server</span><button type="button" class="copy">Copy</button></div><pre><code>sudo apt install cifs-utils
+sudo mkdir -p /mnt/media
+sudo nano /root/.nas-media</code></pre></div><div class="code"><div class="code-hd"><span>Put this in that file</span><button type="button" class="copy">Copy</button></div><pre><code>username=THE-NAS-LOGIN
+password=ITS-PASSWORD</code></pre></div><div class="code"><div class="code-hd"><span>Connect it (change NAS-IP and Movies)</span><button type="button" class="copy">Copy</button></div><pre><code>sudo chmod 600 /root/.nas-media
+echo &#x27;//NAS-IP/Movies /mnt/media cifs credentials=/root/.nas-media,ro,_netdev,nofail 0 0&#x27; | sudo tee -a /etc/fstab
+sudo systemctl daemon-reload
+sudo mount /mnt/media
+ls /mnt/media</code></pre></div><p>You should see your files listed.</p></li><li id="s2"><h3>Jellyfin: start it</h3><div class="code"><div class="code-hd"><span>Make a folder and a file</span><button type="button" class="copy">Copy</button></div><pre><code>mkdir -p ~/jellyfin/config ~/jellyfin/cache
+cd ~/jellyfin
+nano compose.yaml</code></pre></div><div class="code"><div class="code-hd"><span>compose.yaml</span><button type="button" class="copy">Copy</button></div><pre><code>services:
+  jellyfin:
+    image: jellyfin/jellyfin
+    container_name: jellyfin
+    user: &quot;1000:1000&quot;
+    ports:
+      - 8096:8096/tcp
+      - 7359:7359/udp
+    volumes:
+      - ./config:/config
+      - ./cache:/cache
+      - type: bind
+        source: /mnt/media
+        target: /media
+        read_only: true
+    restart: unless-stopped</code></pre></div><div class="code"><div class="code-hd"><span>Start it</span><button type="button" class="copy">Copy</button></div><pre><code>sudo docker compose up -d</code></pre></div><p>Open <code>http://APP-SERVER-IP:8096</code>, make your account, and add a library that points at <code>/media</code>. Name files like <code>Movie Name (2020)/Movie Name (2020).mkv</code> and it will find the posters for you.</p><div class="note"><b>Good to know</b><p>If a movie stutters, the server is probably converting it on the fly. A recent Intel chip with built-in graphics handles this well once hardware acceleration is on. Running Jellyfin through Docker on Windows or Mac isn't supported, so use the normal app there.</p></div></li><li id="s3"><h3>Home Assistant: install it</h3><p>Home Assistant puts smart devices from different brands in one place. Its own installer now builds the virtual machine on Proxmox for you.</p><ul><li>Download the <a href="https://www.home-assistant.io/installation/proxmox/" target="_blank" rel="noopener">Home Assistant Installer</a> on your everyday computer.</li><li>Choose <b>Proxmox server</b> and enter its address and sign-in. If you use two-factor, it has to be an authenticator app code.</li><li>Compare the certificate fingerprint it shows with the one in Proxmox under <b>System, Certificates</b>.</li><li>Keep the suggested 4 cores, 4 GB of memory and 32 GB disk. The minimum is 2 cores and 2 GB.</li><li>Wait for it to finish (up to 20 minutes), then open the address it gives you.</li></ul><p>Make your account, turn on two-factor in your profile, and add one device. Then switch on automatic backups in <b>Settings, System, Backups</b>, and save the emergency key it gives you.</p><div class="note warn"><b>Careful</b><p>Keep this one updated. A critical security fix came out in December 2026, so anything older than version 2026.12.2 needs updating before you do anything else.</p></div></li><li id="s4"><h3>Frigate: check the hardware</h3><p>Frigate records your cameras to your own drives and can tell a person from a passing car.</p><ul><li>Wired cameras are far more reliable than Wi-Fi ones. Frigate's docs advise against Wi-Fi cameras.</li><li>The processor must have AVX and AVX2. Many older budget chips (Celeron, Pentium) don't, so look yours up first. In Proxmox, also set the app server's CPU type to <b>host</b>.</li><li>One or two cameras can run on a normal processor. For more, a recent Intel chip's built-in graphics is an easy step up. Frigate no longer recommends buying a Coral stick for new setups.</li><li>Leave memory ballooning off for that virtual machine.</li></ul></li><li id="s5"><h3>Frigate: start it</h3><div class="code"><div class="code-hd"><span>Make a folder and a file</span><button type="button" class="copy">Copy</button></div><pre><code>mkdir -p ~/frigate/config ~/frigate/storage
+cd ~/frigate
+nano compose.yaml</code></pre></div><div class="code"><div class="code-hd"><span>compose.yaml</span><button type="button" class="copy">Copy</button></div><pre><code>services:
+  frigate:
+    image: ghcr.io/blakeblackshear/frigate:stable
+    container_name: frigate
+    restart: unless-stopped
+    stop_grace_period: 30s
+    shm_size: &quot;512mb&quot;
+    ports:
+      - &quot;8971:8971&quot;
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ./config:/config
+      - ./storage:/media/frigate
+      - type: tmpfs
+        target: /tmp/cache
+        tmpfs:
+          size: 1000000000</code></pre></div><div class="code"><div class="code-hd"><span>Start it, then find the first password</span><button type="button" class="copy">Copy</button></div><pre><code>sudo docker compose up -d
+sudo docker logs frigate</code></pre></div><p>Open <code>https://APP-SERVER-IP:8971</code> and sign in as <code>admin</code> with the password from the log. Then go to <b>Settings, Camera management, Add Camera</b>. Get one camera right, then turn on recording. To keep video on your NAS, point <code>./storage</code> at a NAS folder instead.</p><div class="note warn"><b>Careful</b><p>Don't open port 5000. It has no password. Use 8971, which does.</p></div></li><li id="s6"><h3>Keep cameras private</h3><ul><li>Change each camera's default password and update it.</li><li>Block cameras from reaching the internet in your router, if it lets you.</li><li>Point them at your own property. Rules on filming neighbors and recording sound vary by place, so check yours.</li></ul></li></ol></section>
+<section class="g-sec ok"><h2>How to tell it worked</h2><ul><li>A movie plays on your phone over Wi-Fi.</li><li>A light turns on from Home Assistant.</li><li>Frigate shows a live picture, and a clip from an hour ago plays back.</li><li>All of them come back by themselves after you restart the server.</li></ul></section>
+<section class="g-sec"><h2>Common mistakes</h2><ul><li><b>Turning on all three in one night.</b> Run one for a week first.</li><li><b>Opening them to the internet.</b> Use <a href="../7/">the private way in</a> instead of port forwarding.</li><li><b>Not backing up settings.</b> The <code>config</code> folders are what took you all evening. Make sure the nightly backup covers them.</li></ul></section>
+<section class="g-sec"><h2>Official docs</h2><ul class="docs"><li><a href="https://jellyfin.org/docs/general/installation/container/" target="_blank" rel="noopener">Jellyfin: container install</a></li><li><a href="https://jellyfin.org/docs/general/server/media/movies/" target="_blank" rel="noopener">Jellyfin: naming movies</a></li><li><a href="https://www.home-assistant.io/installation/proxmox/" target="_blank" rel="noopener">Home Assistant: install on Proxmox</a></li><li><a href="https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/" target="_blank" rel="noopener">Home Assistant: December 2026 security update</a></li><li><a href="https://docs.frigate.video/guides/getting_started/" target="_blank" rel="noopener">Frigate: getting started</a></li><li><a href="https://docs.frigate.video/frigate/hardware/" target="_blank" rel="noopener">Frigate: recommended hardware</a></li></ul>
+<p class="fine">Checked against these pages on December 24, 2026. Menus and commands change, so if something here doesn't match your screen, trust the official page.</p></section>
+
+<div class="pn"><a href="../4/"><em>← Back</em><b>Part 4: Two laptops as servers</b></a><a href="../6/"><em>Next →</em><b>Part 6: The lab that watches itself</b></a></div>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> TECHDADDY // VIK QAZI</span>
+  <a href="#">↑ back to top</a>
+</div></footer>
+
+<script src="../../site.js?v=20261225b"></script>
+<script src="../guide.js?v=20261225b"></script>
+</body>
+</html>

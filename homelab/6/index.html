@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The lab that watches itself (home lab part 6) · TechDaddy</title>
+<meta name="description" content="Get a message when something stops, when a strange device joins, and when the watcher itself goes quiet.">
+<meta property="og:title" content="The lab that watches itself (home lab part 6)">
+<meta property="og:description" content="Get a message when something stops, when a strange device joins, and when the watcher itself goes quiet.">
+<meta name="theme-color" content="#f3eee2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css?v=20261225b">
+<link rel="stylesheet" href="../guide.css?v=20261225b">
+</head>
+<body>
+<div class="noise"></div>
+
+<nav><div class="bar">
+  <a class="logo" href="../../"><span class="mark">TD</span><span>tech<b>daddy</b></span></a>
+  <div class="links">
+    <a href="../../builds.html">builds</a>
+    <a href="../../services.html">services</a>
+    <a href="../" aria-current="page">guides</a>
+    <a href="../../log.html">log</a>
+    <a href="../../about.html">about</a>
+  </div>
+</div></nav>
+
+<main>
+<header class="page-head"><div class="wrap g-wrap">
+  <div class="eyebrow">// HOME LAB · PART 6 OF 10</div>
+  <h1>The lab that watches itself</h1>
+  <p>Find out that something broke from your phone, not from your family. This sets up friendly alerts, then a second pair of eyes to watch the watcher.</p>
+</div></header>
+
+<div class="wrap g-wrap guide">
+<section class="g-sec need"><h2>What you need</h2><ul><li>The app server with Docker from <a href="../4/">Part 4</a>.</li><li>A phone app that can receive alerts, such as Telegram, Discord or ntfy.</li><li>Optional: any small second device, such as an old Raspberry Pi or a mini PC.</li></ul></section>
+<details class="toc"><summary>Jump to a step</summary><ol><li><a href="#s1">Start Uptime Kuma</a></li><li><a href="#s2">Connect your phone</a></li><li><a href="#s3">Add your first checks</a></li><li><a href="#s4">Check that backups happened</a></li><li><a href="#s5">Spot new devices</a></li><li><a href="#s6">Watch the watcher</a></li><li><a href="#s7">Break something on purpose</a></li></ol></details>
+<section class="g-sec"><h2>Steps</h2><ol class="steps"><li id="s1"><h3>Start Uptime Kuma</h3><p>It checks your things every minute or so and tells you when one stops answering.</p><div class="code"><div class="code-hd"><span>Make a folder and a file</span><button type="button" class="copy">Copy</button></div><pre><code>mkdir -p ~/uptime-kuma
+cd ~/uptime-kuma
+nano compose.yaml</code></pre></div><div class="code"><div class="code-hd"><span>compose.yaml</span><button type="button" class="copy">Copy</button></div><pre><code>services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    container_name: uptime-kuma
+    restart: unless-stopped
+    ports:
+      - &quot;3001:3001&quot;
+    volumes:
+      - ./data:/app/data</code></pre></div><div class="code"><div class="code-hd"><span>Start it</span><button type="button" class="copy">Copy</button></div><pre><code>sudo docker compose up -d</code></pre></div><p>Open <code>http://APP-SERVER-IP:3001</code> and make your admin account right away.</p><div class="note warn"><b>Careful</b><p>Keep that <code>data</code> folder on the server's own disk. Its database can be damaged on a network share.</p></div></li><li id="s2"><h3>Connect your phone</h3><p>Go to <b>Settings, Notifications</b> and pick your app. Press <b>Test</b> and wait for the buzz before you go on.</p><div class="note"><b>Good to know</b><p>If you use the free ntfy.sh service, the topic name works like a password. Anyone who guesses it can read your alerts, so make it long and random.</p></div></li><li id="s3"><h3>Add your first checks</h3><table class="gt"><thead><tr><th>Check</th><th>Type</th><th>What it tells you</th></tr></thead><tbody><tr><td data-l="Check">Your router</td><td data-l="Type">Ping</td><td data-l="What it tells you">The home network is up</td></tr><tr><td data-l="Check">A public address such as 1.1.1.1</td><td data-l="Type">Ping</td><td data-l="What it tells you">The internet is up</td></tr><tr><td data-l="Check">Your NAS and servers</td><td data-l="Type">Ping</td><td data-l="What it tells you">The machine is on</td></tr><tr><td data-l="Check">Each app's web address</td><td data-l="Type">HTTP(s)</td><td data-l="What it tells you">The app itself is answering</td></tr></tbody></table><p>Set <b>Retries</b> to 2 or 3. One missed reply is normal, and you don't want a buzz for it.</p></li><li id="s4"><h3>Check that backups happened</h3><p>A backup that silently stops is the worst kind of failure. Add a <b>Push</b> monitor, which gives you a web address. Your backup calls it when it finishes. If the call doesn't come in time, you get the alert.</p><div class="code"><div class="code-hd"><span>Add to the end of a backup job</span><button type="button" class="copy">Copy</button></div><pre><code>/path/to/your-backup.sh &amp;&amp; curl -fsS -m 10 --retry 3 &quot;YOUR-PUSH-ADDRESS&quot;</code></pre></div></li><li id="s5"><h3>Spot new devices</h3><p>NetAlertX lists everything on your network and messages you when something new joins.</p><div class="code"><div class="code-hd"><span>In the app server</span><button type="button" class="copy">Copy</button></div><pre><code>sudo mkdir -p /opt/netalertx
+sudo chown 20211:20211 /opt/netalertx
+
+sudo docker run -d --name netalertx --restart unless-stopped \
+  --network=host \
+  --cap-add=NET_RAW --cap-add=NET_ADMIN --cap-add=NET_BIND_SERVICE \
+  -v /opt/netalertx:/data \
+  -v /etc/localtime:/etc/localtime:ro \
+  --tmpfs /tmp:uid=20211,gid=20211,mode=1700 \
+  -e PORT=20211 \
+  -e APP_CONF_OVERRIDE=&#x27;{&quot;GRAPHQL_PORT&quot;:&quot;20214&quot;}&#x27; \
+  ghcr.io/netalertx/netalertx:latest</code></pre></div><ul><li>Open <code>http://APP-SERVER-IP:20211</code>. In Settings, set <b>SCAN_SUBNETS</b> to your home network.</li><li>Give the first scan 5 to 10 minutes, then name every device you know.</li><li>Set a password for the page in Settings.</li><li>Under <b>Notify on</b>, choose <b>new_devices</b>, and connect your phone app.</li></ul><div class="note"><b>Good to know</b><p>Phones often use a random address for each Wi-Fi network, so a familiar phone can look new after a reset. Check before you worry.</p></div></li><li id="s6"><h3>Watch the watcher</h3><p>If the server dies, Uptime Kuma dies with it and can't tell you. Fix that in one of two ways, or both:</p><ul><li><b>A second small device</b> running its own Uptime Kuma, with one job: check the first one. Plug it in somewhere else if you can.</li><li><b>A service outside your home</b>, such as Healthchecks.io. Your lab calls it every few minutes, and it alerts you when the calls stop. This is the only one that still works when your power or internet is out.</li></ul><div class="code"><div class="code-hd"><span>Add with: crontab -e</span><button type="button" class="copy">Copy</button></div><pre><code>*/5 * * * * curl -fsS -m 10 --retry 3 https://hc-ping.com/YOUR-ID &gt; /dev/null</code></pre></div></li><li id="s7"><h3>Break something on purpose</h3><p>Stop one app and time how long your phone takes to buzz. Start it again and look for the “back up” message.</p><div class="code"><div class="code-hd"><span>For example</span><button type="button" class="copy">Copy</button></div><pre><code>sudo docker stop jellyfin
+sudo docker start jellyfin</code></pre></div></li></ol></section>
+<section class="g-sec ok"><h2>How to tell it worked</h2><ul><li>Your phone buzzes within a few minutes of stopping an app.</li><li>A guest's phone joining the Wi-Fi shows up as a new device.</li><li>Turning off the main server still gets you a message.</li></ul></section>
+<section class="g-sec"><h2>Common mistakes</h2><ul><li><b>Alerting on everything.</b> If your phone buzzes daily, you'll start ignoring it. Only alert on things you'd get up to fix.</li><li><b>Putting the watcher on the open internet.</b> Its page is a map of your whole lab. Keep it private.</li><li><b>Never testing.</b> Break something once a season to make sure the message still arrives.</li></ul></section>
+<section class="g-sec"><h2>Official docs</h2><ul class="docs"><li><a href="https://github.com/louislam/uptime-kuma/wiki/%F0%9F%94%A7-How-to-Install" target="_blank" rel="noopener">Uptime Kuma: how to install</a></li><li><a href="https://docs.netalertx.com/DOCKER_INSTALLATION/" target="_blank" rel="noopener">NetAlertX: Docker guide</a></li><li><a href="https://docs.netalertx.com/NOTIFICATIONS/" target="_blank" rel="noopener">NetAlertX: notifications</a></li><li><a href="https://docs.ntfy.sh/publish/" target="_blank" rel="noopener">ntfy: sending messages</a></li><li><a href="https://healthchecks.io/docs/" target="_blank" rel="noopener">Healthchecks.io: docs</a></li></ul>
+<p class="fine">Checked against these pages on December 24, 2026. Menus and commands change, so if something here doesn't match your screen, trust the official page.</p></section>
+
+<div class="pn"><a href="../5/"><em>← Back</em><b>Part 5: What I actually run</b></a><a href="../7/"><em>Next →</em><b>Part 7: Reaching it from outside</b></a></div>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> TECHDADDY // VIK QAZI</span>
+  <a href="#">↑ back to top</a>
+</div></footer>
+
+<script src="../../site.js?v=20261225b"></script>
+<script src="../guide.js?v=20261225b"></script>
+</body>
+</html>

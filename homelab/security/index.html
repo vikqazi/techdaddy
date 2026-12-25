@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home lab security checklist · TechDaddy</title>
+<meta name="description" content="Router, passwords, Proxmox, Docker, smart devices and a monthly routine, on one page.">
+<meta property="og:title" content="Home lab security checklist">
+<meta property="og:description" content="Router, passwords, Proxmox, Docker, smart devices and a monthly routine, on one page.">
+<meta name="theme-color" content="#f3eee2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css?v=20261225b">
+<link rel="stylesheet" href="../guide.css?v=20261225b">
+</head>
+<body>
+<div class="noise"></div>
+
+<nav><div class="bar">
+  <a class="logo" href="../../"><span class="mark">TD</span><span>tech<b>daddy</b></span></a>
+  <div class="links">
+    <a href="../../builds.html">builds</a>
+    <a href="../../services.html">services</a>
+    <a href="../" aria-current="page">guides</a>
+    <a href="../../log.html">log</a>
+    <a href="../../about.html">about</a>
+  </div>
+</div></nav>
+
+<main>
+<header class="page-head"><div class="wrap g-wrap">
+  <div class="eyebrow">// HOME LAB · CHECKLIST</div>
+  <h1>Home lab security checklist</h1>
+  <p>Work down this list once, then keep the short monthly routine at the end. You don't need to be an expert. Most trouble comes from old software, reused passwords and open doors.</p>
+</div></header>
+
+<div class="wrap g-wrap guide">
+<section class="g-sec need"><h2>What you need</h2><ul><li>Your router's sign-in page, usually printed on a sticker on the router.</li><li>A password manager.</li><li>An authenticator app on your phone.</li><li>About one evening, or a few short ones.</li></ul></section>
+<details class="toc"><summary>Jump to a step</summary><ol><li><a href="#s1">Router: lock the front door</a></li><li><a href="#s2">Accounts: make guessing useless</a></li><li><a href="#s3">Smart devices: keep them apart</a></li><li><a href="#s4">Proxmox: protect the controls</a></li><li><a href="#s5">Proxmox: turn on the firewall</a></li><li><a href="#s6">SSH: use keys, not passwords</a></li><li><a href="#s7">Docker: know what&#x27;s open</a></li><li><a href="#s8">Linux: update by itself</a></li><li><a href="#s9">Remote access: no open ports</a></li><li><a href="#s10">Backups: your last line of defense</a></li><li><a href="#s11">Once a month</a></li><li><a href="#s12">If something looks wrong</a></li></ol></details>
+<section class="g-sec"><h2>The checklist</h2><ol class="steps"><li id="s1"><h3>Router: lock the front door</h3><ul><li>Change the router's own admin password from the one it came with.</li><li>Update its software, and turn on automatic updates.</li><li>Use WPA3 for Wi-Fi, or WPA2 with AES. If it only offers WEP or plain WPA, replace it.</li><li>Turn off WPS, UPnP and remote management.</li><li>Delete port forwarding rules you don't recognize or no longer need.</li><li>If the maker has stopped sending updates, it's time for a new one.</li></ul></li><li id="s2"><h3>Accounts: make guessing useless</h3><ul><li>A different long password for every device and app, kept in a password manager.</li><li>Two-factor sign-in on your email, NAS, Proxmox, remote access and password manager. Start with email, because it can reset the others.</li><li>Print the recovery codes and keep them with your important papers.</li><li>Give each person their own login. Use the admin account only for admin work.</li></ul></li><li id="s3"><h3>Smart devices: keep them apart</h3><p>TVs, plugs, cameras and other gadgets often stop getting updates. Put them on the guest Wi-Fi so they can reach the internet but not your computers. With a managed switch and router, you can give them their own VLAN instead.</p><div class="note"><b>Good to know</b><p>Some gadgets need to be on the same network as the phone or hub that controls them. Move one at a time and test it.</p></div></li><li id="s4"><h3>Proxmox: protect the controls</h3><ul><li>Add two-factor and recovery keys under <b>Datacenter, Permissions, Two Factor</b>.</li><li>Make yourself an everyday login under <b>Permissions, Users</b> with the realm <b>Proxmox VE authentication server</b>. Give it the Administrator role on <code>/</code> under <b>Permissions, Add</b>, and add two-factor to that one too.</li><li>Keep the web page (port 8006) on your home network only.</li><li>Install updates at least monthly.</li><li>Use unprivileged containers, which is the default for new ones.</li></ul></li><li id="s5"><h3>Proxmox: turn on the firewall</h3><p>It's off when you install. Once on, it blocks traffic coming in to the server itself, except the web page, SSH and a few essentials from your local network.</p><ul><li>Open a <b>Shell</b> first and leave it open, so you have a way back in.</li><li>Go to <b>Datacenter, Firewall, Options</b> and turn it on.</li><li>From another computer, check that the web page still loads.</li><li>Virtual machines have their own switch: tick <b>Firewall</b> on the network device, and turn it on in that machine's Firewall options.</li></ul><div class="note warn"><b>Careful</b><p>If you manage the server from a different network, add a rule for that address on port 8006 <b>before</b> you turn it on, or you'll lock yourself out. The way back is a screen and keyboard on the server, then <code>pve-firewall stop</code>.</p></div></li><li id="s6"><h3>SSH: use keys, not passwords</h3><p>SSH is how you control a Linux machine by typing. A key is far harder to guess than a password. On your everyday computer:</p><div class="code"><div class="code-hd"><span>Mac or Linux</span><button type="button" class="copy">Copy</button></div><pre><code>ssh-keygen -t ed25519
+ssh-copy-id YOU@SERVER-IP</code></pre></div><div class="code"><div class="code-hd"><span>Windows PowerShell</span><button type="button" class="copy">Copy</button></div><pre><code>ssh-keygen -t ed25519
+type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh YOU@SERVER-IP &quot;mkdir -p ~/.ssh &amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys&quot;</code></pre></div><p>Open a second window and check that you can sign in without the server's password. Only then turn password sign-in off, on the app server:</p><div class="code"><div class="code-hd"><span>On the app server</span><button type="button" class="copy">Copy</button></div><pre><code>echo &#x27;PasswordAuthentication no&#x27; | sudo tee /etc/ssh/sshd_config.d/10-keys-only.conf
+sudo sshd -t &amp;&amp; sudo systemctl restart ssh</code></pre></div><div class="note warn"><b>Careful</b><p>Keep your first window open until a new sign-in works. If you lock yourself out, use the Console in Proxmox.</p></div></li><li id="s7"><h3>Docker: know what&#x27;s open</h3><ul><li>Every port you publish can be reached by your whole network, and Docker's ports <b>skip</b> the ufw firewall. Don't count on ufw to hide them.</li><li>For an app only the machine itself needs, publish it as <code>127.0.0.1:8080:80</code>.</li><li>Use images from the project's own page.</li><li>Be wary of any app that asks for <code>docker.sock</code> or <code>privileged</code>. Both can mean full control of the machine.</li><li>Change every default password before you use an app.</li></ul></li><li id="s8"><h3>Linux: update by itself</h3><div class="code"><div class="code-hd"><span>On each Debian machine</span><button type="button" class="copy">Copy</button></div><pre><code>sudo apt install unattended-upgrades
+sudo dpkg-reconfigure -plow unattended-upgrades</code></pre></div><p>This installs security fixes on its own. Docker apps still need you, so add them to the monthly routine.</p></li><li id="s9"><h3>Remote access: no open ports</h3><p>Use a private network such as Tailscale, covered in <a href="../7/">Part 7</a>. If a friend needs in, invite them as their own user and share one machine, not the whole house.</p></li><li id="s10"><h3>Backups: your last line of defense</h3><ul><li>Keep one copy offline or unplugged, where ransomware can't reach it.</li><li>Keep one copy away from home.</li><li>Encrypt backups that leave the house, and store the key separately.</li><li>Restore something every few months. <a href="../3/">Part 3 has the steps</a>.</li></ul></li><li id="s11"><h3>Once a month</h3><ol class="plain"><li>Update the router, NAS, Proxmox, Linux machines and apps, after a backup.</li><li>Look at the list of devices on your network and question anything you don't know.</li><li>Check that last night's backup worked.</li><li>Remove apps, logins and devices you no longer use.</li><li>Check that your router still has no port forwarding rules.</li></ol></li><li id="s12"><h3>If something looks wrong</h3><ul><li>Unplug the machine's network cable. Leave it switched on if you want to look into it.</li><li>From a different, clean device, change your email password first, then the others.</li><li>Don't plug your backup drive into the suspect machine.</li><li>Wipe it and restore from a backup made before the trouble started. That's safer than trying to clean it.</li><li>Work out how it got in before you reconnect it.</li></ul></li></ol></section>
+<section class="g-sec ok"><h2>How to tell it worked</h2><ul><li>Your router lists no open ports, and UPnP is off.</li><li>Signing in to Proxmox asks for a code.</li><li>You know where your recovery codes are without looking.</li><li>One backup copy isn't plugged in to anything.</li></ul></section>
+<section class="g-sec"><h2>Common mistakes</h2><ul><li><b>Trusting a hidden address.</b> Changing a port number or hiding your Wi-Fi name doesn't keep anyone out.</li><li><b>Security so strict you switch it off.</b> A few habits you keep are better than twenty you abandon.</li><li><b>Pasting commands you haven't read.</b> That goes for these, too.</li></ul></section>
+<section class="g-sec"><h2>Official docs</h2><ul class="docs"><li><a href="https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5" target="_blank" rel="noopener">CISA: securing home Wi-Fi</a></li><li><a href="https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data" target="_blank" rel="noopener">CISA: backups</a></li><li><a href="https://pve.proxmox.com/wiki/User_Management" target="_blank" rel="noopener">Proxmox VE: users and two-factor</a></li><li><a href="https://pve.proxmox.com/wiki/Firewall" target="_blank" rel="noopener">Proxmox VE: firewall</a></li><li><a href="https://docs.docker.com/engine/install/debian/" target="_blank" rel="noopener">Docker: firewall warning</a></li><li><a href="https://tailscale.com/kb/1196/security-hardening/" target="_blank" rel="noopener">Tailscale: security best practices</a></li></ul>
+<p class="fine">Checked against these pages on December 24, 2026. Menus and commands change, so if something here doesn't match your screen, trust the official page.</p></section>
+
+<div class="pn"><a href="../7/"><em>← Back</em><b>Part 7: Reaching it from outside</b></a><a href="../"><em>Next →</em><b>All the guides</b></a></div>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> TECHDADDY // VIK QAZI</span>
+  <a href="#">↑ back to top</a>
+</div></footer>
+
+<script src="../../site.js?v=20261225b"></script>
+<script src="../guide.js?v=20261225b"></script>
+</body>
+</html>

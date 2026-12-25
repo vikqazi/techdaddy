@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI that runs at home (home lab part 8) · TechDaddy</title>
+<meta name="description" content="Your own AI chat on your own computer, with a model that fits your memory.">
+<meta property="og:title" content="The AI that runs at home (home lab part 8)">
+<meta property="og:description" content="Your own AI chat on your own computer, with a model that fits your memory.">
+<meta name="theme-color" content="#f3eee2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css?v=20261225b">
+<link rel="stylesheet" href="../guide.css?v=20261225b">
+</head>
+<body>
+<div class="noise"></div>
+
+<nav><div class="bar">
+  <a class="logo" href="../../"><span class="mark">TD</span><span>tech<b>daddy</b></span></a>
+  <div class="links">
+    <a href="../../builds.html">builds</a>
+    <a href="../../services.html">services</a>
+    <a href="../" aria-current="page">guides</a>
+    <a href="../../log.html">log</a>
+    <a href="../../about.html">about</a>
+  </div>
+</div></nav>
+
+<main>
+<header class="page-head"><div class="wrap g-wrap">
+  <div class="eyebrow">// HOME LAB · PART 8 OF 10</div>
+  <h1>The AI that runs at home</h1>
+  <p>You can run an AI chat at home, and what you type stays on your machine. It won't match the biggest online ones, but a small model is handy for drafts, summaries and questions.</p>
+</div></header>
+
+<div class="wrap g-wrap guide">
+<section class="g-sec need"><h2>What you need</h2><ul><li>A computer running Linux. The commands here suit the app server from <a href="../4/">Part 4</a> (give it more memory and disk than the starting numbers) or a separate machine.</li><li>Memory to spare: about 8 GB free for a small model. A graphics card isn't required, but it's much faster.</li><li>20 GB or more of free disk space.</li><li>Docker, for the chat page.</li></ul></section>
+<details class="toc"><summary>Jump to a step</summary><ol><li><a href="#s1">Match the model to your memory</a></li><li><a href="#s2">Install Ollama</a></li><li><a href="#s3">Check it&#x27;s using the graphics card</a></li><li><a href="#s4">Add the chat page</a></li><li><a href="#s5">Set it up for the family</a></li><li><a href="#s6">Know its limits</a></li><li><a href="#s7">Going bigger: one model, two computers</a></li></ol></details>
+<section class="g-sec"><h2>Steps</h2><ol class="steps"><li id="s1"><h3>Match the model to your memory</h3><p>The whole model has to fit in memory, with a couple of gigabytes to spare. On a graphics card, it's the card's own memory that counts. You can check a card with <code>nvidia-smi</code>.</p><table class="gt"><thead><tr><th>Free memory</th><th>Try</th><th>Download</th></tr></thead><tbody><tr><td data-l="Free memory">About 6 GB</td><td data-l="Try">qwen3.5:4b</td><td data-l="Download">3 to 4 GB</td></tr><tr><td data-l="Free memory">About 10 GB</td><td data-l="Try">qwen3.5:9b or gemma4:12b</td><td data-l="Download">7 to 8 GB</td></tr><tr><td data-l="Free memory">24 GB</td><td data-l="Try">gemma4:26b</td><td data-l="Download">16 to 19 GB</td></tr></tbody></table><p>Sizes are from the <a href="https://ollama.com/library" target="_blank" rel="noopener">Ollama library</a> in December 2026. New models come out often, so look there for what's current.</p></li><li id="s2"><h3>Install Ollama</h3><p>Ollama downloads and runs the models. There are normal installers for Windows and Mac on its site, too.</p><div class="code"><div class="code-hd"><span>On the AI computer</span><button type="button" class="copy">Copy</button></div><pre><code>curl -fsSL https://ollama.com/install.sh | sh
+ollama run qwen3.5:4b</code></pre></div><p>Ask it something. Type <code>/bye</code> to leave.</p><div class="note"><b>Good to know</b><p>Model names that end in “cloud” run on Ollama's servers, not yours. Pick one without it if you want everything to stay home.</p></div></li><li id="s3"><h3>Check it&#x27;s using the graphics card</h3><div class="code"><div class="code-hd"><span>While a model is loaded</span><button type="button" class="copy">Copy</button></div><pre><code>ollama ps</code></pre></div><p>Look at the <b>Processor</b> column. “100% GPU” is best. A split means the model is a bit too big for the card, so try a smaller one.</p></li><li id="s4"><h3>Add the chat page</h3><p>Open WebUI gives you a familiar chat window in the browser. This setup lets it talk to Ollama inside the machine, so Ollama itself never has to face your network.</p><div class="code"><div class="code-hd"><span>First, make a secret key and copy it</span><button type="button" class="copy">Copy</button></div><pre><code>openssl rand -hex 32</code></pre></div><div class="code"><div class="code-hd"><span>Then start it (Linux)</span><button type="button" class="copy">Copy</button></div><pre><code>sudo docker run -d --network=host \
+  -v open-webui:/app/backend/data \
+  -e OLLAMA_BASE_URL=http://127.0.0.1:11434 \
+  -e WEBUI_SECRET_KEY=PASTE-YOUR-KEY \
+  --name open-webui --restart always \
+  ghcr.io/open-webui/open-webui:main</code></pre></div><p>Open <code>http://AI-COMPUTER-IP:8080</code>. The first account you make is the administrator, so do it right away.</p></li><li id="s5"><h3>Set it up for the family</h3><ul><li>New sign-ups turn off after the first account. Turn them on for a moment in the admin settings, let people register, approve them, and turn them off again.</li><li>Only add community <b>Tools</b> and <b>Functions</b> you've read and trust. They run real code on your machine.</li><li>To use it on the road, go through <a href="../7/">the private way in</a>. Don't put it on the open internet.</li></ul></li><li id="s6"><h3>Know its limits</h3><ul><li>It makes things up and sounds sure about it. Check anything that matters.</li><li>It doesn't know recent news unless you connect a search tool.</li><li>Long documents may not fit. Ask about one section at a time.</li></ul></li><li id="s7"><h3>Going bigger: one model, two computers</h3><p>If a model is too big for one graphics card, tools such as llama.cpp can split it across two machines on your network. It's a project for later. Expect some tinkering, and use the fastest cable link you can.</p><div class="note warn"><b>Careful</b><p>The llama.cpp feature that does this has no protection of its own. Its authors say never to run it on an open network. Give the two machines their own direct cable, or keep it to a network you fully control.</p></div></li></ol></section>
+<section class="g-sec ok"><h2>How to tell it worked</h2><ul><li>The chat page answers with your internet unplugged.</li><li><code>ollama ps</code> shows the model on the GPU, if you have one.</li><li>Your phone can use it over home Wi-Fi.</li></ul></section>
+<section class="g-sec"><h2>Common mistakes</h2><ul><li><b>Choosing the biggest model.</b> A small one that fits is faster and more pleasant than a big one that spills over.</li><li><b>Opening Ollama to the network.</b> It has no password. Leave it on 127.0.0.1, its default.</li><li><b>Letting a laptop cook.</b> AI work runs hot for long stretches. <a href="../9/">Part 9 shows how to cap the power</a>.</li><li><b>Losing the secret key.</b> Reuse the same one when you update, or everyone gets signed out.</li></ul></section>
+<section class="g-sec"><h2>Official docs</h2><ul class="docs"><li><a href="https://docs.ollama.com/linux" target="_blank" rel="noopener">Ollama: Linux install</a></li><li><a href="https://docs.ollama.com/faq" target="_blank" rel="noopener">Ollama: FAQ</a></li><li><a href="https://docs.openwebui.com/getting-started/quick-start/" target="_blank" rel="noopener">Open WebUI: quick start</a></li><li><a href="https://docs.openwebui.com/troubleshooting/models-unreachable/" target="_blank" rel="noopener">Open WebUI: connecting to Ollama</a></li><li><a href="https://docs.openwebui.com/getting-started/advanced-topics/hardening/" target="_blank" rel="noopener">Open WebUI: hardening</a></li><li><a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/rpc/README.md" target="_blank" rel="noopener">llama.cpp: using several machines</a></li></ul>
+<p class="fine">Checked against these pages on December 24, 2026. Menus and commands change, so if something here doesn't match your screen, trust the official page.</p></section>
+
+<div class="pn"><a href="../7/"><em>← Back</em><b>Part 7: Reaching it from outside</b></a><a href="../9/"><em>Next →</em><b>Part 9: Mistakes I already made</b></a></div>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> TECHDADDY // VIK QAZI</span>
+  <a href="#">↑ back to top</a>
+</div></footer>
+
+<script src="../../site.js?v=20261225b"></script>
+<script src="../guide.js?v=20261225b"></script>
+</body>
+</html>

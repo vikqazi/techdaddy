@@ -71,6 +71,7 @@ const BUILDS = [
 
 /* ===== ADD NEW LOG ENTRIES AT THE TOP ===== */
 const LOG = [
+  { date: "2026-12-24", title: "Free home lab setup guides go up", text: "Ten plain-English guides to go with the home lab videos, plus a security checklist. NAS and backups, Proxmox, movies, smart home, alerts, remote access and local AI. No sign-up, no message needed: techdaddyhq.com/homelab" },
   { date: "2026-11-29", title: "3D Home Renderings goes up", text: "Our house and the attic we want to finish, modeled in 3D from tape measurements so we can try layouts before anyone swings a hammer. Password-protected — family only." },
   { date: "2026-11-26", title: "The Grouse Ledger opens to the crew", text: "The report, Lore vs. Ledger, the slides, the trip sheet and camp lore now live on one password-protected page with tabs, so the whole crew can pull it up on a phone." },
   { date: "2026-11-25", title: "Home Energy Audit goes up", text: "A password-protected deep dive into our electric bill: three years of statements, both thermostats and NOAA weather, lined up to show where the money goes. Like Daycare Scout, the page ships encrypted." },
