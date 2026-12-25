@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My whole home lab, part by part · TechDaddy</title>
+<meta name="description" content="Free step-by-step home lab guide: rack, NAS, backups, UPS, Proxmox, local AI, Home Assistant, cameras, ad blocking and monitoring, with copy-and-paste commands.">
+<meta name="theme-color" content="#f3eee2">
+<meta property="og:title" content="My whole home lab, part by part">
+<meta property="og:description" content="Every part of my home lab, with steps and commands you can copy.">
+<meta property="og:url" content="https://techdaddyhq.com/homelab/parts/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css?v=20261225e">
+<style>
+.guide{max-width:860px}
+.guide h2{font-size:clamp(26px,4vw,36px)}
+.guide p{overflow-wrap:break-word}
+.gh{margin:52px 0 16px}
+.box{border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:22px;margin-bottom:18px}
+.box h2{font-size:22px;margin-bottom:10px}
+.box p{margin:0 0 10px}
+.box ul{margin:0;padding-left:20px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 26px}
+.toc b{display:block;font:600 12px var(--mono);letter-spacing:.06em;color:var(--pin);margin-bottom:4px}
+.toc a{display:block;padding:5px 0;font-size:15px;text-decoration:none;color:#2f6b4f}
+.toc a:hover{text-decoration:underline}
+.toc a.ok::after{content:" ✓";font-weight:700}
+.scroll{overflow-x:auto}
+.plan{width:100%;border-collapse:collapse;font-size:15px}
+.plan th,.plan td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+.plan th{font:600 12px var(--mono);color:var(--muted)}
+.plan td:nth-child(2){font-family:var(--mono);font-size:14px;white-space:nowrap}
+.part{border:1px solid var(--line);border-radius:18px;background:var(--paper);margin-bottom:12px;scroll-margin-top:86px}
+.part summary{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;cursor:pointer;list-style:none;border-radius:18px}
+.part summary::-webkit-details-marker{display:none}
+.part summary:focus-visible{outline:2px solid #2f6b4f;outline-offset:2px}
+.pi{font-size:24px;line-height:1.2}
+.pt{flex:1;min-width:0}
+.pt b{display:block;font:700 19px/1.25 "Space Grotesk",Inter,sans-serif}
+.pt small{display:block;font-size:15px;color:var(--muted);margin-top:4px}
+.ck::before{content:"+";font:400 24px/1 var(--mono);color:var(--dim)}
+.part[open] .ck::before{content:"–"}
+.part.ok .ck::before{content:"✓";color:#2f6b4f;font-weight:700}
+.pb{padding:2px 20px 22px;border-top:1px solid var(--line)}
+.pb h4{font:700 17px "Space Grotesk",Inter,sans-serif;margin:24px 0 8px}
+.pb ul{margin:0;padding-left:20px}
+.pb ul li{margin:5px 0}
+.pb a{color:#2f6b4f}
+.pb code,.box code{font:.9em var(--mono);background:var(--bg2);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+.mine{margin:16px 0 0}
+.mine b{color:var(--pin)}
+.steps{margin:0;padding-left:30px}
+.steps>li{margin:14px 0;padding-left:4px}
+.steps>li::marker{font:600 15px var(--mono);color:var(--pin)}
+.steps>li.plain{list-style:none}
+.steps p{margin:0}
+.steps .note{margin:10px 0 0;padding:11px 14px;border-radius:10px;font-size:15px;background:var(--bg2)}
+.steps .warn{background:#fae6de}
+.steps .note>b:first-child{margin-right:4px}
+.warn>b:first-child{color:#a12a14}
+.tip>b:first-child{color:#2f6b4f}
+.cmd{margin:10px 0 0;border-radius:12px;overflow:hidden;background:#1d2a24;color:#f3eee2}
+.cmd-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 6px 5px 14px;font:12px var(--mono);color:#b9c6bd;border-bottom:1px solid rgba(243,238,226,.14)}
+.cmd button{font:600 13px var(--mono);color:#f3eee2;background:rgba(243,238,226,.14);border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+.cmd button:hover{background:rgba(243,238,226,.26)}
+.cmd pre{margin:0;padding:12px 14px;overflow-x:auto;font:13.5px/1.6 var(--mono)}
+.pb .cmd code{background:none;padding:0;font:inherit;overflow-wrap:normal}
+.pb dl{margin:0}
+.pb dt{font-weight:600;margin-top:10px}
+.pb dd{margin:2px 0 0;color:var(--muted)}
+.crumb{margin:0 0 14px!important;font:600 14px var(--mono)!important}
+.crumb a,.box a:not(.btn){color:#2f6b4f}
+.done{display:inline-flex;gap:10px;align-items:center;margin-top:24px;padding:11px 16px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600}
+.done input{width:20px;height:20px;accent-color:#2f6b4f}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.tools button{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:11px 16px;cursor:pointer}
+#prog{align-self:center;color:var(--muted);font-size:15px}
+@media (max-width:640px){.part summary{padding:16px 14px}.pb{padding:2px 14px 20px}.box{padding:18px 14px}.steps{padding-left:26px}.steps>li{padding-left:0}}
+@media print{nav,.noise,.tools,.done,.cmd button,footer{display:none}.cmd{background:#fff;color:#000;border:1px solid #999}.cmd pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+
+<nav><div class="bar">
+  <a class="logo" href="../../"><span class="mark">TD</span><span>tech<b>daddy</b></span></a>
+  <div class="links">
+    <a href="../../builds.html">builds</a>
+    <a href="../../services.html">services</a>
+    <a href="../" aria-current="page">guides</a>
+    <a href="../../log.html">log</a>
+    <a href="../../about.html">about</a>
+  </div>
+</div></nav>
+
+<main>
+<header class="page-head"><div class="wrap guide">
+  <p class="crumb"><a href="../">All guides</a></p>
+  <h1>My whole home lab, part by part</h1>
+  <p>The boxes and apps in my own lab, with the steps to set it up yourself. Pick the parts you want.</p>
+</div></header>
+
+<section><div class="wrap guide">
+  <div class="box">
+    <h2>Before you start</h2>
+    <ul>
+      <li><b>New to this?</b> Start with <a href="../">the 9-step guide</a>. It's simpler, and it puts your apps together on one app server.</li>
+      <li><b>This page is laid out like my own lab,</b> with each app in its own container. Both ways work. Pick one for each app, not both.</li>
+      <li><b>Go in order.</b> Each part expects the ones above it to be done, apart from the parts marked as optional or extra.</li>
+      <li><b>Commands</b> go in the place named above each box: the host's <b>Shell</b> or the container's <b>Console</b>, both in the Proxmox web page. “On the sidekick” means an SSH window.</li>
+      <li><b>The addresses are examples.</b> Swap <code>192.168.1</code> for your own network's numbers.</li>
+      <li><b>Read a command before you run it,</b> and back up anything you care about. You're responsible for your own gear.</li>
+    </ul>
+    <div class="tools"><button type="button" id="all">Open every part</button><button type="button" id="print">Print or save as PDF</button><span id="prog" role="status"></span></div>
+  </div>
+
+  <div class="box"><h2>All the parts</h2><div class="toc"><div><b>Start here</b><a href="#plan" data-toc="plan">1. Plan it and pick addresses</a><a href="#recipe" data-toc="recipe">2. Recipe: make a container</a></div><div><b>Network</b><a href="#modem" data-toc="modem">3. Modem</a><a href="#router" data-toc="router">4. Router and Wi-Fi (Deco)</a><a href="#switch" data-toc="switch">5. Network switch</a></div><div><b>In the rack</b><a href="#rackbuild" data-toc="rackbuild">6. The rack itself</a><a href="#patch" data-toc="patch">7. Patch panel</a><a href="#nas" data-toc="nas">8. NAS (Synology)</a><a href="#backup" data-toc="backup">9. USB backup drive (Seagate)</a></div><div><b>Power</b><a href="#ups" data-toc="ups">10. UPS (battery backup)</a></div><div><b>Servers</b><a href="#proxmox" data-toc="proxmox">11. Proxmox host</a><a href="#proxmox2" data-toc="proxmox2">12. Second Proxmox host</a></div><div><b>Apps on Proxmox</b><a href="#ollama" data-toc="ollama">13. Ollama (local AI)</a><a href="#openwebui" data-toc="openwebui">14. Open WebUI (chat page)</a><a href="#homeassistant" data-toc="homeassistant">15. Home Assistant</a><a href="#kuma" data-toc="kuma">16. Uptime Kuma</a><a href="#frigate" data-toc="frigate">17. Frigate (cameras)</a><a href="#chirpstack" data-toc="chirpstack">18. ChirpStack (long-range sensors)</a></div><div><b>The sidekick</b><a href="#nebra" data-toc="nebra">19. The sidekick (a reused Nebra)</a><a href="#adguard" data-toc="adguard">20. AdGuard Home</a><a href="#kuma2" data-toc="kuma2">21. Uptime Kuma #2</a><a href="#lora" data-toc="lora">22. Extra: the sidekick's LoRa radio</a></div><div><b>Finish it off</b><a href="#tailscale" data-toc="tailscale">23. Get in from anywhere (Tailscale)</a><a href="#dashboard" data-toc="dashboard">24. One page for everything</a><a href="#upkeep" data-toc="upkeep">25. Keep it running</a></div></div></div>
+
+  <div class="box"><h2>Example address plan</h2><div class="scroll"><table class="plan"><thead><tr><th>Box</th><th>Address</th><th>Notes</th></tr></thead><tbody><tr><td>Router</td><td>192.168.1.1</td><td>Yours already has this</td></tr><tr><td>NAS</td><td>192.168.1.10</td><td>Files, backups, recordings</td></tr><tr><td>Proxmox host</td><td>192.168.1.20</td><td>Web page on :8006</td></tr><tr><td>Proxmox host 2</td><td>192.168.1.21</td><td>Optional</td></tr><tr><td>Ollama</td><td>192.168.1.31</td><td>Container 131, :11434</td></tr><tr><td>Open WebUI</td><td>192.168.1.32</td><td>Container 132, :3000</td></tr><tr><td>Home Assistant</td><td>192.168.1.33</td><td>Virtual machine, :8123</td></tr><tr><td>Uptime Kuma</td><td>192.168.1.34</td><td>Container 134, :3001</td></tr><tr><td>Frigate</td><td>192.168.1.35</td><td>Container 135, :8971</td></tr><tr><td>ChirpStack</td><td>192.168.1.36</td><td>Container 136, :8080</td></tr><tr><td>Sidekick</td><td>192.168.1.40</td><td>AdGuard Home and Kuma #2</td></tr></tbody></table></div></div>
+
+<h2 class="gh">Start here</h2>
+<details class="part" id="plan">
+  <summary><span class="pi">🗺️</span><span class="pt"><b>1. Plan it and pick addresses</b><small>Ten minutes of planning saves hours later. Every box needs an address that never changes, or things that talk to each other will stop finding each other.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    <p class="mine"><a href="../1/">There's a simpler beginner guide for this part</a></p>
+    
+    <h4>What you need</h4><ul><li>Paper or a notes app</li><li>A password manager</li><li>Your router's app or web page</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li value="1"><p>Find your home network's range. On Windows, open PowerShell and run the command below. On a Mac, look in System Settings → Network → your connection → Details → TCP/IP.</p><div class="cmd"><div class="cmd-h"><span>Windows PowerShell</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>ipconfig</code></pre></div></li><li value="2"><p>Look at <b>IPv4 Address</b> and <b>Default Gateway</b>. If the gateway is <code>192.168.1.1</code>, your network is <code>192.168.1.something</code>. If yours starts differently, like <code>192.168.0</code> or <code>10.0.0</code>, swap that in everywhere this guide says <code>192.168.1</code>.</p></li><li value="3"><p>Copy the address plan at the top of this page and change it to fit your network.</p></li><li value="4"><p>In your router, check which addresses it hands out on its own (the DHCP range). Reserve your lab addresses in the router, or pick ones outside that range, so two devices never get the same one.</p></li><li value="5"><p>Make a password manager entry for each box as you build it. Use a different password for each.</p><p class="note warn"><b>Careful</b> <b>Keep the house working without the lab.</b> Your internet, Wi-Fi and router should keep running if every lab box is switched off. Leave DHCP on the router, and always give it a second DNS server that isn't yours.</p><p class="note warn"><b>Careful</b> <b>Never open ports on your router for any of this.</b> When you want in from outside, use Tailscale (the last section).</p></li></ol>
+    <h4>Check that it works</h4><ul><li>You have a list with one name and one address per box.</li><li>None of those addresses is already in use: <code>ping</code> each one and get no answer.</li></ul>
+    
+    
+    <label class="done"><input type="checkbox" data-done="plan"> I finished this part</label>
+  </div>
+</details>
+<details class="part" id="recipe">
+  <summary><span class="pi">📦</span><span class="pt"><b>2. Recipe: make a container</b><small>Most of the apps below live in their own small Linux container on Proxmox. The steps are the same each time, so they're written once here. Set up the Proxmox host first, then come back to this when an app tells you to.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    <p class="mine"><a href="../4b/">There's a simpler beginner guide for this part</a></p>
+    
+    <h4>What you need</h4><ul><li>A working Proxmox host</li><li>A free address from your plan</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li value="1"><p>In the Proxmox web page, click your host, then the <b>local</b> storage, then <b>CT Templates</b> → <b>Templates</b>. Pick <b>debian-13-standard</b> and click <b>Download</b>. You only do this once.</p></li><li value="2"><p>Click <b>Create CT</b> at the top right. Type a hostname, for example <code>kuma</code>, and a password. Leave <b>Unprivileged container</b> and <b>Nesting</b> ticked.</p></li><li value="3"><p>Pick the Debian 13 template, then set the disk, cores and memory the app's section asks for.</p></li><li value="4"><p>On <b>Network</b>, set IPv4 to <b>Static</b>. Enter the address with <code>/24</code> on the end, such as <code>192.168.1.34/24</code>, and your router as the gateway, such as <code>192.168.1.1</code>.</p></li><li value="5"><p>Finish, start the container, then open its <b>Options</b> and set <b>Start at boot</b> to Yes.</p></li><li value="6"><p>Open the container's <b>Console</b>, log in as <code>root</code>, and update it:</p><div class="cmd"><div class="cmd-h"><span>in the container</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>apt update &amp;&amp; apt full-upgrade -y &amp;&amp; apt install -y curl ca-certificates</code></pre></div></li><li value="7"><p><b>Only if the app needs Docker:</b> on the Proxmox host, turn on the two features Docker needs. Change 134 to your container's number.</p><div class="cmd"><div class="cmd-h"><span>on the Proxmox host</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>pct set 134 --features nesting=1,keyctl=1
+pct reboot 134</code></pre></div></li><li value="8"><p>Then install Docker inside the container, from Docker's own package source:</p><div class="cmd"><div class="cmd-h"><span>in the container</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
+chmod a+r /etc/apt/keyrings/docker.asc
+tee /etc/apt/sources.list.d/docker.sources &lt;&lt;EOF
+Types: deb
+URIs: https://download.docker.com/linux/debian
+Suites: $(. /etc/os-release &amp;&amp; echo "$VERSION_CODENAME")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+apt update
+apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin</code></pre></div><p class="note tip"><b>Tip</b> Proxmox's own advice is to run Docker inside a virtual machine, which is better isolated. Containers are lighter and share a graphics card more easily, so that's what I use. If you'd rather go by the book, make a Debian 13 VM and follow the same app steps in it.</p></li></ol>
+    <h4>Check that it works</h4><ul><li><code>ping 192.168.1.1</code> works from inside the container.</li><li>If you added Docker, <code>docker run --rm hello-world</code> prints a hello message.</li></ul>
+    
+    <h4>Official instructions</h4><ul><li><a href="https://pve.proxmox.com/wiki/Linux_Container" target="_blank" rel="noopener">Proxmox: containers</a></li><li><a href="https://docs.docker.com/engine/install/debian/" target="_blank" rel="noopener">Docker: install on Debian</a></li></ul>
+    <label class="done"><input type="checkbox" data-done="recipe"> I finished this part</label>
+  </div>
+</details>
+<h2 class="gh">Network</h2>
+<details class="part" id="modem">
+  <summary><span class="pi">🌐</span><span class="pt"><b>3. Modem</b><small>The modem turns the line from your internet company into a network plug. It does one job. The router does everything else.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    
+    <p class="mine"><b>What I use</b> A Hitron CODA56 cable modem I bought, so there's no rental fee.</p>
+    <h4>What you need</h4><ul><li>A modem on your internet company's approved list</li><li>The coax cable from the wall</li><li>One Cat6 cable</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li value="1"><p>Before you buy, check your internet company's approved modem list and that the modem is rated for your plan's speed. A cable modem only works with cable internet. Fiber uses the company's own box.</p></li><li value="2"><p>Screw the coax cable to the modem finger tight, then a small nudge more. A loose coax causes slow, random dropouts.</p></li><li value="3"><p>Plug in the power and wait until the online light stops blinking. The first start can take a while.</p></li><li value="4"><p>Activate it in your internet company's app or by phone. They need the modem's <b>CM MAC</b> address, printed on its label.</p></li><li value="5"><p>Run the Cat6 cable from the modem's fastest port (often marked 2.5G) to the router's internet or WAN port.</p><p class="note tip"><b>Tip</b> If your company gave you one box that is both modem and router, either use it as your router, or switch it to <b>bridge mode</b> before adding your own. Two routers in a row causes odd problems.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>The modem's online light is solid.</li><li>A computer on the router can open a website.</li></ul>
+    <h4>If it goes wrong</h4><dl><dt>Online light keeps blinking</dt><dd>Check the coax at both ends, take out any splitter you don't need, then ask your internet company to check the signal.</dd><dt>You changed routers and have no internet</dt><dd>Unplug the modem for a minute. Many modems lock on to the first device they see.</dd></dl>
+    
+    <label class="done"><input type="checkbox" data-done="modem"> I finished this part</label>
+  </div>
+</details>
+<details class="part" id="router">
+  <summary><span class="pi">📶</span><span class="pt"><b>4. Router and Wi-Fi (Deco)</b><small>The router runs the home network. It hands out addresses, makes the Wi-Fi and tells devices where to look up websites (DNS).</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    
+    <p class="mine"><b>What I use</b> A TP-Link Deco BE95 mesh system. The main unit sits on top of the rack. The names below are from the Deco app. Every router has the same settings under slightly different names.</p>
+    <h4>What you need</h4><ul><li>Router or mesh kit</li><li>The maker's phone app</li><li>Your address plan</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li value="1"><p>Install the Deco app, make an account and turn on two-step login if it's offered.</p></li><li value="2"><p>Plug the main unit into the modem and follow the app. Set a Wi-Fi name and a long password.</p></li><li value="3"><p>Add the other units one at a time. Place each about halfway between the main unit and the weak spot, not in the weak spot itself.</p></li><li value="4"><p>Let the app update the firmware on every unit.</p></li><li value="5"><p>Turn on the <b>Guest</b> or <b>IoT</b> network and put smart plugs, TVs and visitors on it.</p></li><li value="6"><p><b>Reserve addresses.</b> With a device connected, open <b>More → Advanced → Address Reservation</b>, add the device and give it the address from your plan. Do this for the NAS, the Proxmox hosts and the sidekick.</p></li><li value="7"><p>Leave the DNS setting alone for now. You'll change it after AdGuard Home is working.</p><p class="note tip"><b>Tip</b> If you can, wire the extra units back to the switch with Cat6. It beats any wireless link.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>Restart a device that has a reservation. It should come back on the same address.</li><li>Run a speed test on a wired computer first, then on Wi-Fi, so you know what's normal.</li></ul>
+    <h4>If it goes wrong</h4><dl><dt>Video calls stutter on Wi-Fi but not on a cable</dt><dd>Try another Wi-Fi channel, or restart the unit so it picks a new one. Some 5 GHz channels are shared with radar and behave badly in some homes.</dd></dl>
+    
+    <label class="done"><input type="checkbox" data-done="router"> I finished this part</label>
+  </div>
+</details>
+<details class="part" id="switch">
+  <summary><span class="pi">🔀</span><span class="pt"><b>5. Network switch</b><small>A switch gives you more network ports. An unmanaged one has no settings: plug it in and it works.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    
+    <p class="mine"><b>What I use</b> A TRENDnet TEG-S5061: five 2.5-gigabit ports and one 10-gigabit SFP+ port.</p>
+    <h4>What you need</h4><ul><li>Unmanaged switch with enough ports</li><li>Short Cat6 patch cables</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li value="1"><p>Count your wired devices and buy a switch with at least two spare ports.</p></li><li value="2"><p>Put it in the rack straight below the patch panel, so the patch cables stay short.</p></li><li value="3"><p>Plug in its power.</p></li><li value="4"><p>Run <b>one</b> cable from a LAN port on the router to any port on the switch.</p></li><li value="5"><p>Plug each device in, through the patch panel if you have one.</p></li><li value="6"><p>Look at the lights. Most switches use a different colour or light for full speed and slow speed. The label or manual says which.</p><p class="note warn"><b>Careful</b> Only ever run one cable between the router and an unmanaged switch. Two makes a loop that can take the whole network down.</p><p class="note tip"><b>Tip</b> An SFP+ port takes a small plug-in module or a DAC cable, not a normal network plug. You need one only if another device also has 10-gigabit.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>Every plugged-in port has a light.</li><li>On Windows, open Settings → Network & internet → Ethernet. <b>Link speed</b> should match what your device can do, such as 1000 or 2500 Mbps.</li></ul>
+    <h4>If it goes wrong</h4><dl><dt>A link shows only 100 Mbps</dt><dd>It's nearly always the cable. This happened to me with the NAS: one bad cable cut it to a tenth of its speed, and nothing gave an error. Swap the cable first.</dd></dl>
+    
+    <label class="done"><input type="checkbox" data-done="switch"> I finished this part</label>
+  </div>
+</details>
+<h2 class="gh">In the rack</h2>
+<details class="part" id="rackbuild">
+  <summary><span class="pi">🗄️</span><span class="pt"><b>6. The rack itself</b><small>A small 10-inch rack keeps everything in one tidy, movable block. It's optional. A shelf works too.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    <p class="mine"><a href="../2/">There's a simpler beginner guide for this part</a></p>
+    <p class="mine"><b>What I use</b> A white 10-inch, 6U Tecmojo rack.</p>
+    <h4>What you need</h4><ul><li>10-inch rack</li><li>Rack shelves for gear without ears</li><li>Screws and cage nuts (often included)</li><li>Velcro ties, not zip ties</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li value="1"><p>Measure your deepest device and add room behind it for plugs. Check that against the rack's depth before you buy.</p></li><li value="2"><p>Add up the heights. Rack height is counted in U, and 1U is 1.75 inches (44.45 mm).</p></li><li value="3"><p>Build the frame on the floor with the screws loose. Square it up, then tighten.</p></li><li value="4"><p>Put the heaviest thing, the NAS, at the bottom.</p></li><li value="5"><p>Put the switch and the patch panel next to each other near the top.</p></li><li value="6"><p>Leave open space around anything with a fan. Don't put a Wi-Fi router inside a metal rack; set it on top.</p></li><li value="7"><p>Run power cables down one side and network cables down the other. Label both ends of every cable.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>The rack doesn't tip when you push the top.</li><li>You can pull any one device out without unplugging the others.</li></ul>
+    
+    
+    <label class="done"><input type="checkbox" data-done="rackbuild"> I finished this part</label>
+  </div>
+</details>
+<details class="part" id="patch">
+  <summary><span class="pi">🔌</span><span class="pt"><b>7. Patch panel</b><small>A patch panel is a row of network jacks on the front of the rack. The long cables stay still behind it, and only short cables move in front.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    
+    <p class="mine"><b>What I use</b> A Tecmojo 12-port Cat6 pass-through panel, half a rack unit tall.</p>
+    <h4>What you need</h4><ul><li>Pass-through or punch-down panel</li><li>Cat6 cables</li><li>Labels</li><li>Punch-down only: a punch-down tool, wire stripper and cable tester</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li value="1"><p>Pick a type. A <b>pass-through</b> panel has a jack on both sides, so you just plug in ready-made cables. A <b>punch-down</b> panel is for bare cable coming out of a wall.</p></li><li value="2"><p>Screw the panel into the rack next to the switch.</p></li><li value="3"><p><b>Pass-through:</b> plug each device's cable into the back of a port. Then run a short patch cable from the front of that port to the switch. That's all there is to it.</p></li><li value="4"><p><b>Punch-down:</b> strip about an inch of the outer jacket. Lay the wires into the slots by the <b>T568B</b> colours printed on the panel, and keep the pairs twisted right up to the slot.</p></li><li value="5"><p>Push each wire down with the tool, blade side facing out so it trims the end. Then test the port with a cable tester.</p></li><li value="6"><p>Label each port with what's on the other end, and write the list down.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>Each device shows a link light on the switch at full speed.</li><li>The labels match your list.</li></ul>
+    <h4>If it goes wrong</h4><dl><dt>No light on one port</dt><dd>Plug that device straight into the switch. If it works, the fault is the panel port or one of its two cables.</dd></dl>
+    
+    <label class="done"><input type="checkbox" data-done="patch"> I finished this part</label>
+  </div>
+</details>
+<details class="part" id="nas">
+  <summary><span class="pi">💾</span><span class="pt"><b>8. NAS (Synology)</b><small>The NAS is the lab's file storage. It holds files, server backups and camera recordings, and it can lose a drive without losing data.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    <p class="mine"><a href="../3/">There's a simpler beginner guide for this part</a></p>
+    <p class="mine"><b>What I use</b> A Synology DS918+ with four 4 TB drives in SHR-2. That's 16 TB of raw disk and about 7.7 TB usable, and any two drives can fail.</p>
+    <h4>What you need</h4><ul><li>Synology NAS</li><li>Matching NAS-rated drives</li><li>Cat6 cable</li><li>A computer on the same network</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li class="plain"><p class="note warn"><b>Careful</b> Setting up a NAS <b>erases the drives you put in it</b>. Copy anything you want off them first.</p></li><li value="1"><p>With the power off, slide the drives into the trays and push them in until they click. Connect the network and power, then press the power button.</p></li><li value="2"><p>On your computer, open the address below. It finds the NAS on your network. Click <b>Connect</b>, then <b>Install</b> to put on the current DSM.</p><div class="cmd"><div class="cmd-h"><span>web browser</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>https://finds.synology.com</code></pre></div></li><li value="3"><p>Make an admin account with a name other than <code>admin</code> and a long password. Turn on two-factor login under the person icon → <b>Personal → Security</b>.</p></li><li value="4"><p>In your router, reserve an address for the NAS, such as <code>192.168.1.10</code>. Restart the NAS so it picks it up.</p></li><li value="5"><p>Open <b>Storage Manager → Create</b>. Choose <b>SHR</b> (one drive can fail) or <b>SHR-2</b> (two can fail, needs at least four drives). Pick <b>Btrfs</b> as the file system, so you can use snapshots.</p></li><li value="6"><p>Let the first drive check finish before you copy a lot of data. It runs for hours, and you can use the NAS while it does.</p></li><li value="7"><p>Make shared folders in <b>Control Panel → Shared Folder → Create</b>. Good ones to start with: <code>files</code>, <code>proxmox-backups</code> and <code>surveillance</code>. Turn on <b>data checksum</b> for the first two, and set a size limit on the other two so they can't fill the disk.</p></li><li value="8"><p>Make a normal user for each person in <b>Control Panel → User & Group</b>. Give each one only the folders they need. Use the admin account only for settings.</p></li><li value="9"><p><b>Let Proxmox in.</b> Open <b>Control Panel → File Services → NFS</b>, turn on NFS and set the maximum to NFSv4.1.</p></li><li value="10"><p>Go to <b>Shared Folder → proxmox-backups → Edit → NFS Permissions → Create</b>. Enter your Proxmox host's address, <b>Read/Write</b>, and Squash: <b>Map root to admin</b>. If you have two hosts, add one rule for each.</p></li><li value="11"><p>Do the same on <code>surveillance</code>, but choose Squash: <b>Map all users to admin</b>. The camera app needs that to be able to write there.</p></li><li value="12"><p>Install <b>Snapshot Replication</b> from Package Center and set daily snapshots on <code>files</code> and <code>proxmox-backups</code>. That's your undo button for deleted files.</p></li><li value="13"><p>Turn on email or phone alerts in <b>Control Panel → Notification</b>, so you hear about a failing drive.</p></li><li value="14"><p>In <b>Storage Manager</b>, schedule a data scrub every few months and a monthly SMART test.</p><p class="note tip"><b>Tip</b> Drives and caches don't replace a backup. SHR covers a dead drive. It does nothing about theft, fire or a deleted folder. Set up the backup drive next.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>On Windows, type <code>\\192.168.1.10</code> in File Explorer. You should see your folders after signing in.</li><li>Storage Manager says <b>Healthy</b>.</li><li>Send yourself a test alert and make sure it arrives.</li></ul>
+    
+    <h4>Official instructions</h4><ul><li><a href="https://kb.synology.com/" target="_blank" rel="noopener">Synology Knowledge Center</a></li></ul>
+    <label class="done"><input type="checkbox" data-done="nas"> I finished this part</label>
+  </div>
+</details>
+<details class="part" id="backup">
+  <summary><span class="pi">🧳</span><span class="pt"><b>9. USB backup drive (Seagate)</b><small>A second copy of the NAS on a plain USB drive. If the whole NAS dies, this is what saves you.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    <p class="mine"><a href="../3/">There's a simpler beginner guide for this part</a></p>
+    <p class="mine"><b>What I use</b> A 5 TB Seagate USB drive with a weekly Hyper Backup job.</p>
+    <h4>What you need</h4><ul><li>USB drive at least as big as the data you care about</li><li>Synology NAS</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li class="plain"><p class="note warn"><b>Careful</b> Step 2 <b>erases the USB drive</b>. Copy anything on it somewhere else first.</p></li><li value="1"><p>Plug the drive into the NAS.</p></li><li value="2"><p>Open <b>Control Panel → External Devices</b>, pick the drive and click <b>Format</b>. Choose <b>EXT4</b>.</p></li><li value="3"><p>Install <b>Hyper Backup</b> from Package Center and open it.</p></li><li value="4"><p>Click <b>+</b> → <b>Data backup task</b> and choose <b>Local Folder &amp; USB</b>. Pick the USB drive as the place to save to.</p></li><li value="5"><p>Tick the folders you couldn't bear to lose. Skip camera recordings, because they're big and they change all day.</p></li><li value="6"><p>Schedule it weekly, overnight. Turn on the integrity check and rotation, so old versions are cleaned up.</p></li><li value="7"><p>If you turn on encryption, save the password <b>and</b> the key file in your password manager. Without them the backup can't be opened.</p></li><li value="8"><p>Click <b>Back up now</b> and wait for it to finish.</p></li><li value="9"><p><b>Test it.</b> In Hyper Backup, open <b>Backup Explorer</b>, pick a file, restore it to another folder and open it.</p><p class="note tip"><b>Tip</b> A good goal is 3-2-1: three copies, on two kinds of storage, with one outside the house. A second USB drive kept at a relative's house, or a cloud copy of the important folders, covers the last part.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>Hyper Backup shows <b>Success</b> with today's date.</li><li>The test file opened.</li></ul>
+    
+    
+    <label class="done"><input type="checkbox" data-done="backup"> I finished this part</label>
+  </div>
+</details>
+<h2 class="gh">Power</h2>
+<details class="part" id="ups">
+  <summary><span class="pi">🔋</span><span class="pt"><b>10. UPS (battery backup)</b><small>A UPS is a big battery with outlets. It keeps the internet up through short outages and gives the NAS time to shut down safely in long ones.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    <p class="mine"><a href="../2/">There's a simpler beginner guide for this part</a></p>
+    <p class="mine"><b>What I use</b> An APC Back-UPS BX1500G. I still need its data cable, so the automatic shutdown steps are next on my own list.</p>
+    <h4>What you need</h4><ul><li>UPS with enough watts for your gear</li><li>The USB data cable for your exact model</li><li>Synology NAS</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li value="1"><p>Add up the watts of what will run on battery and buy a UPS rated for at least one and a half times that.</p></li><li value="2"><p>Connect the internal battery (many ship unplugged) and charge the UPS as long as the manual says before you rely on it.</p></li><li value="3"><p>Look at the back. Some outlets say <b>Battery Backup + Surge</b> and the rest say <b>Surge Only</b>.</p></li><li value="4"><p>Put the <b>modem, router, switch and NAS</b> on the battery outlets.</p></li><li value="5"><p>Put laptops and monitors on surge-only outlets. A laptop has its own battery, and charging it would drain the UPS quickly.</p><p class="note warn"><b>Careful</b> Never plug a laser printer or a space heater into a UPS.</p></li><li value="6"><p>Connect the UPS data port to a USB port on the NAS.</p></li><li value="7"><p>In DSM, open <b>Control Panel → Hardware &amp; Power → UPS</b>. Turn on <b>UPS support</b>, choose <b>USB UPS</b>, and set how long to wait before the NAS goes into safe mode.</p></li><li value="8"><p><b>To shut down Proxmox too:</b> on the same page, turn on <b>Network UPS server</b>. Click <b>Permitted Synology Devices</b> and add your Proxmox host's address.</p></li><li value="9"><p>On the Proxmox host, install the UPS client and check that it can see the UPS:</p><div class="cmd"><div class="cmd-h"><span>on the Proxmox host</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>apt install -y nut-client
+upsc ups@192.168.1.10</code></pre></div></li><li value="10"><p>You should get a list with lines like <code>battery.charge</code>. Now tell the host to watch it. The user and password here are Synology's built-in ones for this feature:</p><div class="cmd"><div class="cmd-h"><span>on the Proxmox host</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>sed -i 's/^MODE=.*/MODE=netclient/' /etc/nut/nut.conf
+echo 'MONITOR ups@192.168.1.10 1 monuser secret secondary' &gt;&gt; /etc/nut/upsmon.conf
+systemctl restart nut-monitor
+systemctl enable nut-monitor</code></pre></div></li><li value="11"><p>In Proxmox, open each guest's <b>Options → Start/Shutdown order</b> and make sure the important ones start first.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>Pull the UPS plug from the wall for a few seconds. The internet should stay up and DSM should show the UPS on battery.</li><li><code>systemctl status nut-monitor</code> says active.</li></ul>
+    <h4>If it goes wrong</h4><dl><dt>The UPS shows a warning light or beeps</dt><dd>Most often the battery is old or the load is too high. Run the self-test from the front panel. These batteries wear out after a few years and can be replaced.</dd><dt><code>upsc</code> says access denied</dt><dd>The host's address isn't on the NAS's permitted list.</dd></dl>
+    
+    <label class="done"><input type="checkbox" data-done="ups"> I finished this part</label>
+  </div>
+</details>
+<h2 class="gh">Servers</h2>
+<details class="part" id="proxmox">
+  <summary><span class="pi">🖥️</span><span class="pt"><b>11. Proxmox host</b><small>Proxmox VE is a free system that turns one computer into many. Each app gets its own container or virtual machine, so breaking one doesn't break the rest.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    <p class="mine"><a href="../4/">There's a simpler beginner guide for this part</a></p>
+    <p class="mine"><b>What I use</b> A Dell Precision laptop standing in a vertical dock. Old laptops make good servers: quiet, low power and with a battery built in.</p>
+    <h4>What you need</h4><ul><li>A 64-bit PC or laptop, 16 GB of memory or more</li><li>USB stick, 8 GB or bigger</li><li>Wired network cable</li><li>Screen and keyboard for the install</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li class="plain"><p class="note warn"><b>Careful</b> Installing Proxmox <b>erases the whole disk</b> you install it on. Back up first and check the copy opens.</p></li><li value="1"><p>On another computer, download the latest <b>Proxmox VE ISO</b> from the address below.</p><div class="cmd"><div class="cmd-h"><span>web browser</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>https://www.proxmox.com/en/downloads</code></pre></div></li><li value="2"><p>Write it to the USB stick with <a href="https://etcher.balena.io/" target="_blank" rel="noopener">balenaEtcher</a> or <a href="https://rufus.ie/" target="_blank" rel="noopener">Rufus</a>. In Rufus, pick <b>DD image mode</b> when it asks. This erases the stick.</p></li><li value="3"><p>On the server, open the BIOS (F2 on Dell, often Del or F10 on others). Turn on virtualization: <b>VT-x</b> and <b>VT-d</b>, or <b>SVM</b> and <b>IOMMU</b> on AMD.</p></li><li value="4"><p>If you'll use an NVIDIA card, turn <b>Secure Boot off</b>. It makes the driver much easier. On a laptop, also set the battery to <b>Primarily AC use</b> if the option is there.</p></li><li value="5"><p>Plug in the network cable, start from the USB stick (F12 on Dell) and choose <b>Install Proxmox VE (Graphical)</b>.</p></li><li value="6"><p>Pick the right disk. With one disk, keep the default <b>ext4</b>.</p></li><li value="7"><p>Set your country, a strong root password and your email.</p></li><li value="8"><p>On the network page, pick the wired port. Set a name like <code>pve.home.arpa</code>, the address <code>192.168.1.20/24</code>, and your router as both gateway and DNS.</p></li><li value="9"><p>Let it finish, pull out the USB stick and let it restart.</p></li><li value="10"><p>From your normal computer, open the address below. The browser warns about the certificate; that's expected on your own server. Sign in as <code>root</code>.</p><div class="cmd"><div class="cmd-h"><span>web browser</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>https://192.168.1.20:8006</code></pre></div></li><li value="11"><p>Switch to the free update source. Click your host → <b>Updates → Repositories</b>. Disable both entries that say <b>enterprise</b>, then click <b>Add</b> and choose <b>No-Subscription</b>.</p></li><li value="12"><p>Click <b>Updates → Refresh</b>, then <b>Upgrade</b>. Restart when it's done.</p></li><li value="13"><p><b>Laptops only:</b> stop it from sleeping when the lid is shut. Open the host's <b>Shell</b> and run:</p><div class="cmd"><div class="cmd-h"><span>on the Proxmox host</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>mkdir -p /etc/systemd/logind.conf.d
+tee /etc/systemd/logind.conf.d/lid.conf &lt;&lt;EOF
+[Login]
+HandleLidSwitch=ignore
+HandleLidSwitchExternalPower=ignore
+HandleLidSwitchDocked=ignore
+EOF
+systemctl restart systemd-logind</code></pre></div></li><li value="14"><p><b>Set up backups now, before you build anything.</b> Go to <b>Datacenter → Storage → Add → NFS</b>. Set ID <code>nas-backups</code>, server <code>192.168.1.10</code>, export <code>/volume1/proxmox-backups</code> and content <b>Backup</b>.</p></li><li value="15"><p>Go to <b>Datacenter → Backup → Add</b>. Choose storage <code>nas-backups</code>, every day at 01:00, all guests, mode <b>Snapshot</b>. On <b>Retention</b>, keep 7 daily, 3 weekly and 6 monthly.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>The web page opens from another computer.</li><li>Shut the laptop lid. The page keeps working.</li><li>After you make your first container, run the backup job by hand, then restore it under a new number to prove it works.</li></ul>
+    <h4>If it goes wrong</h4><dl><dt>The USB stick won't start</dt><dd>Write it again. In Rufus, make sure you chose DD mode.</dd><dt>The laptop gets hot and slows down</dt><dd>Stand it upright with space on both sides and clean the fans. I also had to set a power limit on mine.</dd><dt>The battery drops while plugged in</dt><dd>The charger is too small or failing. Mine did this. Use the maker's full-size charger.</dd></dl>
+    <h4>Official instructions</h4><ul><li><a href="https://pve.proxmox.com/wiki/Prepare_Installation_Media" target="_blank" rel="noopener">Proxmox: make the USB stick</a></li><li><a href="https://pve.proxmox.com/wiki/Package_Repositories" target="_blank" rel="noopener">Proxmox: update sources</a></li></ul>
+    <label class="done"><input type="checkbox" data-done="proxmox"> I finished this part</label>
+  </div>
+</details>
+<details class="part" id="proxmox2">
+  <summary><span class="pi">🖥️</span><span class="pt"><b>12. Second Proxmox host</b><small>A second host lets you move apps off one machine while you fix it. The two join into a cluster you manage from one page.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    <p class="mine"><a href="../two-servers/">There's a simpler beginner guide for this part</a></p>
+    <p class="mine"><b>What I use</b> Another Dell Precision laptop, with a Thunderbolt cable between the two for fast traffic.</p>
+    <h4>What you need</h4><ul><li>A second computer with <b>nothing on it yet</b></li><li>Both hosts on the same Proxmox version</li><li>A third small always-on box for the tie-breaker vote</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li value="1"><p>Install Proxmox on it exactly like the first, with its own name and address: <code>pve2</code> and <code>192.168.1.21</code>. <b>Don't create any guests on it.</b> A host can't join a cluster if it has guests.</p></li><li value="2"><p>Update both hosts so the versions match.</p></li><li value="3"><p>Make a fresh backup of everything on the first host.</p></li><li value="4"><p>On the <b>first</b> host, go to <b>Datacenter → Cluster → Create Cluster</b>. Type a name and click Create.</p></li><li value="5"><p>Click <b>Join Information → Copy Information</b>.</p></li><li value="6"><p>On the <b>second</b> host, go to <b>Datacenter → Cluster → Join Cluster</b>. Paste it in, type the first host's root password and click <b>Join</b>. The page will drop out for a moment. Refresh and sign in again.</p><p class="note warn"><b>Careful</b> <b>Two hosts need a third vote.</b> With only two, when one goes down the other can't start or change guests, because it can't tell who's right. A tiny third box settles it.</p></li><li value="7"><p>Set up the vote on an always-on Debian box that isn't on Proxmox. The sidekick further down is a good place. Mine runs on the NAS.</p><div class="cmd"><div class="cmd-h"><span>on the sidekick</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>sudo apt install -y corosync-qnetd</code></pre></div></li><li value="8"><p>Install the other half on <b>both</b> hosts:</p><div class="cmd"><div class="cmd-h"><span>on both Proxmox hosts</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>apt install -y corosync-qdevice</code></pre></div></li><li value="9"><p>The next command signs in to the third box as root once. If root login is off there, allow it for a minute: put <code>PermitRootLogin yes</code> in <code>/etc/ssh/sshd_config.d/qdevice.conf</code>, set a root password with <code>sudo passwd root</code> and run <code>sudo systemctl restart ssh</code>. Then, on one host:</p><div class="cmd"><div class="cmd-h"><span>on the first Proxmox host</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>pvecm qdevice setup 192.168.1.40</code></pre></div></li><li value="10"><p>Turn root login off again on the third box. This matters.</p><div class="cmd"><div class="cmd-h"><span>on the sidekick</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>sudo rm /etc/ssh/sshd_config.d/qdevice.conf
+sudo passwd -l root
+sudo systemctl restart ssh</code></pre></div></li><li value="11"><p>Add the second host's address to the NAS's NFS rules, so its backups work too.</p><p class="note tip"><b>Tip</b> Moving a guest is right-click → <b>Migrate</b>. Guests that use a graphics card or a USB stick are tied to the host that has it.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>Run <code>pvecm status</code>. It should show 3 expected votes, 3 total votes and <b>Quorate: Yes</b>.</li><li>Shut down one host. The other should still let you start a container.</li></ul>
+    
+    <h4>Official instructions</h4><ul><li><a href="https://pve.proxmox.com/wiki/Cluster_Manager" target="_blank" rel="noopener">Proxmox: clusters and the QDevice</a></li></ul>
+    <label class="done"><input type="checkbox" data-done="proxmox2"> I finished this part</label>
+  </div>
+</details>
+<h2 class="gh">Apps on Proxmox</h2>
+<details class="part" id="ollama">
+  <summary><span class="pi">🧠</span><span class="pt"><b>13. Ollama (local AI)</b><small>Ollama runs AI models on your own hardware. Nothing you type leaves the house.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    <p class="mine"><a href="../8/">There's a simpler beginner guide for this part</a></p>
+    
+    <h4>What you need</h4><ul><li>A container: 4 cores, 16 GB memory, 60 GB disk or more</li><li>Best with an NVIDIA card with 8 GB of memory or more; works slowly without one</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li value="1"><p>Make a container with <a href="#recipe">the recipe</a>: number <code>131</code>, address <code>192.168.1.31</code>. No Docker needed.</p></li><li value="2"><p><b>No NVIDIA card?</b> Skip ahead to “Install Ollama”.</p></li><li value="3"><p><b>Put the driver on the host.</b> Install the build tools and block the basic driver that gets in the way:</p><div class="cmd"><div class="cmd-h"><span>on the Proxmox host</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>apt install -y proxmox-default-headers build-essential dkms
+printf 'blacklist nouveau\nblacklist nova_core\nblacklist nova_drm\n' &gt; /etc/modprobe.d/blacklist-nouveau.conf
+update-initramfs -u -k all
+reboot</code></pre></div></li><li value="4"><p>On <a href="https://www.nvidia.com/en-us/drivers/" target="_blank" rel="noopener">NVIDIA's driver page</a>, find the Linux 64-bit driver for your card and copy the link to its <code>.run</code> file. Download it on the host and install it. Swap in your link and file name:</p><div class="cmd"><div class="cmd-h"><span>on the Proxmox host</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>cd /root
+wget YOUR-DRIVER-LINK
+chmod +x NVIDIA-Linux-x86_64-*.run
+./NVIDIA-Linux-x86_64-*.run --dkms
+nvidia-smi</code></pre></div></li><li value="5"><p><code>nvidia-smi</code> should show your card. Now make sure the card is ready at every start, before the containers:</p><div class="cmd"><div class="cmd-h"><span>on the Proxmox host</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>tee /etc/systemd/system/nvidia-ready.service &lt;&lt;EOF
+[Unit]
+Description=Create NVIDIA devices before guests start
+Before=pve-guests.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/nvidia-smi
+ExecStart=/usr/bin/nvidia-modprobe -c 0 -u
+[Install]
+WantedBy=multi-user.target
+EOF
+systemctl daemon-reload
+systemctl enable --now nvidia-ready
+ls /dev/nvidia*</code></pre></div></li><li value="6"><p>Share the card with the container and copy the same driver file into it:</p><div class="cmd"><div class="cmd-h"><span>on the Proxmox host</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>pct set 131 --dev0 /dev/nvidia0,mode=0666 --dev1 /dev/nvidiactl,mode=0666 --dev2 /dev/nvidia-uvm,mode=0666 --dev3 /dev/nvidia-uvm-tools,mode=0666
+pct reboot 131
+pct push 131 /root/$(cd /root &amp;&amp; ls NVIDIA-Linux-x86_64-*.run) /root/nvidia.run</code></pre></div></li><li value="7"><p>Install the driver inside the container <b>without</b> the kernel part, since the host already has that. The two versions must match exactly.</p><div class="cmd"><div class="cmd-h"><span>in the container</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>sh /root/nvidia.run --no-kernel-module
+nvidia-smi</code></pre></div></li><li value="8"><p><b>Install Ollama</b> with its official script:</p><div class="cmd"><div class="cmd-h"><span>in the container</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>apt install -y curl zstd
+curl -fsSL https://ollama.com/install.sh | sh</code></pre></div></li><li value="9"><p>Out of the box, only the container itself can reach it. Let your other boxes in:</p><div class="cmd"><div class="cmd-h"><span>in the container</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>mkdir -p /etc/systemd/system/ollama.service.d
+tee /etc/systemd/system/ollama.service.d/listen.conf &lt;&lt;EOF
+[Service]
+Environment="OLLAMA_HOST=0.0.0.0:11434"
+EOF
+systemctl daemon-reload
+systemctl restart ollama</code></pre></div><p class="note warn"><b>Careful</b> Ollama has <b>no password</b>. Anyone on your network can use it. Never forward its port on your router.</p></li><li value="10"><p>Download a model and say hello. Type <code>/bye</code> to leave.</p><div class="cmd"><div class="cmd-h"><span>in the container</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>ollama pull qwen3:8b
+ollama run qwen3:8b</code></pre></div></li><li value="11"><p>Pick more from <a href="https://ollama.com/library" target="_blank" rel="noopener">the model library</a>. Rule of thumb: the model's download size should be a couple of GB smaller than your card's memory. Bigger ones still run, but much more slowly.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>While it's answering, <code>ollama ps</code> says <b>100% GPU</b>.</li><li>From another computer, <code>http://192.168.1.31:11434</code> says “Ollama is running”.</li></ul>
+    <h4>If it goes wrong</h4><dl><dt>It worked until a Proxmox update</dt><dd>The new kernel needs its own headers. Run <code>apt install proxmox-default-headers</code> and <code>dkms autoinstall</code> on the host, then restart. This has caught me too.</dd><dt><code>nvidia-smi</code> in the container says version mismatch</dt><dd>The host and container drivers differ. Install the same <code>.run</code> file in both.</dd><dt>Answers are very slow</dt><dd>The model is too big for the card. Try a smaller one.</dd></dl>
+    <h4>Official instructions</h4><ul><li><a href="https://docs.ollama.com/linux" target="_blank" rel="noopener">Ollama: Linux install</a></li><li><a href="https://docs.ollama.com/faq" target="_blank" rel="noopener">Ollama: FAQ</a></li></ul>
+    <label class="done"><input type="checkbox" data-done="ollama"> I finished this part</label>
+  </div>
+</details>
+<details class="part" id="openwebui">
+  <summary><span class="pi">💬</span><span class="pt"><b>14. Open WebUI (chat page)</b><small>A chat page for your local AI that looks like the big-name ones. Everyone in the house can have their own login.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    <p class="mine"><a href="../8/">There's a simpler beginner guide for this part</a></p>
+    
+    <h4>What you need</h4><ul><li>A container with Docker: 2 cores, 4 GB memory, 32 GB disk</li><li>Ollama already working</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li value="1"><p>Make a container with <a href="#recipe">the recipe</a>, including the Docker part: number <code>132</code>, address <code>192.168.1.32</code>.</p></li><li value="2"><p>Look up the newest version number on the <a href="https://github.com/open-webui/open-webui/releases" target="_blank" rel="noopener">releases page</a>. Naming a version means it only changes when you decide. Put yours in place of <code>v0.14.3</code>:</p><div class="cmd"><div class="cmd-h"><span>in the container</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>docker run -d --name open-webui --restart always \
+  -p 3000:8080 \
+  -e OLLAMA_BASE_URL=http://192.168.1.31:11434 \
+  -v open-webui:/app/backend/data \
+  ghcr.io/open-webui/open-webui:v0.14.3</code></pre></div></li><li value="3"><p>Give it a few minutes the first time, then open the page:</p><div class="cmd"><div class="cmd-h"><span>web browser</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>http://192.168.1.32:3000</code></pre></div></li><li value="4"><p>Create the first account straight away. <b>The first account becomes the admin.</b></p></li><li value="5"><p>Pick your model at the top and send a message.</p></li><li value="6"><p>Open <b>Admin Panel → Settings → General</b> and make sure new sign-ups are off. Add family members yourself under <b>Admin Panel → Users</b>.</p></li><li value="7"><p><b>To update later:</b> back up the container in Proxmox first. Then remove the old one and run the same command with the new version number. Your chats stay, because they live in the <code>open-webui</code> volume.</p><div class="cmd"><div class="cmd-h"><span>in the container</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>docker stop open-webui
+docker rm open-webui</code></pre></div><p class="note tip"><b>Tip</b> Voice typing only works on a secure <code>https</code> page. Tailscale Serve, in the last section, gives you one for free.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>Your model shows in the list and answers.</li><li>Restart the container. The page comes back with your chats.</li></ul>
+    <h4>If it goes wrong</h4><dl><dt>No models in the list</dt><dd>The page can't reach Ollama. Run <code>curl http://192.168.1.31:11434</code> in this container. If that fails, redo the “let your other boxes in” step.</dd><dt>Something broke after an update</dt><dd>Go back to the old version number, or restore last night's backup. An update once broke search and voice on mine, and that's why I name the version now.</dd></dl>
+    <h4>Official instructions</h4><ul><li><a href="https://docs.openwebui.com/" target="_blank" rel="noopener">Open WebUI docs</a></li></ul>
+    <label class="done"><input type="checkbox" data-done="openwebui"> I finished this part</label>
+  </div>
+</details>
+<details class="part" id="homeassistant">
+  <summary><span class="pi">🏠</span><span class="pt"><b>15. Home Assistant</b><small>One place to see and control your smart home, whatever the brand. It runs in its own virtual machine.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    <p class="mine"><a href="../home-assistant/">There's a simpler beginner guide for this part</a></p>
+    
+    <h4>What you need</h4><ul><li>Proxmox 8.4.1 or newer</li><li>4 cores, 4 GB memory and 32 GB disk to spare</li><li>A Windows, Mac or Linux computer for the installer</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li value="1"><p>On your computer, download the <b>Home Assistant Installer</b> from the official Proxmox page and open it. It builds the virtual machine for you.</p><div class="cmd"><div class="cmd-h"><span>web browser</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>https://www.home-assistant.io/installation/proxmox/</code></pre></div></li><li value="2"><p>Click <b>Let's go</b> and choose <b>Proxmox server</b>.</p></li><li value="3"><p>Enter <code>https://192.168.1.20:8006</code>, the user <code>root@pam</code> and your password.</p></li><li value="4"><p>If it asks <b>Trust this Proxmox server?</b>, check the address is yours and accept.</p></li><li value="5"><p>Pick the host, the storage and the network bridge (<code>vmbr0</code>). If it says import storage is needed, click <b>Enable Import</b>.</p></li><li value="6"><p>Keep the default 4 cores, 4 GB and 32 GB, click <b>Next</b>, then <b>Install</b>. Allow up to 20 minutes.</p></li><li value="7"><p>Open the address it shows, or the one below, and create your owner account.</p><div class="cmd"><div class="cmd-h"><span>web browser</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>http://homeassistant.local:8123</code></pre></div></li><li value="8"><p>In your router, reserve an address for it, such as <code>192.168.1.33</code>, then restart the virtual machine.</p></li><li value="9"><p>Go to <b>Settings → Devices &amp; services</b>. Home Assistant lists what it found on its own. Add those first, then click <b>Add integration</b> for the rest.</p></li><li value="10"><p>Go to <b>Settings → System → Backups</b> and turn on automatic backups. Save the encryption key in your password manager.</p></li><li value="11"><p>Install the Home Assistant phone app and sign in to the same address.</p><p class="note tip"><b>Tip</b> Keep the original apps for your lights and locks working. If Home Assistant is down for a day, the house should still work.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>You can switch one real light on and off from the page.</li><li>The virtual machine has <b>Start at boot</b> set to Yes in Proxmox.</li></ul>
+    <h4>If it goes wrong</h4><dl><dt><code>homeassistant.local</code> doesn't open</dt><dd>Use the address from the virtual machine's <b>Summary</b> page in Proxmox, with <code>:8123</code> on the end.</dd></dl>
+    <h4>Official instructions</h4><ul><li><a href="https://www.home-assistant.io/installation/proxmox/" target="_blank" rel="noopener">Home Assistant: Proxmox install</a></li></ul>
+    <label class="done"><input type="checkbox" data-done="homeassistant"> I finished this part</label>
+  </div>
+</details>
+<details class="part" id="kuma">
+  <summary><span class="pi">📈</span><span class="pt"><b>16. Uptime Kuma</b><small>Checks everything every minute and sends your phone a message when something goes down.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    <p class="mine"><a href="../6/">There's a simpler beginner guide for this part</a></p>
+    
+    <h4>What you need</h4><ul><li>A container with Docker: 1 core, 1 GB memory, 8 GB disk</li><li>The free ntfy phone app</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li value="1"><p>Make a container with <a href="#recipe">the recipe</a>, including the Docker part: number <code>134</code>, address <code>192.168.1.34</code>.</p></li><li value="2"><p>Start Uptime Kuma:</p><div class="cmd"><div class="cmd-h"><span>in the container</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>docker run -d --restart=always -p 3001:3001 -v uptime-kuma:/app/data --name uptime-kuma louislam/uptime-kuma:2</code></pre></div></li><li value="3"><p>Open the page. If it asks about a database, choose <b>SQLite</b>. Then create your admin login.</p><div class="cmd"><div class="cmd-h"><span>web browser</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>http://192.168.1.34:3001</code></pre></div></li><li value="4"><p><b>Set up alerts first.</b> Install the <a href="https://ntfy.sh/" target="_blank" rel="noopener">ntfy</a> app on your phone and subscribe to a topic with a long random name. Anyone who guesses the name can read it, so treat it like a password.</p></li><li value="5"><p>In Kuma, go to <b>Settings → Notifications → Setup Notification</b>. Choose <b>ntfy</b>, enter your topic, tick <b>Default enabled</b> and click <b>Test</b>.</p></li><li value="6"><p>Click <b>Add New Monitor</b> for each box. Use <b>Ping</b> for devices, such as the router and the NAS. Use <b>HTTP(s)</b> for web pages, such as Open WebUI and Home Assistant.</p></li><li value="7"><p>Set <b>Retries</b> to 2 or 3, so one lost ping at night doesn't wake you.</p></li><li value="8"><p>For pages with a home-made certificate, such as Proxmox, tick <b>Ignore TLS/SSL errors</b>.</p><p class="note warn"><b>Careful</b> Keep Kuma's data on the container's own disk. Its makers don't support NFS network folders.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>Everything is green.</li><li>Unplug something harmless. Your phone buzzes within a few minutes, and again when it's back.</li></ul>
+    
+    <h4>Official instructions</h4><ul><li><a href="https://github.com/louislam/uptime-kuma" target="_blank" rel="noopener">Uptime Kuma on GitHub</a></li></ul>
+    <label class="done"><input type="checkbox" data-done="kuma"> I finished this part</label>
+  </div>
+</details>
+<details class="part" id="frigate">
+  <summary><span class="pi">📹</span><span class="pt"><b>17. Frigate (cameras)</b><small>Records your cameras to your own storage and spots people, cars and animals. No monthly fee.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    <p class="mine"><a href="../frigate/">There's a simpler beginner guide for this part</a></p>
+    <p class="mine"><b>What I use</b> Around-the-clock video is kept 30 days and events 180 days, on the NAS.</p>
+    <h4>What you need</h4><ul><li>Cameras that offer an <b>RTSP</b> stream</li><li>A container with Docker: 4 cores, 4 GB memory, 32 GB disk</li><li>An Intel chip with built-in graphics helps a lot</li><li>The <code>surveillance</code> folder on the NAS</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li value="1"><p>Check your cameras first. Search the model name plus “RTSP”. Many cloud-only cameras don't have it. Some of those can be brought in through Home Assistant, but it's more work.</p></li><li value="2"><p>Give each camera a fixed address in your router. In the camera's own app, set a password for its stream.</p></li><li value="3"><p>Make a container with <a href="#recipe">the recipe</a>, including the Docker part: number <code>135</code>, address <code>192.168.1.35</code>.</p></li><li value="4"><p><b>Connect the NAS folder.</b> Mount it on the host, then hand it to the container:</p><div class="cmd"><div class="cmd-h"><span>on the Proxmox host</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>mkdir -p /mnt/surveillance
+echo '192.168.1.10:/volume1/surveillance /mnt/surveillance nfs nfsvers=4.1,_netdev,nofail 0 0' &gt;&gt; /etc/fstab
+systemctl daemon-reload
+mount /mnt/surveillance
+pct set 135 --mp0 /mnt/surveillance,mp=/mnt/surveillance</code></pre></div></li><li value="5"><p><b>Share the Intel graphics,</b> if you have them, then restart the container:</p><div class="cmd"><div class="cmd-h"><span>on the Proxmox host</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>ls /dev/dri
+pct set 135 --dev0 /dev/dri/renderD128,mode=0666
+pct reboot 135</code></pre></div></li><li value="6"><p>Test that the container can write to the NAS. No error means it's fine.</p><div class="cmd"><div class="cmd-h"><span>in the container</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>touch /mnt/surveillance/test &amp;&amp; rm /mnt/surveillance/test</code></pre></div></li><li value="7"><p>Make the folders and the settings file. If you have no Intel graphics, leave out the two <code>devices</code> lines.</p><div class="cmd"><div class="cmd-h"><span>in the container</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>mkdir -p /opt/frigate/config &amp;&amp; cd /opt/frigate
+tee docker-compose.yml &lt;&lt;EOF
+services:
+  frigate:
+    container_name: frigate
+    restart: unless-stopped
+    stop_grace_period: 30s
+    image: ghcr.io/blakeblackshear/frigate:stable
+    shm_size: "512mb"
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+    volumes:
+      - ./config:/config
+      - /mnt/surveillance:/media/frigate
+      - type: tmpfs
+        target: /tmp/cache
+        tmpfs:
+          size: 1000000000
+    ports:
+      - "8971:8971"
+      - "8554:8554"
+EOF
+docker compose up -d
+docker logs frigate 2&gt;&amp;1 | grep -i password</code></pre></div></li><li value="8"><p>Frigate makes an <code>admin</code> user and prints its password once in that log. If nothing shows, wait a minute and run the last line again. Then open the page, sign in and change the password.</p><div class="cmd"><div class="cmd-h"><span>web browser</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>https://192.168.1.35:8971</code></pre></div></li><li value="9"><p>Go to <b>Settings → Global configuration → Camera management → Add Camera</b> and follow the wizard for your first camera. Get one working well before you add the rest.</p></li><li value="10"><p>Open the configuration editor and set how long to keep video. Start small and watch the disk:</p><div class="cmd"><div class="cmd-h"><span>Frigate config</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>record:
+  enabled: True
+  continuous:
+    days: 7
+  alerts:
+    retain:
+      days: 30
+      mode: motion
+  detections:
+    retain:
+      days: 30
+      mode: motion</code></pre></div></li><li value="11"><p>Still in the config, let the Intel graphics do the spotting. Skip this if you don't have them.</p><div class="cmd"><div class="cmd-h"><span>Frigate config</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>detectors:
+  ov:
+    type: openvino
+    device: GPU
+model:
+  width: 300
+  height: 300
+  input_tensor: nhwc
+  input_pixel_format: bgr
+  path: /openvino-model/ssdlite_mobilenet_v2.xml
+  labelmap_path: /openvino-model/coco_91cl_bkgr.txt</code></pre></div></li><li value="12"><p>Save and restart Frigate from its menu.</p><p class="note warn"><b>Careful</b> Be a good neighbour. Point cameras at your own property, and check your local rules before recording sound.</p><p class="note tip"><b>Tip</b> Frigate's makers recommend a virtual machine or a bare Debian box and don't officially support containers on Proxmox. Mine works well this way, but you may have to sort out problems yourself.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>Walk past a camera. A “person” event shows up in Review.</li><li>On the NAS, the <code>surveillance</code> folder now has a <code>recordings</code> folder that's growing.</li><li>After a week, multiply up the space used to see how many days you can afford to keep.</li></ul>
+    <h4>If it goes wrong</h4><dl><dt>“Bus error” in the log</dt><dd>Not enough shared memory. Raise <code>shm_size</code>.</dd><dt>Permission denied when writing</dt><dd>On the NAS, set the folder's NFS rule to <b>Map all users to admin</b>.</dd><dt>Video crashes when hardware decoding is on</dt><dd>Turn it off and let the processor do that part. That's what fixed mine.</dd></dl>
+    <h4>Official instructions</h4><ul><li><a href="https://docs.frigate.video/" target="_blank" rel="noopener">Frigate docs</a></li><li><a href="https://docs.frigate.video/frigate/hardware" target="_blank" rel="noopener">Frigate: which hardware</a></li></ul>
+    <label class="done"><input type="checkbox" data-done="frigate"> I finished this part</label>
+  </div>
+</details>
+<details class="part" id="chirpstack">
+  <summary><span class="pi">📡</span><span class="pt"><b>18. ChirpStack (long-range sensors)</b><small>Runs your own LoRaWAN network: tiny battery sensors for leaks, freezers or a gate that work far beyond Wi-Fi and last for years. This is the most advanced part, so save it for last.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    
+    
+    <h4>What you need</h4><ul><li>A container with Docker: 2 cores, 2 GB memory, 16 GB disk</li><li>A LoRaWAN gateway (the radio): bought ready-made, or the sidekick</li><li>Sensors for <b>your region</b>: US915 in the US and Canada, EU868 in Europe</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li value="1"><p>Make a container with <a href="#recipe">the recipe</a>, including the Docker part: number <code>136</code>, address <code>192.168.1.36</code>.</p></li><li value="2"><p>Download ChirpStack's official Docker setup:</p><div class="cmd"><div class="cmd-h"><span>in the container</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>apt install -y git
+cd /opt
+git clone https://github.com/chirpstack/chirpstack-docker.git
+cd chirpstack-docker</code></pre></div></li><li value="3"><p>It comes set for Europe. <b>In the US or Canada</b>, switch it over:</p><div class="cmd"><div class="cmd-h"><span>in the container</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>sed -i 's#=eu868/#=us915_0/#g' docker-compose.yml
+grep TOPIC_TEMPLATE docker-compose.yml</code></pre></div></li><li value="4"><p>Replace the placeholder secret with your own random one:</p><div class="cmd"><div class="cmd-h"><span>in the container</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>sed -i "s#you-must-replace-this#$(openssl rand -base64 32)#" configuration/chirpstack/chirpstack.toml</code></pre></div></li><li value="5"><p>Start it:</p><div class="cmd"><div class="cmd-h"><span>in the container</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>docker compose up -d
+docker compose ps</code></pre></div></li><li value="6"><p>Open the page and sign in with <code>admin</code> / <code>admin</code>. <b>Change that password now.</b></p><div class="cmd"><div class="cmd-h"><span>web browser</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>http://192.168.1.36:8080</code></pre></div></li><li value="7"><p>Point your gateway at ChirpStack. In a ready-made gateway, choose <b>Semtech UDP packet forwarder</b>, server <code>192.168.1.36</code>, port <code>1700</code> up and down. To use the sidekick's radio, see its section below.</p></li><li value="8"><p>In ChirpStack, go to <b>Gateways → Add gateway</b>. Enter a name and the <b>Gateway ID</b> printed on the gateway or shown on its page.</p></li><li value="9"><p>Go to <b>Device profiles → Add</b>. Choose your region. The sensor's manual gives the LoRaWAN version and whether it uses OTAA (nearly all do). Paste in the maker's decoder if they have one.</p></li><li value="10"><p>Go to <b>Applications → Add</b>, open it, then <b>Add device</b>. Enter the <b>DevEUI</b> from the sensor's label, then its <b>AppKey</b>.</p></li><li value="11"><p>Put the battery in the sensor or press its button. Watch the device's <b>Events</b> tab for a <b>join</b>, then <b>up</b> messages.</p></li><li value="12"><p>To see readings in Home Assistant, add the <b>MQTT</b> integration there with broker <code>192.168.1.36</code>, port <code>1883</code>.</p><p class="note warn"><b>Careful</b> This starter setup's message broker has no password. That's fine for testing on a home network. Before you rely on it, <a href="https://mosquitto.org/documentation/authentication-methods/" target="_blank" rel="noopener">add a login to Mosquitto</a>.</p><p class="note tip"><b>Tip</b> I installed mine with regular packages instead of Docker. Docker is the easier way in, so that's what's written here.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>The gateway shows <b>Online</b>.</li><li>A sensor's reading shows up in its Events tab.</li></ul>
+    <h4>If it goes wrong</h4><dl><dt>Gateway online, but sensors never join</dt><dd>In the US there are eight channel groups, and both sides must use the same one. <code>us915_0</code> is group 1. Many ready-made sensors and gateways default to group 2, which is <code>us915_1</code>. Match them.</dd><dt>Gateway says never seen</dt><dd>Check the Gateway ID letter by letter, and that it sends to port 1700.</dd></dl>
+    <h4>Official instructions</h4><ul><li><a href="https://www.chirpstack.io/docs/" target="_blank" rel="noopener">ChirpStack docs</a></li><li><a href="https://github.com/chirpstack/chirpstack-docker" target="_blank" rel="noopener">ChirpStack Docker setup</a></li></ul>
+    <label class="done"><input type="checkbox" data-done="chirpstack"> I finished this part</label>
+  </div>
+</details>
+<h2 class="gh">The sidekick</h2>
+<details class="part" id="nebra">
+  <summary><span class="pi">🛰️</span><span class="pt"><b>19. The sidekick (a reused Nebra)</b><small>A tiny always-on computer that isn't part of Proxmox. It runs the few things that must keep going when the big servers are off.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    
+    <p class="mine"><b>What I use</b> An old Nebra Helium hotspot. Inside is a ROCK Pi 4B+, which is a small computer much like a Raspberry Pi.</p>
+    <h4>What you need</h4><ul><li>Any small Linux board with 2 GB of memory. A Raspberry Pi 4 or 5 is the easiest choice</li><li>microSD card, 16 GB or bigger, and a reader</li><li>Wired network cable</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li value="1"><p><b>Using a Raspberry Pi?</b> Install <b>Raspberry Pi OS Lite (64-bit)</b> with <a href="https://www.raspberrypi.com/software/" target="_blank" rel="noopener">Raspberry Pi Imager</a>. In its settings, set a user, a password and turn on SSH. Then skip to “Reserve an address”.</p></li><li value="2"><p><b>Reusing a Nebra?</b> Unplug it, open the case and read the board's name. Nebra used different boards, so don't assume yours matches mine.</p><p class="note warn"><b>Careful</b> This ends its life as a Helium hotspot. Back up anything you'd want before you wipe it.</p></li><li value="3"><p>Download the image for <b>your exact board</b>. For a ROCK Pi 4, use <a href="https://github.com/radxa-build" target="_blank" rel="noopener">Radxa's own builds</a> and compare the file's checksum with the one on the page. A generic image wouldn't start on mine; Radxa's did.</p></li><li value="4"><p>Write it to the microSD card with balenaEtcher. This erases the card.</p></li><li value="5"><p>Put the card in the slot on the board, inside the case. Plug in the network cable.</p></li><li value="6"><p>Start it from the card. On the ROCK Pi 4B+, hold the small <b>maskrom button</b> by the USB-C port, plug in the power, then let go after about a second. Without that, mine kept starting the old Nebra system.</p></li><li value="7"><p>Find the new device in your router's app. Sign in with SSH, using the first login listed on Radxa's download page, and change the password right away. Swap in your own user name and address:</p><div class="cmd"><div class="cmd-h"><span>your computer</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>ssh radxa@192.168.1.40</code></pre></div><div class="cmd"><div class="cmd-h"><span>on the sidekick</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>passwd</code></pre></div></li><li value="8"><p><b>Optional: make it start from the card by itself.</b> List the disks and find the built-in one by its size. It's the one that does <b>not</b> hold <code>/</code>.</p><div class="cmd"><div class="cmd-h"><span>on the sidekick</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS</code></pre></div><p class="note warn"><b>Careful</b> The next command wipes the start of a disk. Pick the wrong one and you erase the system you're running. Copy the built-in disk to another computer first if you might ever want the old system back.</p></li><li value="9"><p>Replace <code>mmcblkX</code> with the built-in disk's name, and read it twice before you press Enter:</p><div class="cmd"><div class="cmd-h"><span>on the sidekick</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>sudo dd if=/dev/zero of=/dev/mmcblkX bs=1M count=32 conv=fsync</code></pre></div></li><li value="10"><p><b>Reserve an address</b> for it in your router, such as <code>192.168.1.40</code>, and restart it.</p></li><li value="11"><p>Update it and turn on automatic security updates:</p><div class="cmd"><div class="cmd-h"><span>on the sidekick</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>sudo apt update &amp;&amp; sudo apt full-upgrade -y
+sudo apt install -y unattended-upgrades curl
+sudo dpkg-reconfigure -plow unattended-upgrades</code></pre></div></li><li value="12"><p>Install Docker with the same commands as in <a href="#recipe">the container recipe</a>. Add <code>sudo</code> in front of each one here.</p></li><li value="13"><p><b>Make SSH safer.</b> Make a key on your computer and copy it over. On Windows PowerShell:</p><div class="cmd"><div class="cmd-h"><span>Windows PowerShell</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>ssh-keygen -t ed25519
+type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh radxa@192.168.1.40 "mkdir -p .ssh &amp;&amp; cat &gt;&gt; .ssh/authorized_keys &amp;&amp; chmod 700 .ssh &amp;&amp; chmod 600 .ssh/authorized_keys"</code></pre></div></li><li value="14"><p>Open a <b>second</b> window and check that you can sign in with the key. Only then turn passwords off:</p><div class="cmd"><div class="cmd-h"><span>on the sidekick</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>echo 'PasswordAuthentication no' | sudo tee /etc/ssh/sshd_config.d/10-keys-only.conf
+sudo systemctl restart ssh</code></pre></div></li></ol>
+    <h4>Check that it works</h4><ul><li>Pull the power and plug it back in. It should come back by itself on the same address.</li><li><code>docker --version</code> prints a version.</li></ul>
+    <h4>If it goes wrong</h4><dl><dt>Nothing shows up on the network</dt><dd>Try a different card, write the image again, and check it's for your exact board.</dd></dl>
+    
+    <label class="done"><input type="checkbox" data-done="nebra"> I finished this part</label>
+  </div>
+</details>
+<details class="part" id="adguard">
+  <summary><span class="pi">🛡️</span><span class="pt"><b>20. AdGuard Home</b><small>Blocks ads and trackers for every device in the house, with nothing to install on them. It works by being the house's DNS, the phone book for the internet.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    
+    
+    <h4>What you need</h4><ul><li>The sidekick, with Docker</li><li>Its address reserved in the router</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li value="1"><p>Check that nothing else uses port 53. No output is good.</p><div class="cmd"><div class="cmd-h"><span>on the sidekick</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>sudo ss -lntup | grep ':53 '</code></pre></div></li><li value="2"><p>If <code>systemd-resolved</code> shows up, switch it off and give the box a DNS server directly:</p><div class="cmd"><div class="cmd-h"><span>on the sidekick</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>sudo systemctl disable --now systemd-resolved
+sudo rm /etc/resolv.conf
+echo 'nameserver 1.1.1.1' | sudo tee /etc/resolv.conf</code></pre></div></li><li value="3"><p>Start AdGuard Home:</p><div class="cmd"><div class="cmd-h"><span>on the sidekick</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>sudo mkdir -p /opt/adguard/work /opt/adguard/conf
+sudo docker run -d --name adguardhome --restart unless-stopped \
+  --network host \
+  -v /opt/adguard/work:/opt/adguardhome/work \
+  -v /opt/adguard/conf:/opt/adguardhome/conf \
+  adguard/adguardhome</code></pre></div></li><li value="4"><p>Open the setup page. Keep the DNS port at 53. For the admin page, choose port <b>3000</b>, so you always know where it is. Then create a login.</p><div class="cmd"><div class="cmd-h"><span>web browser</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>http://192.168.1.40:3000</code></pre></div></li><li value="5"><p>Go to <b>Settings → DNS settings</b>. Under upstream servers, enter two encrypted ones, one per line, then click <b>Test upstreams</b> and <b>Apply</b>:</p><div class="cmd"><div class="cmd-h"><span>AdGuard upstream servers</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>https://dns.cloudflare.com/dns-query
+https://dns.quad9.net/dns-query</code></pre></div></li><li value="6"><p>On the same page, set <b>Rate limit</b> to <b>0</b>. Your router asks on behalf of the whole house, so the default limit can make sites fail at busy times.</p><p class="note warn"><b>Careful</b> <b>Test on one computer before you switch the house over.</b> Ask AdGuard directly. The first should give an address, and the second should say <code>0.0.0.0</code>:</p><div class="cmd"><div class="cmd-h"><span>Windows PowerShell</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>nslookup example.com 192.168.1.40
+nslookup doubleclick.net 192.168.1.40</code></pre></div></li><li value="7"><p>Now switch the house over. In the Deco app, go to <b>More → Advanced → IPv4 → DNS</b>. Set the primary to <code>192.168.1.40</code> and the secondary to <code>1.1.1.1</code>.</p></li><li value="8"><p>Restart one device and check that websites still open.</p><p class="note tip"><b>Tip</b> The secondary keeps the internet working if the sidekick dies. The price is that a few ads slip through now and then, because some lookups go there. For a family home, that's the right trade.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>AdGuard's dashboard shows the number of queries going up.</li><li><b>Unplug the sidekick.</b> Websites still open. Plug it back in.</li></ul>
+    <h4>If it goes wrong</h4><dl><dt>One site or app is broken</dt><dd>Open the <b>Query Log</b>, find the red line for it and click <b>Unblock</b>.</dd><dt>Every query comes from the router</dt><dd>That's normal when the router passes them on.</dd></dl>
+    <h4>Official instructions</h4><ul><li><a href="https://adguard-dns.io/kb/adguard-home/getting-started/" target="_blank" rel="noopener">AdGuard Home: getting started</a></li></ul>
+    <label class="done"><input type="checkbox" data-done="adguard"> I finished this part</label>
+  </div>
+</details>
+<details class="part" id="kuma2">
+  <summary><span class="pi">👀</span><span class="pt"><b>21. Uptime Kuma #2</b><small>The first Uptime Kuma can't tell you its own server died. This second one watches from the outside.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    
+    
+    <h4>What you need</h4><ul><li>The sidekick, with Docker</li><li>The same ntfy topic as Kuma #1</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li value="1"><p>Start it on the sidekick:</p><div class="cmd"><div class="cmd-h"><span>on the sidekick</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>sudo docker run -d --restart=always -p 3001:3001 -v uptime-kuma:/app/data --name uptime-kuma louislam/uptime-kuma:2</code></pre></div></li><li value="2"><p>Open the page and create a login.</p><div class="cmd"><div class="cmd-h"><span>web browser</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>http://192.168.1.40:3001</code></pre></div></li><li value="3"><p>Add the same ntfy alert as on the first one, and send a test.</p></li><li value="4"><p>Watch just the big things: both Proxmox hosts, the first Kuma (<code>http://192.168.1.34:3001</code>), the NAS, the router, and an outside address such as <code>1.1.1.1</code>.</p></li><li value="5"><p>On the <b>first</b> Kuma, add a monitor for this one. Now each watches the other.</p><p class="note tip"><b>Tip</b> If the internet goes down, neither can reach your phone until it's back. That's normal: ntfy needs the internet.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>Stop the first Kuma's container in Proxmox. The second one sends an alert. Start it again.</li></ul>
+    
+    
+    <label class="done"><input type="checkbox" data-done="kuma2"> I finished this part</label>
+  </div>
+</details>
+<details class="part" id="lora">
+  <summary><span class="pi">📻</span><span class="pt"><b>22. Extra: the sidekick's LoRa radio</b><small>Hotspots like the Nebra have a LoRa radio inside. It can become the gateway for ChirpStack. This is fiddly, so skip it if you bought a ready-made gateway.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    
+    
+    <h4>What you need</h4><ul><li>A sidekick with a LoRa card</li><li>ChirpStack already running</li><li>Patience</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li class="plain"><p class="note warn"><b>Careful</b> Never power the radio without its antenna attached. It can damage the card.</p></li><li value="1"><p>With the power off, push the LoRa card firmly into its slot. Mine looked dead until I did.</p></li><li value="2"><p>Turn on SPI, the connection the card uses. On a ROCK Pi, run <code>sudo rsetup</code> → <b>Overlays</b> and enable SPI1 with spidev. On a Raspberry Pi, use <code>sudo raspi-config</code> → <b>Interface Options → SPI</b>. Restart, then check:</p><div class="cmd"><div class="cmd-h"><span>on the sidekick</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>ls /dev/spidev*</code></pre></div></li><li value="3"><p>Find out which chip the card has. <b>SX1301</b> and <b>SX1302/SX1303</b> need different software. The commands here are for SX1301. For the newer ones, use <a href="https://github.com/Lora-net/sx1302_hal" target="_blank" rel="noopener">sx1302_hal</a> and its readme.</p></li><li value="4"><p>Build the software:</p><div class="cmd"><div class="cmd-h"><span>on the sidekick</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>sudo apt install -y git build-essential
+sudo mkdir -p /opt/lora &amp;&amp; sudo chown $USER /opt/lora &amp;&amp; cd /opt/lora
+git clone https://github.com/Lora-net/lora_gateway.git
+git clone https://github.com/Lora-net/packet_forwarder.git
+make -C lora_gateway
+make -C packet_forwarder</code></pre></div></li><li value="5"><p>Pick the settings file for your region. This one is for the US:</p><div class="cmd"><div class="cmd-h"><span>on the sidekick</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>cd /opt/lora/packet_forwarder/lora_pkt_fwd
+ls cfg
+cp cfg/global_conf.json.US902.basic global_conf.json</code></pre></div></li><li value="6"><p>Make a Gateway ID from the network card's own number. This prints 16 characters. Keep them, because ChirpStack needs them too. If your wired port isn't <code>end0</code>, use the name from <code>ip link</code>.</p><div class="cmd"><div class="cmd-h"><span>on the sidekick</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>sed 's/://g; s/^\(......\)/\1fffe/' /sys/class/net/end0/address | tr a-f A-F</code></pre></div></li><li value="7"><p>Write it into the local settings, along with ChirpStack's address:</p><div class="cmd"><div class="cmd-h"><span>on the sidekick</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>tee local_conf.json &lt;&lt;EOF
+{ "gateway_conf": {
+  "gateway_ID": "PUT-YOUR-16-CHARACTERS-HERE",
+  "server_address": "192.168.1.36",
+  "serv_port_up": 1700,
+  "serv_port_down": 1700
+} }
+EOF</code></pre></div></li><li value="8"><p>The card has a reset pin that must be pulsed before each start. <b>The pin number is different on every board</b>, so look yours up in the maker's documents. Then start the forwarder and watch for errors:</p><div class="cmd"><div class="cmd-h"><span>on the sidekick</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>sudo ./lora_pkt_fwd</code></pre></div></li><li value="9"><p>Once it runs cleanly, make a small systemd service that pulses the reset pin and then starts it, so it survives a restart.</p></li><li value="10"><p>Add the gateway in ChirpStack with the same 16 characters.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>The log shows <b>PULL_ACK</b> at 100%. That means ChirpStack is answering.</li><li>The gateway shows <b>Online</b> in ChirpStack.</li></ul>
+    <h4>If it goes wrong</h4><dl><dt>“Failed to start the concentrator”</dt><dd>The usual causes are a loose card, a missing reset pulse, or the wrong software for your chip.</dd></dl>
+    <h4>Official instructions</h4><ul><li><a href="https://github.com/Lora-net/packet_forwarder" target="_blank" rel="noopener">Packet forwarder</a></li><li><a href="https://github.com/Lora-net/lora_gateway" target="_blank" rel="noopener">SX1301 library</a></li></ul>
+    <label class="done"><input type="checkbox" data-done="lora"> I finished this part</label>
+  </div>
+</details>
+<h2 class="gh">Finish it off</h2>
+<details class="part" id="tailscale">
+  <summary><span class="pi">🔑</span><span class="pt"><b>23. Get in from anywhere (Tailscale)</b><small>A private network between your own devices. You can reach the lab from your phone, and nobody else can. No open ports.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    <p class="mine"><a href="../7/">There's a simpler beginner guide for this part</a></p>
+    
+    <h4>What you need</h4><ul><li>A free Tailscale account with two-factor login on the account you sign in with</li><li>The Tailscale app on your phone</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li value="1"><p>Make an account at <a href="https://tailscale.com/" target="_blank" rel="noopener">tailscale.com</a> and install the app on your phone and computer. Sign in on both.</p></li><li value="2"><p>On the sidekick, install it and open the link it prints to approve the box:</p><div class="cmd"><div class="cmd-h"><span>on the sidekick</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up</code></pre></div></li><li value="3"><p>For a Proxmox container, such as the chat page, allow the network device it needs first:</p><div class="cmd"><div class="cmd-h"><span>on the Proxmox host</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>pct set 132 --dev0 /dev/net/tun,mode=0666
+pct reboot 132</code></pre></div><div class="cmd"><div class="cmd-h"><span>in the container</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>curl -fsSL https://tailscale.com/install.sh | sh
+tailscale up</code></pre></div></li><li value="4"><p>Give the chat page a private, secure web address. The first time, it gives you a link to turn on HTTPS.</p><div class="cmd"><div class="cmd-h"><span>in the container</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>tailscale serve --bg 3000
+tailscale serve status</code></pre></div></li><li value="5"><p>Open the <code>https://</code> address it shows on your phone, with Tailscale on.</p></li><li value="6"><p>In the Tailscale admin page, turn off <b>key expiry</b> for the always-on boxes, so they don't sign themselves out. Remove devices you no longer use.</p><p class="note warn"><b>Careful</b> Use <b>Serve</b>, which only your devices can reach. Don't use <b>Funnel</b>, which puts the page on the public internet.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>Turn off Wi-Fi on your phone. The chat page still opens with Tailscale on, and doesn't with it off.</li></ul>
+    
+    <h4>Official instructions</h4><ul><li><a href="https://tailscale.com/kb/1130/lxc-unprivileged" target="_blank" rel="noopener">Tailscale in Proxmox containers</a></li><li><a href="https://tailscale.com/kb/1312/serve" target="_blank" rel="noopener">Tailscale Serve</a></li></ul>
+    <label class="done"><input type="checkbox" data-done="tailscale"> I finished this part</label>
+  </div>
+</details>
+<details class="part" id="dashboard">
+  <summary><span class="pi">🎛️</span><span class="pt"><b>24. One page for everything</b><small>A start page with a button for each app, so nobody has to remember addresses.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    
+    <p class="mine"><b>What I use</b> Mine is a 3D model of the rack that I built myself with Claude. Homepage gets you a clean, useful page in a few minutes.</p>
+    <h4>What you need</h4><ul><li>Any container that already has Docker. The Uptime Kuma one is fine</li></ul>
+    <h4>Steps</h4>
+    <ol class="steps"><li value="1"><p>Start <a href="https://gethomepage.dev/" target="_blank" rel="noopener">Homepage</a>. The allowed host must match the address you'll type in the browser:</p><div class="cmd"><div class="cmd-h"><span>in the container</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>mkdir -p /opt/homepage
+docker run -d --name homepage --restart unless-stopped \
+  -p 3000:3000 \
+  -e HOMEPAGE_ALLOWED_HOSTS=192.168.1.34:3000 \
+  -v /opt/homepage:/app/config \
+  ghcr.io/gethomepage/homepage:latest</code></pre></div></li><li value="2"><p>Open it once, so it makes its settings files.</p><div class="cmd"><div class="cmd-h"><span>web browser</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>http://192.168.1.34:3000</code></pre></div></li><li value="3"><p>Add your apps. Change the addresses to yours:</p><div class="cmd"><div class="cmd-h"><span>in the container</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>tee /opt/homepage/services.yaml &lt;&lt;EOF
+- Home:
+    - Home Assistant:
+        href: http://192.168.1.33:8123
+        icon: home-assistant.png
+    - AI chat:
+        href: http://192.168.1.32:3000
+        icon: open-webui.png
+    - Cameras:
+        href: https://192.168.1.35:8971
+        icon: frigate.png
+- Lab:
+    - Proxmox:
+        href: https://192.168.1.20:8006
+        icon: proxmox.png
+    - NAS:
+        href: https://192.168.1.10:5001
+        icon: synology.png
+    - AdGuard Home:
+        href: http://192.168.1.40:3000
+        icon: adguard-home.png
+    - Uptime Kuma:
+        href: http://192.168.1.34:3001
+        icon: uptime-kuma.png
+EOF</code></pre></div></li><li value="4"><p>Refresh the page, then add it to your phone's home screen.</p><p class="note warn"><b>Careful</b> Homepage has no login, so keep it on your home network and don't put passwords in its files.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>Each button opens the right app.</li></ul>
+    
+    
+    <label class="done"><input type="checkbox" data-done="dashboard"> I finished this part</label>
+  </div>
+</details>
+<details class="part" id="upkeep">
+  <summary><span class="pi">🧰</span><span class="pt"><b>25. Keep it running</b><small>A lab is only useful if it keeps working. This is the short routine.</small></span><span class="ck" aria-hidden="true"></span></summary>
+  <div class="pb">
+    <p class="mine"><a href="../10/">There's a simpler beginner guide for this part</a></p>
+    
+    
+    <h4>Steps</h4>
+    <ol class="steps"><li value="1"><p><b>Every week:</b> glance at Uptime Kuma and check that last night's Proxmox backup and the NAS backup say OK.</p></li><li value="2"><p><b>Every month:</b> install updates one box at a time. Back up first, update, then check that the app works before you do the next one.</p></li><li value="3"><p><b>Every few months:</b> restore one container and one file from backup. A backup you've never restored is only a hope.</p></li><li value="4"><p><b>Twice a year:</b> blow out the dust, run the UPS self-test and check drive health on the NAS.</p></li><li value="5"><p>Keep one page of notes with what each box is, its address, what it does and how to restart it. Leave out the passwords.</p></li><li value="6"><p>Show someone else at home how to get the internet back without you: restart the modem, then the router.</p></li></ol>
+    <h4>Check that it works</h4><ul><li>Switch off every lab box for five minutes. The Wi-Fi and internet still work.</li></ul>
+    
+    
+    <label class="done"><input type="checkbox" data-done="upkeep"> I finished this part</label>
+  </div>
+</details>
+
+  <div class="box" style="margin-top:44px">
+    <h2>See it being built</h2>
+    <p>I'm posting a 10-part video series about this lab on Instagram.</p>
+    <div class="cta"><a class="btn primary" href="https://www.instagram.com/techdaddy/" target="_blank" rel="noopener">@techdaddy on Instagram</a><a class="btn ghost" href="../../services.html">Have me set one up for your business</a></div>
+    <p style="margin-top:16px;color:var(--muted);font-size:14px">Written December 2026 with Claude's help, from my own notes and each project's official instructions. Menus and versions change, so if a step doesn't match, the official links win. Not affiliated with any of these companies.</p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> TECHDADDY // VIK QAZI</span>
+  <a href="#">↑ back to top</a>
+</div></footer>
+
+<script>
+(function () {
+  var KEY = "td-homelab-done", done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  var parts = [].slice.call(document.querySelectorAll(".part"));
+  function paint() {
+    var n = 0;
+    parts.forEach(function (p) {
+      var ok = !!done[p.id]; if (ok) n++;
+      p.classList.toggle("ok", ok);
+      p.querySelector("[data-done]").checked = ok;
+      document.querySelector('[data-toc="' + p.id + '"]').classList.toggle("ok", ok);
+    });
+    document.getElementById("prog").textContent = n ? n + " of " + parts.length + " parts done" : "";
+  }
+  document.addEventListener("change", function (e) {
+    var id = e.target.dataset && e.target.dataset.done; if (!id) return;
+    if (e.target.checked) done[id] = 1; else delete done[id];
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (x) {}
+    paint();
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-copy]"); if (!b) return;
+    var code = b.closest(".cmd").querySelector("code"), say = function (s) { b.textContent = s; setTimeout(function () { b.textContent = "Copy"; }, 1600); };
+    var pick = function () { var r = document.createRange(); r.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(r); say("Selected"); };
+    if (navigator.clipboard) navigator.clipboard.writeText(code.textContent).then(function () { say("Copied"); }, pick); else pick();
+  });
+  function go() { var p = document.getElementById(location.hash.slice(1)); if (p && p.classList.contains("part")) { p.open = true; p.scrollIntoView({ behavior: "instant" }); } }
+  addEventListener("hashchange", go);
+  document.querySelector(".toc").addEventListener("click", function (e) { if (e.target.hash === location.hash) go(); });
+  var all = document.getElementById("all");
+  function setAll(o) { parts.forEach(function (p) { p.open = o; }); all.textContent = o ? "Close every part" : "Open every part"; }
+  all.onclick = function () { setAll(all.textContent.indexOf("Open") === 0); };
+  document.getElementById("print").onclick = function () { setAll(true); print(); };
+  paint(); go();
+})();
+</script>
+<script src="../../site.js?v=20261225e"></script>
+</body>
+</html>
