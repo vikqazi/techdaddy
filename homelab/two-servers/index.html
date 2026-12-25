@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link two servers (home lab) · TechDaddy</title>
+<meta name="description" content="Two Proxmox computers can work as a team. You manage both from one page, and your app server can restart on the second if the first one dies.">
+<meta property="og:title" content="Link two servers (home lab)">
+<meta property="og:description" content="Two Proxmox computers can work as a team. You manage both from one page, and your app server can restart on the second if the first one dies.">
+<meta name="theme-color" content="#f3eee2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css?v=20261225e">
+<link rel="stylesheet" href="../guide.css?v=20261225e">
+</head>
+<body>
+<div class="noise"></div>
+
+<nav><div class="bar">
+  <a class="logo" href="../../"><span class="mark">TD</span><span>tech<b>daddy</b></span></a>
+  <div class="links">
+    <a href="../../builds.html">builds</a>
+    <a href="../../services.html">services</a>
+    <a href="../" aria-current="page">guides</a>
+    <a href="../../log.html">log</a>
+    <a href="../../about.html">about</a>
+  </div>
+</div></nav>
+
+<main>
+<header class="page-head"><div class="wrap g-wrap">
+  <p class="crumb"><a href="../">All guides</a><span class="tag">Later project</span></p>
+  <h1>Link two servers</h1>
+  <p>Two Proxmox computers can work as a team. You manage both from one page, and your app server can restart on the second if the first one dies.</p>
+  <p class="goes">Goes with video 4, “Two laptops as servers”</p>
+</div></header>
+
+<div class="wrap g-wrap guide">
+<div class="skip"><p><b>Run one server for a few months first.</b> This is the hardest guide here. It adds more things that can go wrong, and it's hard to undo. It doesn't replace backups.</p></div>
+<section class="start"><div><h2>What you'll end up with</h2><p>Two linked servers, with your app server able to restart on either one.</p></div><div><h2>What you need first</h2><ul><li>One working Proxmox server, and a backup that you've restored once.</li><li>A second spare computer that can be erased.</li><li>A small third device that's always on, such as a Raspberry Pi. It breaks ties.</li><li>Both servers on network cables to the same router or switch.</li><li>A NAS for backups. A USB drive only reaches the server it's plugged into.</li></ul></div></section>
+<section class="g-sec"><h2>What to do</h2><ol class="steps"><li id="s1"><h3 data-n="1">Choose what you want</h3><p><b>Just one page for both servers?</b> Install the second server like the first, then do only <b>Link them</b> and <b>Add the tie-breaker</b> below.</p><p><b>Automatic restart too?</b> Do every step. Both servers need a kind of disk setup called <b>ZFS</b>, which you can only choose while installing. That means installing the first one again.</p></li><li id="s2"><h3 data-n="2">Install both servers with ZFS</h3><ol class="do" start="1"><li>Run a backup of <b>appserver</b>, and check that it says OK.</li><li><b>Unplug the backup drive</b>, so it can't be erased by mistake.</li><li>Follow <a href="../4/">Step 2</a> on both computers. On the Target disk screen, click <b>Options</b> and choose <b>zfs (RAID0)</b>.</li><li>Give the second one a different name, such as <code>pve2.home.arpa</code>, and a different address, such as one ending in .251.</li></ol><div class="note warn"><b>Careful</b><p>This erases both computers. Settle the names and addresses now, because you can't change them after linking.</p></div></li><li id="s3"><h3 data-n="3">Link them</h3><ol class="do" start="1"><li>On the first server, click <b>Datacenter, Cluster, Create Cluster</b> and give it a name.</li><li>Click <b>Join Information</b>, then <b>Copy Information</b>.</li><li>On the second server, click <b>Datacenter, Cluster, Join Cluster</b>. Paste it, and type the first server's root password.</li><li>Wait a minute, then reload the page.</li></ol><div class="note see"><b>You should see</b><p>Both servers in the list on the left.</p></div><p>The second server must be empty. If the first one asks for six-digit codes, joining this way fails. Run this in the <b>second</b> server's Shell instead:</p><div class="code"><div class="code-hd"><span>In the second server&#x27;s Shell</span><button type="button" class="copy">Copy</button></div><pre><code>pvecm add FIRST-SERVER-IP</code></pre></div></li><li id="s4"><h3 data-n="4">Add the tie-breaker</h3><p>Linked servers only make changes when more than half of them agree. With two, losing one means the other can't do anything. The small third device adds the missing vote.</p><p>On the third device, install the helper and allow a root sign-in for a few minutes. Run these one at a time, and choose a password when it asks:</p><div class="code"><div class="code-hd"><span>On the third device, one line at a time</span><button type="button" class="copy">Copy</button></div><pre><code>sudo apt install -y corosync-qnetd
+sudo passwd root
+echo &#x27;PermitRootLogin yes&#x27; | sudo tee /etc/ssh/sshd_config.d/00-root.conf
+sudo systemctl restart ssh</code></pre></div><div class="code"><div class="code-hd"><span>In the Shell of BOTH servers</span><button type="button" class="copy">Copy</button></div><pre><code>apt install -y corosync-qdevice</code></pre></div><div class="code"><div class="code-hd"><span>In the Shell of ONE server</span><button type="button" class="copy">Copy</button></div><pre><code>pvecm qdevice setup THIRD-DEVICE-IP</code></pre></div><div class="code"><div class="code-hd"><span>Then check it</span><button type="button" class="copy">Copy</button></div><pre><code>pvecm status</code></pre></div><div class="note see"><b>You should see</b><p><b>Quorate: Yes</b>, and three votes.</p></div><p>Now turn the root sign-in off again:</p><div class="code"><div class="code-hd"><span>On the third device</span><button type="button" class="copy">Copy</button></div><pre><code>sudo rm /etc/ssh/sshd_config.d/00-root.conf
+sudo systemctl restart ssh
+sudo passwd -l root</code></pre></div></li><li id="s5"><h3 data-n="5">Bring back your app server</h3><p>Follow <a href="../restore/">Restore a backup</a> on the first server. Choose <b>local-zfs</b> as the storage. Then set up the nightly backup again, to your NAS.</p></li><li id="s6"><h3 data-n="6">Turn on copying</h3><p>Click <b>appserver</b>, then <b>Replication</b>, then <b>Add</b>. Choose the other server and keep the 15-minute schedule. If a server dies suddenly, you can lose the last few minutes of changes.</p></li><li id="s7"><h3 data-n="7">Turn on automatic restart</h3><p>Click <b>Datacenter, HA</b>, then <b>Add</b> under Resources, and choose <b>appserver</b>.</p></li><li id="s8"><h3 data-n="8">Test it</h3><p>Run a backup. Then turn off the server that <b>appserver</b> is running on.</p><div class="note see"><b>You should see</b><p>In about two minutes, <b>appserver</b> starts on the other server.</p></div></li></ol></section>
+<section class="g-sec ok"><h2>You're done when</h2><ul><li><code>pvecm status</code> says Quorate: Yes with one server off.</li><li><b>appserver</b> came back by itself on the other server.</li><li>The nightly backup works from either server.</li></ul></section>
+<a class="next" href="../"><span>Done</span><b>All the guides</b><em>Back to the full list.</em></a>
+<section class="g-sec"><h2>If something goes wrong</h2><p class="fine">Tap the line that matches.</p><details class="deep"><summary>It won't join.</summary><div><p>The second server must have no virtual machines on it. Both servers need the same Proxmox version and the right time.</p></div></details><details class="deep"><summary>Everything is read-only.</summary><div><p>More than half the votes must be present. Turn the other server back on, or check the tie-breaker.</p></div></details><details class="deep"><summary>The restart didn't happen.</summary><div><p>Check that replication ran without errors, that <b>appserver</b> is listed under HA, and that its CD/DVD drive is set to <b>Do not use any media</b>.</p></div></details></section>
+<section class="g-sec"><details class="deep"><summary>Official instructions these steps come from</summary><div><ul><li><a href="https://pve.proxmox.com/wiki/Cluster_Manager" target="_blank" rel="noopener">Proxmox: clusters and tie-breakers</a></li><li><a href="https://pve.proxmox.com/pve-docs/chapter-ha-manager.html" target="_blank" rel="noopener">Proxmox: high availability</a></li><li><a href="https://pve.proxmox.com/wiki/Storage_Replication" target="_blank" rel="noopener">Proxmox: replication</a></li></ul><p class="fine">Checked on December 24, 2026. If a screen looks different from what's here, trust the official page.</p></div></details></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> TECHDADDY // VIK QAZI</span>
+  <a href="#">↑ back to top</a>
+</div></footer>
+
+<script src="../../site.js?v=20261225e"></script>
+<script src="../guide.js?v=20261225e"></script>
+</body>
+</html>

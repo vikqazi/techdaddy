@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restore a backup (home lab) · TechDaddy</title>
+<meta name="description" content="Use this when your app server is broken, or when you&#x27;ve installed Proxmox again and want everything back.">
+<meta property="og:title" content="Restore a backup (home lab)">
+<meta property="og:description" content="Use this when your app server is broken, or when you&#x27;ve installed Proxmox again and want everything back.">
+<meta name="theme-color" content="#f3eee2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css?v=20261225e">
+<link rel="stylesheet" href="../guide.css?v=20261225e">
+</head>
+<body>
+<div class="noise"></div>
+
+<nav><div class="bar">
+  <a class="logo" href="../../"><span class="mark">TD</span><span>tech<b>daddy</b></span></a>
+  <div class="links">
+    <a href="../../builds.html">builds</a>
+    <a href="../../services.html">services</a>
+    <a href="../" aria-current="page">guides</a>
+    <a href="../../log.html">log</a>
+    <a href="../../about.html">about</a>
+  </div>
+</div></nav>
+
+<main>
+<header class="page-head"><div class="wrap g-wrap">
+  <p class="crumb"><a href="../">All guides</a><span class="tag">When you need it</span></p>
+  <h1>Restore a backup</h1>
+  <p>Use this when your app server is broken, or when you've installed Proxmox again and want everything back.</p>
+</div></header>
+
+<div class="wrap g-wrap guide">
+<section class="start"><div><h2>What you'll end up with</h2><p>Your app server back the way it was on the night of the backup.</p></div><div><h2>What you need first</h2><ul><li>The USB drive with your backups on it. <b>Keep it unplugged while you install Proxmox.</b></li><li>A working Proxmox. If the whole computer died, do <a href="../4/">Step 2</a> on the new one first, and then come back here.</li></ul></div></section>
+<section class="g-sec"><h2>What to do</h2><ol class="steps"><li id="s1"><h3 data-n="1">Check that Proxmox can see your backups</h3><p>Look for <b>backups (pve)</b> in the list on the left. If it's there, skip ahead to <b>Turn off the broken one</b>.</p><div class="note warn"><b>Careful</b><p><b>Never wipe this drive.</b> Don't follow the “Get the external drive ready” step again. It would erase your backups.</p></div></li><li id="s2"><h3 data-n="2">Reconnect the drive (new Proxmox only)</h3><p>Plug the drive in. Click <b>pve</b>, then <b>Shell</b>, and run this:</p><div class="code"><div class="code-hd"><span>In the Proxmox Shell</span><button type="button" class="copy">Copy</button></div><pre><code>lsblk -o NAME,SIZE,FSTYPE,UUID</code></pre></div><p>Find the line that matches your backup drive's size and says <b>ext4</b>. Select the long UUID at the end of it with your mouse, then right-click and choose <b>Copy</b>. Paste the lines below into a note first, put your UUID in place of PASTE-UUID, and then run them:</p><div class="code"><div class="code-hd"><span>In the Proxmox Shell</span><button type="button" class="copy">Copy</button></div><pre><code>mkdir -p /mnt/pve/backups
+echo &#x27;UUID=PASTE-UUID /mnt/pve/backups ext4 defaults,nofail 0 2&#x27; &gt;&gt; /etc/fstab
+systemctl daemon-reload
+mount /mnt/pve/backups
+ls /mnt/pve/backups/dump</code></pre></div><div class="note see"><b>You should see</b><p>File names that start with <code>vzdump-qemu</code>. Those are your backups.</p></div><p>Now add the drive back to Proxmox:</p><div class="code"><div class="code-hd"><span>In the Proxmox Shell</span><button type="button" class="copy">Copy</button></div><pre><code>pvesm add dir backups --path /mnt/pve/backups --content backup --is_mountpoint yes</code></pre></div></li><li id="s3"><h3 data-n="3">Turn off the broken one</h3><p>If the old <b>appserver</b> is still in the list, shut it down. Then click <b>Options</b> and set <b>Start at boot</b> to No. The two must never run at the same time, because they share an address.</p></li><li id="s4"><h3 data-n="4">Restore</h3><ol class="do" start="1"><li>Click <b>local-lvm (pve)</b>, then <b>Summary</b>, and check that there's room for a second copy. If there isn't, and you're sure that you have a good backup, remove the broken machine first.</li><li>Click <b>backups (pve)</b>, then <b>Backups</b>.</li><li>Pick the newest backup from <b>before</b> the trouble started, and click <b>Restore</b>.</li><li>Keep the VM ID it suggests. For Storage, choose <b>local-lvm</b>, or <b>local-zfs</b> if you installed with ZFS.</li><li>When it finishes, click the restored machine and press <b>Start</b>.</li></ol><div class="note warn"><b>Careful</b><p>Anything you added after that backup won't be there.</p></div></li><li id="s5"><h3 data-n="5">Put it back in the nightly backup</h3><p>Go to <b>Datacenter, Backup</b>. Edit your job and tick the restored machine, which has a new number. On a new Proxmox, make the job again with <a href="../4c/">Step 4</a>, from “Back up every night”.</p><p>Keep the broken one for a few days, then remove it.</p></li></ol></section>
+<section class="g-sec ok"><h2>You're done when</h2><ul><li>Your apps open again.</li><li>The restored machine is ticked in the nightly backup.</li></ul></section>
+<a class="next" href="../"><span>Done</span><b>All the guides</b><em>Back to the full list.</em></a>
+<p class="alt"><a href="../9/">Fix common problems</a></p>
+<section class="g-sec"><h2>If something goes wrong</h2><p class="fine">Tap the line that matches.</p><details class="deep"><summary>Mount says it can't find the UUID.</summary><div><p>The UUID was wrong. Run <code>nano /etc/fstab</code>, delete the last line, press <b>Ctrl + O</b>, Enter, <b>Ctrl + X</b>, and try again.</p></div></details><details class="deep"><summary>It won't start, and mentions an ISO that doesn't exist.</summary><div><p>Click the machine, then <b>Hardware</b>, then <b>CD/DVD Drive</b>. Click <b>Edit</b> and choose <b>Do not use any media</b>.</p></div></details><details class="deep"><summary>My apps don't open at the old address.</summary><div><p>Find the new one with the Console, as in <a href="../4b/">Step 3</a>, and reserve it in your router.</p></div></details></section>
+<section class="g-sec"><details class="deep"><summary>Official instructions these steps come from</summary><div><ul><li><a href="https://pve.proxmox.com/wiki/Backup_and_Restore" target="_blank" rel="noopener">Proxmox: backup and restore</a></li><li><a href="https://pve.proxmox.com/wiki/Storage" target="_blank" rel="noopener">Proxmox: storage</a></li></ul><p class="fine">Checked on December 24, 2026. If a screen looks different from what's here, trust the official page.</p></div></details></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> TECHDADDY // VIK QAZI</span>
+  <a href="#">↑ back to top</a>
+</div></footer>
+
+<script src="../../site.js?v=20261225e"></script>
+<script src="../guide.js?v=20261225e"></script>
+</body>
+</html>

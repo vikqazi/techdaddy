@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up Home Assistant (home lab step 6) · TechDaddy</title>
+<meta name="description" content="Home Assistant puts smart lights, plugs and sensors from different brands in one app that runs in your home.">
+<meta property="og:title" content="Set up Home Assistant (home lab step 6)">
+<meta property="og:description" content="Home Assistant puts smart lights, plugs and sensors from different brands in one app that runs in your home.">
+<meta name="theme-color" content="#f3eee2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css?v=20261225e">
+<link rel="stylesheet" href="../guide.css?v=20261225e">
+</head>
+<body>
+<div class="noise"></div>
+
+<nav><div class="bar">
+  <a class="logo" href="../../"><span class="mark">TD</span><span>tech<b>daddy</b></span></a>
+  <div class="links">
+    <a href="../../builds.html">builds</a>
+    <a href="../../services.html">services</a>
+    <a href="../" aria-current="page">guides</a>
+    <a href="../../log.html">log</a>
+    <a href="../../about.html">about</a>
+  </div>
+</div></nav>
+
+<main>
+<header class="page-head"><div class="wrap g-wrap">
+  <p class="crumb"><a href="../">All guides</a><span class="tag on">Step 6 of 9</span></p>
+  <h1>Set up Home Assistant</h1>
+  <p>Home Assistant puts smart lights, plugs and sensors from different brands in one app that runs in your home.</p>
+  <p class="goes">Goes with video 5, “What I actually run”</p>
+</div></header>
+
+<div class="wrap g-wrap guide">
+<section class="start"><div><h2>What you'll end up with</h2><p>One app that controls your smart devices, with a daily backup.</p></div><div><h2>What you need first</h2><ul><li>Steps 1 to 5 finished. Home Assistant gets its own machine beside <b>appserver</b>.</li><li>At least one smart device.</li><li>A server with <b>16 GB</b> of memory. With 8 GB, there isn't room for this and the app server together, so start with <a href="../jellyfin/">Jellyfin</a>.</li></ul></div></section>
+<section class="g-sec"><h2>What to do</h2><ol class="steps"><li id="s1"><h3 data-n="6.1">Get the installer</h3><p>Home Assistant has an installer that does the work in Proxmox for you. On your everyday computer, download the <a href="https://www.home-assistant.io/installation/proxmox/" target="_blank" rel="noopener">Home Assistant Installer</a> and open it.</p></li><li id="s2"><h3 data-n="6.2">Tell it about your server</h3><ol class="do" start="1"><li>Click <b>Let's go</b>, then choose <b>Proxmox server</b>.</li><li>Address: <code>https://PROXMOX-IP:8006</code>. User: <code>root@pam</code>, with your Proxmox password.</li><li>It shows a long fingerprint. In Proxmox, click <b>pve, System, Certificates</b> and check that it matches. If it does, trust it.</li><li>If it asks for a six-digit code, use your authenticator app.</li></ol></li><li id="s3"><h3 data-n="6.3">Install it</h3><p>Keep the suggested settings and click <b>Install</b>. (If your computer has only 2 processor cores, set CPU cores to 2.) If it offers <b>Enable Import</b>, accept. It can take up to 20 minutes.</p><div class="note see"><b>You should see</b><p>A finish page with an address to open.</p></div><p>Write that address on your lab card as <b>HA-IP</b>. Then reserve it in your router, the way you did for the app server.</p></li><li id="s4"><h3 data-n="6.4">Set up your home</h3><ol class="do" start="1"><li>Open that address. The first start can take several minutes.</li><li>Make your account, and set your location.</li><li>Home Assistant lists the devices it finds on your network. Add one you own.</li></ol><div class="note see"><b>You should see</b><p>You can turn that device on and off from the page.</p></div></li><li id="s5"><h3 data-n="6.5">Install updates</h3><p>Click <b>Settings</b>, then the <b>⋮</b> menu at the top right, then <b>Check for updates</b>. Install what appears.</p><div class="note warn"><b>Careful</b><p>A critical security fix came out in December 2026. Make sure yours says version 2026.12.2 or newer before you go on.</p></div></li><li id="s6"><h3 data-n="6.6">Turn on its own backups</h3><ol class="do" start="1"><li>Go to <b>Settings, System, Backups</b> and click <b>Set up backups</b>.</li><li>Download the <b>emergency kit</b> when it offers it, and save it outside Home Assistant. You can't restore without it.</li><li>Keep the daily setting.</li></ol><p>Then add it to Proxmox's nightly backup too. In <b>Datacenter, Backup</b>, edit your job and tick the new machine.</p></li></ol></section>
+<section class="g-sec ok"><h2>You're done when</h2><ul><li>You can turn on a light from your phone at home.</li><li>You have the emergency kit saved somewhere safe.</li><li>It's ticked in the nightly backup.</li></ul></section>
+<a class="next" href="../6/"><span>Next</span><b>Step 7: Get alerts</b><em>Know when something stops working.</em></a>
+<p class="alt"><a href="../5/">Back to the three apps</a></p>
+<section class="g-sec"><h2>If something goes wrong</h2><p class="fine">Tap the line that matches.</p><details class="deep"><summary>The address doesn't open.</summary><div><p>Wait ten minutes, then try again. If it still fails, click the new machine in Proxmox, open <b>Summary</b>, and use the IP address shown there. Try it with <code>:8123</code> at the end, too.</p></div></details><details class="deep"><summary>The installer can't connect to Proxmox.</summary><div><p>Check the address in your browser first. If you use two-factor sign-in, it needs a code from an authenticator app.</p></div></details><details class="deep"><summary>My device isn't found.</summary><div><p>Go to <b>Settings, Devices &amp; services, Add integration</b> and search for its brand. Check that it's on the same network as the server and not on guest Wi-Fi.</p></div></details></section>
+<section class="g-sec"><h2>Extra, if you want it</h2><p class="fine">You can skip all of this.</p><details class="deep"><summary>Three easy automations to try</summary><div><ul><li>Turn on a light at sunset.</li><li>Send a message if a door stays open for ten minutes.</li><li>Turn everything off when the last person leaves.</li></ul><p>Always keep a normal switch that works by hand.</p></div></details></section>
+<section class="g-sec"><details class="deep"><summary>Official instructions these steps come from</summary><div><ul><li><a href="https://www.home-assistant.io/installation/proxmox/" target="_blank" rel="noopener">Home Assistant: install on Proxmox</a></li><li><a href="https://www.home-assistant.io/common-tasks/general/backups/" target="_blank" rel="noopener">Home Assistant: backups</a></li><li><a href="https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/" target="_blank" rel="noopener">Home Assistant: December 2026 security update</a></li></ul><p class="fine">Checked on December 24, 2026. If a screen looks different from what's here, trust the official page.</p></div></details></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> TECHDADDY // VIK QAZI</span>
+  <a href="#">↑ back to top</a>
+</div></footer>
+
+<script src="../../site.js?v=20261225e"></script>
+<script src="../guide.js?v=20261225e"></script>
+</body>
+</html>

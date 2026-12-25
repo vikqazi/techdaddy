@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your app server (home lab step 3) · TechDaddy</title>
+<meta name="description" content="Your apps will all live in one “pretend computer” inside Proxmox. We&#x27;ll call it your app server, and you&#x27;ll make it here.">
+<meta property="og:title" content="Make your app server (home lab step 3)">
+<meta property="og:description" content="Your apps will all live in one “pretend computer” inside Proxmox. We&#x27;ll call it your app server, and you&#x27;ll make it here.">
+<meta name="theme-color" content="#f3eee2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css?v=20261225e">
+<link rel="stylesheet" href="../guide.css?v=20261225e">
+</head>
+<body>
+<div class="noise"></div>
+
+<nav><div class="bar">
+  <a class="logo" href="../../"><span class="mark">TD</span><span>tech<b>daddy</b></span></a>
+  <div class="links">
+    <a href="../../builds.html">builds</a>
+    <a href="../../services.html">services</a>
+    <a href="../" aria-current="page">guides</a>
+    <a href="../../log.html">log</a>
+    <a href="../../about.html">about</a>
+  </div>
+</div></nav>
+
+<main>
+<header class="page-head"><div class="wrap g-wrap">
+  <p class="crumb"><a href="../">All guides</a><span class="tag on">Step 3 of 9</span></p>
+  <h1>Make your app server</h1>
+  <p>Your apps will all live in one “pretend computer” inside Proxmox. We'll call it your app server, and you'll make it here.</p>
+  <p class="goes">Goes with video 4, “Two laptops as servers”</p>
+</div></header>
+
+<div class="wrap g-wrap guide">
+<section class="start"><div><h2>What you'll end up with</h2><p>An app server called <b>appserver</b>, ready to run apps.</p></div><div><h2>What you need first</h2><ul><li>Proxmox from <a href="../4/">Step 2</a>, open in your browser.</li><li>Your lab card.</li><li>About an hour.</li></ul></div></section>
+<section class="g-sec"><h2>What to do</h2><ol class="steps"><li id="s1"><h3 data-n="3.1">Add the Debian installer</h3><p>Your apps will live in one virtual machine, a pretend computer inside Proxmox. We'll call it your <b>app server</b>. It runs Debian, a free version of Linux.</p><ol class="do" start="1"><li>On your everyday computer, download the small <b>netinst</b> file for <b>amd64</b> from <a href="https://www.debian.org/distrib/netinst" target="_blank" rel="noopener">debian.org</a>.</li><li>In Proxmox, open <b>pve</b> on the left and click <b>local (pve)</b>, then <b>ISO Images</b>.</li><li>Click <b>Upload</b> and pick the file.</li></ol></li><li id="s2"><h3 data-n="3.2">Create the app server</h3><p>Click <b>Create VM</b> at the top right. Change only these, and press <b>Next</b> through the rest:</p><table class="gt"><thead><tr><th>Tab</th><th>Set this</th></tr></thead><tbody><tr><td data-l="Tab"><div>General</div></td><td data-l="Set this"><div>Name: <code>appserver</code>. Tick <b>Advanced</b> at the bottom, then tick <b>Start at boot</b>.</div></td></tr><tr><td data-l="Tab"><div>OS</div></td><td data-l="Set this"><div>ISO image: the Debian file</div></td></tr><tr><td data-l="Tab"><div>Disks</div></td><td data-l="Set this"><div>Disk size: <code>32</code> if the computer has a 128 GB drive, <code>64</code> for 256 GB, or <code>200</code> for 500 GB and up. Your movies go here too.</div></td></tr><tr><td data-l="Tab"><div>CPU</div></td><td data-l="Set this"><div>Cores: <code>2</code>. Type: <code>host</code> (at the bottom of the list).</div></td></tr><tr><td data-l="Tab"><div>Memory</div></td><td data-l="Set this"><div><code>4096</code></div></td></tr></tbody></table><p>Click <b>Finish</b>. Then click <b>appserver</b> on the left, <b>Start</b>, and <b>Console</b> to see its screen.</p></li><li id="s3"><h3 data-n="3.3">Install Debian in it</h3><p>In the Console, choose <b>Graphical install</b>. Keep the suggested answer unless it's listed here:</p><table class="gt"><thead><tr><th>It asks for</th><th>What to do</th></tr></thead><tbody><tr><td data-l="It asks for"><div>Hostname</div></td><td data-l="What to do"><div><code>appserver</code></div></td></tr><tr><td data-l="It asks for"><div>Domain name</div></td><td data-l="What to do"><div>Leave it empty.</div></td></tr><tr><td data-l="It asks for"><div>Root password</div></td><td data-l="What to do"><div><b>Leave both boxes empty.</b> This lets your own account make changes.</div></td></tr><tr><td data-l="It asks for"><div>Your name and username</div></td><td data-l="What to do"><div>A short username in small letters, like <code>sam</code>. Add it to your lab card.</div></td></tr><tr><td data-l="It asks for"><div>Your password</div></td><td data-l="What to do"><div>New, and saved in your password manager.</div></td></tr><tr><td data-l="It asks for"><div>Partition disks</div></td><td data-l="What to do"><div><b>Guided, use entire disk.</b> This is the pretend disk, so nothing real is erased. Choose <b>Yes</b> to write the changes.</div></td></tr><tr><td data-l="It asks for"><div>Software selection</div></td><td data-l="What to do"><div>Untick everything except <b>SSH server</b> and <b>standard system utilities</b>.</div></td></tr><tr><td data-l="It asks for"><div>Install GRUB</div></td><td data-l="What to do"><div>Yes, on <code>/dev/sda</code>.</div></td></tr></tbody></table><div class="note see"><b>You should see</b><p>After it restarts, a black screen that says <code>appserver login:</code>.</p></div><p>Now take the installer out. Click <b>appserver</b>, then <b>Hardware</b>, then <b>CD/DVD Drive</b>. Click <b>Edit</b>, choose <b>Do not use any media</b>, and click <b>OK</b>.</p></li><li id="s4"><h3 data-n="3.4">Find its address</h3><ol class="do" start="1"><li>In the Console, sign in with your username and password. <b>Nothing shows while you type the password.</b> That's normal.</li><li>Type <code>ip -br address</code> and press Enter.</li><li>Find the number on the line that starts with <code>ens</code> or <code>enp</code>, such as <code>192.168.1.57</code>. Write it on your lab card as <b>APPS-IP</b>.</li><li>Open your router's settings, as you did in Step 1.</li><li>Find the device called <b>appserver</b> and <b>reserve</b> that address, so it never changes. Some routers call this a static lease or DHCP reservation.</li><li>If your router also lists <b>pve</b>, reserve PROXMOX-IP for it the same way. If it doesn't, that's fine for most homes.</li></ol></li><li id="s5"><h3 data-n="3.5">Connect to it from your everyday computer</h3><p>From now on you'll type commands from your own computer, where you can copy and paste. The command <code>ssh</code> opens a safe connection from one computer to another. Open Terminal. On Windows, click Start, type <b>Terminal</b>, and press Enter. On a Mac, press Command + Space, type <b>Terminal</b>, and press Enter.</p><p>Type this. <b>YOU</b> is your app server username, and <b>APPS-IP</b> is its address. Both are on your lab card.</p><div class="code"><div class="code-hd"><span>On your everyday computer</span><button type="button" class="copy">Copy</button></div><pre><code>ssh YOU@APPS-IP</code></pre></div><ol class="do" start="1"><li>Type <code>yes</code> if it asks about a fingerprint.</li><li>Enter your app server password.</li></ol><div class="note see"><b>You should see</b><p>A line ending in <code>@appserver:~$</code>. Whatever you type now runs on the app server. Type <code>exit</code> when you want to leave.</p></div></li><li id="s6"><h3 data-n="3.6">Add Docker</h3><p>Docker runs each app in its own tidy box. First run this one line and enter your password, so the next part doesn't stop to ask:</p><div class="code"><div class="code-hd"><span>On the app server</span><button type="button" class="copy">Copy</button></div><pre><code>sudo -v</code></pre></div><p>Then paste all of this and press Enter. It takes a few minutes. In Windows Terminal, paste with <b>Ctrl + V</b>. If it warns you about pasting several lines, choose <b>Paste anyway</b>.</p><div class="code"><div class="code-hd"><span>On the app server</span><button type="button" class="copy">Copy</button></div><pre><code>sudo apt update
+sudo apt install -y ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+sudo tee /etc/apt/sources.list.d/docker.sources &lt;&lt;EOF
+Types: deb
+URIs: https://download.docker.com/linux/debian
+Suites: $(. /etc/os-release &amp;&amp; echo &quot;$VERSION_CODENAME&quot;)
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo docker run hello-world</code></pre></div><div class="note see"><b>You should see</b><p>“Hello from Docker!” near the end.</p></div></li></ol></section>
+<section class="g-sec ok"><h2>You're done when</h2><ul><li><code>ssh YOU@APPS-IP</code> gets you to the app server.</li><li>You saw “Hello from Docker!”</li><li>Click <b>pve</b>, then <b>Reboot</b>. After a few minutes, <b>appserver</b> is running again by itself.</li></ul></section>
+<a class="next" href="../4c/"><span>Next</span><b>Step 4: Turn on backups</b><em>Do this before you add anything you care about.</em></a>
+<section class="g-sec"><h2>If something goes wrong</h2><p class="fine">Tap the line that matches.</p><details class="deep"><summary>The app server won't start, and mentions KVM or virtualization.</summary><div><p>In the spare computer's BIOS settings, turn on Intel VT-x, or SVM on AMD. It's usually under CPU or Advanced.</p></div></details><details class="deep"><summary>Debian says “user is not in the sudoers file”.</summary><div><p>You set a root password in the installer. The simplest fix is to install Debian again and leave the root password empty.</p></div></details><details class="deep"><summary>I can't find a way to reserve the address.</summary><div><p>Search the web for your router's model plus “reserve IP address”. If yours can't do it, carry on. If your apps stop opening one day, look up the address again and update your lab card.</p></div></details><details class="deep"><summary>It didn't come back after the reboot.</summary><div><p>Click <b>appserver</b>, then <b>Options</b>, and set <b>Start at boot</b> to Yes.</p></div></details></section>
+<section class="g-sec"><details class="deep"><summary>Official instructions these steps come from</summary><div><ul><li><a href="https://www.debian.org/releases/stable/installmanual" target="_blank" rel="noopener">Debian: installation guide</a></li><li><a href="https://docs.docker.com/engine/install/debian/" target="_blank" rel="noopener">Docker: install on Debian</a></li></ul><p class="fine">Checked on December 24, 2026. If a screen looks different from what's here, trust the official page.</p></div></details></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> TECHDADDY // VIK QAZI</span>
+  <a href="#">↑ back to top</a>
+</div></footer>
+
+<script src="../../site.js?v=20261225e"></script>
+<script src="../guide.js?v=20261225e"></script>
+</body>
+</html>

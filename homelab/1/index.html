@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What is a home lab? (home lab part 1) · TechDaddy</title>
-<meta name="description" content="Pick a first job, check what you already own, and make a simple plan.">
-<meta property="og:title" content="What is a home lab? (home lab part 1)">
-<meta property="og:description" content="Pick a first job, check what you already own, and make a simple plan.">
+<title>Plan your lab (home lab step 1) · TechDaddy</title>
+<meta name="description" content="A home lab is a spare computer at home that does jobs for you, like playing your movies or running your smart home. You need one computer to start. No rack, no special gear.">
+<meta property="og:title" content="Plan your lab (home lab step 1)">
+<meta property="og:description" content="A home lab is a spare computer at home that does jobs for you, like playing your movies or running your smart home. You need one computer to start. No rack, no special gear.">
 <meta name="theme-color" content="#f3eee2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../styles.css?v=20261225b">
-<link rel="stylesheet" href="../guide.css?v=20261225b">
+<link rel="stylesheet" href="../../styles.css?v=20261225e">
+<link rel="stylesheet" href="../guide.css?v=20261225e">
 </head>
 <body>
 <div class="noise"></div>
@@ -29,25 +29,26 @@
 
 <main>
 <header class="page-head"><div class="wrap g-wrap">
-  <div class="eyebrow">// HOME LAB · PART 1 OF 10</div>
-  <h1>What is a home lab?</h1>
-  <p>A home lab is one or more computers at home doing small jobs for you. This guide helps you plan a first one before you spend anything.</p>
+  <p class="crumb"><a href="../">All guides</a><span class="tag on">Step 1 of 9</span></p>
+  <h1>Plan your lab</h1>
+  <p>A home lab is a spare computer at home that does jobs for you, like playing your movies or running your smart home. You need one computer to start. No rack, no special gear.</p>
+  <p class="goes">Goes with video 1, “What is a home lab?”</p>
 </div></header>
 
 <div class="wrap g-wrap guide">
-<section class="g-sec need"><h2>What you need</h2><ul><li>A spare computer. A laptop or small desktop from the last ten years or so is a fine start.</li><li>A free network port on your router, and a cable long enough to reach it.</li><li>A USB stick (8 GB or more) for installing software later.</li><li>An external drive for backups, with room for everything you'd hate to lose.</li></ul></section>
-<details class="toc"><summary>Jump to a step</summary><ol><li><a href="#s1">Pick one job</a></li><li><a href="#s2">Check the computer you have</a></li><li><a href="#s3">Work out what it costs to run</a></li><li><a href="#s4">Choose a spot</a></li><li><a href="#s5">Set one house rule</a></li><li><a href="#s6">Start a notebook</a></li></ol></details>
-<section class="g-sec"><h2>Steps</h2><ol class="steps"><li id="s1"><h3>Pick one job</h3><p>Start with the thing that would make your week easier. One job, not five.</p><table class="gt"><thead><tr><th>You want</th><th>Look at</th><th>Guide</th></tr></thead><tbody><tr><td data-l="You want">Files and photos in one place</td><td data-l="Look at">A NAS (a small box of drives)</td><td data-l="Guide"><a href="../3/">Part 3</a></td></tr><tr><td data-l="You want">Your own movies on any screen</td><td data-l="Look at">Jellyfin</td><td data-l="Guide"><a href="../5/">Part 5</a></td></tr><tr><td data-l="You want">Smart devices in one app</td><td data-l="Look at">Home Assistant</td><td data-l="Guide"><a href="../5/">Part 5</a></td></tr><tr><td data-l="You want">Camera recordings kept at home</td><td data-l="Look at">Frigate</td><td data-l="Guide"><a href="../5/">Part 5</a></td></tr><tr><td data-l="You want">An AI chat that runs at home</td><td data-l="Look at">Ollama and Open WebUI</td><td data-l="Guide"><a href="../8/">Part 8</a></td></tr></tbody></table></li><li id="s2"><h3>Check the computer you have</h3><p>These are sensible starting points, not strict rules. The local AI guide has its own numbers.</p><table class="gt"><thead><tr><th>Part</th><th>Will do</th><th>Comfortable</th></tr></thead><tbody><tr><td data-l="Part">Processor</td><td data-l="Will do">64-bit Intel or AMD</td><td data-l="Comfortable">4 or more cores</td></tr><tr><td data-l="Part">Memory</td><td data-l="Will do">8 GB</td><td data-l="Comfortable">16 GB or more</td></tr><tr><td data-l="Part">Storage</td><td data-l="Will do">128 GB SSD</td><td data-l="Comfortable">500 GB SSD or larger</td></tr><tr><td data-l="Part">Network</td><td data-l="Will do">Wired port or USB adapter</td><td data-l="Comfortable">Built-in wired port</td></tr></tbody></table><p>On Windows, press <b>Ctrl + Shift + Esc</b> and open <b>Performance</b> to see all four.</p></li><li id="s3"><h3>Work out what it costs to run</h3><p>A lab runs all day, so power matters more than speed. A cheap plug-in watt meter gives you the real number.</p><div class="code"><div class="code-hd"><span>The sum</span><button type="button" class="copy">Copy</button></div><pre><code>watts x 24 x 365 / 1000 = kWh a year
-kWh a year x your price per kWh = cost a year
-
-Example: 30 watts at $0.20 per kWh
-30 x 24 x 365 / 1000 = 263 kWh, about $53 a year</code></pre></div></li><li id="s4"><h3>Choose a spot</h3><ul><li>Close enough to the router for a cable. Servers and Wi-Fi don't mix well.</li><li>Open air around it. A closed cabinet traps heat.</li><li>Somewhere you can live with a little fan noise.</li><li>Off the floor, away from water and curious toddlers.</li></ul></li><li id="s5"><h3>Set one house rule</h3><p>The internet and Wi-Fi must keep working when the lab is off. Leave your normal router in charge, and treat the lab as an extra. Everyone at home will thank you.</p></li><li id="s6"><h3>Start a notebook</h3><p>One page is enough. For each machine write its name, its address, what it does, and where its password is kept. Keep the passwords themselves in a password manager, not on the page.</p></li></ol></section>
-<section class="g-sec ok"><h2>How to tell it worked</h2><ul><li>You can finish this sentence: “My lab's first job is ____.”</li><li>You know which computer you'll use, and that nothing on it would be missed.</li><li>You know roughly what it will cost to run each year.</li></ul></section>
-<section class="g-sec"><h2>Common mistakes</h2><ul><li><b>Buying a rack first.</b> Racks are tidy, but they don't do a job. Start with one computer on a shelf.</li><li><b>Starting five projects at once.</b> When something breaks you won't know which one did it.</li><li><b>Using a computer you still need.</b> Setup in Part 4 erases it. Pick a true spare.</li></ul></section>
-<section class="g-sec"><h2>Words you'll see</h2><dl class="terms"><dt>Server</dt><dd>Any computer that does a job for other devices.</dd><dt>NAS</dt><dd>A small box of drives the whole house can reach.</dd><dt>Virtual machine (VM)</dt><dd>A pretend computer running inside a real one, with its own system.</dd><dt>Container</dt><dd>A lighter box that holds one app and what it needs.</dd><dt>IP address</dt><dd>The number that finds a device on your network, like 192.168.1.20.</dd><dt>Port</dt><dd>The door number for one app on that device, like the 8096 in 192.168.1.20:8096.</dd></dl></section><section class="g-sec"><h2>Official docs</h2><ul class="docs"><li><a href="https://pve.proxmox.com/pve-docs/chapter-pve-installation.html" target="_blank" rel="noopener">Proxmox VE: system requirements</a></li><li><a href="https://jellyfin.org/docs/general/administration/hardware-selection/" target="_blank" rel="noopener">Jellyfin: choosing hardware</a></li></ul>
-<p class="fine">Checked against these pages on December 24, 2026. Menus and commands change, so if something here doesn't match your screen, trust the official page.</p></section>
-
-<div class="pn"><a href="../"><em>← Back</em><b>All the guides</b></a><a href="../2/"><em>Next →</em><b>Part 2: The rack, piece by piece</b></a></div>
+<section class="start"><div><h2>What you'll end up with</h2><p>A computer picked out, a short shopping list, and a card with the details you'll need later.</p></div><div><h2>What you need first</h2><ul><li>Nothing. This is the beginning.</li></ul></div></section>
+<section class="g-sec"><h2>What to do</h2><ol class="steps"><li id="s1"><h3 data-n="1.1">Pick your spare computer</h3><p>An old laptop or small office desktop is perfect. Check four things:</p><ul><li>An Intel or AMD processor from about 2012 or later. (Not a Chromebook, a tablet or a recent Mac.)</li><li>At least <b>8 GB of memory</b>. 16 GB is better.</li><li>At least a <b>128 GB</b> drive, ideally an SSD.</li><li>A network port for a cable. If it has none, a USB network adapter costs about $15 to $25.</li></ul><p>On Windows, press <b>Ctrl + Shift + Esc</b> and click <b>Performance</b> to see all of this.</p><div class="note warn"><b>Careful</b><p>Setting it up in Step 2 erases everything on it. Pick one nobody needs.</p></div></li><li id="s2"><h3 data-n="1.2">Get these small things</h3><ul><li>A <b>USB stick</b>, 8 GB or bigger, that you can erase.</li><li>A <b>network cable</b> to reach your router.</li><li>An <b>external USB drive</b> you can erase, for backups. 1 TB is plenty to start. It will stay plugged in.</li><li>Later on, a <b>second external drive</b> for a copy you keep unplugged. You won't need it until Step 5.</li></ul><p>You'll also use your <b>everyday computer</b> to control the lab, so keep it nearby.</p></li><li id="s3"><h3 data-n="1.3">Choose where passwords go</h3><p>You'll make a few new passwords. Use a <b>password manager</b>, an app that remembers them for you. The one built into your phone or browser is fine. Check that you can open it on your everyday computer.</p></li><li id="s4"><h3 data-n="1.4">Pick a spot</h3><p>Put it near your router, with open air around it. It stays on all day, so avoid bedrooms and closed cabinets. After setup it won't need its own screen, keyboard or desk.</p></li><li id="s5"><h3 data-n="1.5">Make your lab card</h3><p>Copy this onto paper or into your notes. You'll fill it in as you go, and the guides will ask you for these.</p><div class="code"><div class="code-hd"><span>Your lab card</span><button type="button" class="copy">Copy</button></div><pre><code>My router&#x27;s address:        ____________  (often 192.168.1.1)
+PROXMOX-IP  (the server):   ____________
+APPS-IP     (app server):   ____________
+HA-IP       (only for Home Assistant): _
+YOU         (app server username): _____
+Tailscale address (Step 8): ____________
+Passwords are saved in:     ____________</code></pre></div><p>An <b>address</b>, or IP address, is the number that finds a device on your home network. To find your router's, look at the sticker on it, or on Windows, click Start, type <b>Terminal</b>, press Enter, type <code>ipconfig</code>, and look for <b>Default Gateway</b>.</p><p>Now type that address into your browser and check that you can <b>sign in to your router</b>. The details are usually on its sticker. Some newer routers use a phone app instead. You'll need this in Steps 3 and 5.</p></li></ol></section>
+<section class="g-sec ok"><h2>You're done when</h2><ul><li>You have a spare computer that can be erased.</li><li>You have a USB stick, a cable and an external drive.</li><li>You have a lab card, and you can sign in to your router.</li></ul></section>
+<a class="next" href="../4/"><span>Next</span><b>Step 2: Install Proxmox</b><em>This is where you start building.</em></a>
+<section class="g-sec"><h2>If something goes wrong</h2><p class="fine">Tap the line that matches.</p><details class="deep"><summary>My computer has only 4 GB of memory.</summary><div><p>Add memory if you can. Look up its exact model to see what fits. With 4 GB you can install Proxmox, but you won't have room for the apps.</p></div></details><details class="deep"><summary>Can I use my everyday computer?</summary><div><p>No, because it gets erased. Look for a used office mini PC instead. They're cheap, small and quiet.</p></div></details><details class="deep"><summary>Can I use a Raspberry Pi?</summary><div><p>Not for this path, because standard Proxmox needs an Intel or AMD processor.</p></div></details></section>
+<section class="g-sec"><h2>Extra, if you want it</h2><p class="fine">You can skip all of this.</p><details class="deep"><summary>What will it cost to run?</summary><div><p>A laptop or mini PC often uses 10 to 35 watts. Multiply the watts by 8.76 and by your price per kWh to get the cost for a year.</p><div class="code"><div class="code-hd"><span>Example</span><button type="button" class="copy">Copy</button></div><pre><code>30 watts x 8.76 x $0.20 = about $53 a year</code></pre></div></div></details><details class="deep"><summary>Words you'll see in these guides</summary><div><dl class="terms"><dt>Server</dt><dd>A computer that does a job for other devices.</dd><dt>Proxmox</dt><dd>Free software that lets one computer act like several.</dd><dt>Virtual machine</dt><dd>One of those pretend computers, running inside the real one.</dd><dt>Docker</dt><dd>A tool that runs apps in tidy boxes, so they're easy to start, stop and move.</dd><dt>NAS</dt><dd>A small box of drives the whole house can use.</dd><dt>Port</dt><dd>The door number for one app, like the 8096 in 192.168.1.20:8096.</dd></dl></div></details></section>
+<section class="g-sec"><details class="deep"><summary>Official instructions these steps come from</summary><div><ul><li><a href="https://pve.proxmox.com/pve-docs/chapter-pve-installation.html" target="_blank" rel="noopener">Proxmox: system requirements</a></li></ul><p class="fine">Checked on December 24, 2026. If a screen looks different from what's here, trust the official page.</p></div></details></section>
 </div>
 </main>
 
@@ -56,7 +57,7 @@ Example: 30 watts at $0.20 per kWh
   <a href="#">↑ back to top</a>
 </div></footer>
 
-<script src="../../site.js?v=20261225b"></script>
-<script src="../guide.js?v=20261225b"></script>
+<script src="../../site.js?v=20261225e"></script>
+<script src="../guide.js?v=20261225e"></script>
 </body>
 </html>

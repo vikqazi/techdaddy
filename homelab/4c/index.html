@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn on backups (home lab step 4) · TechDaddy</title>
+<meta name="description" content="Things break. A backup means you can undo it. This takes about 20 minutes, and then it runs by itself every night.">
+<meta property="og:title" content="Turn on backups (home lab step 4)">
+<meta property="og:description" content="Things break. A backup means you can undo it. This takes about 20 minutes, and then it runs by itself every night.">
+<meta name="theme-color" content="#f3eee2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css?v=20261225e">
+<link rel="stylesheet" href="../guide.css?v=20261225e">
+</head>
+<body>
+<div class="noise"></div>
+
+<nav><div class="bar">
+  <a class="logo" href="../../"><span class="mark">TD</span><span>tech<b>daddy</b></span></a>
+  <div class="links">
+    <a href="../../builds.html">builds</a>
+    <a href="../../services.html">services</a>
+    <a href="../" aria-current="page">guides</a>
+    <a href="../../log.html">log</a>
+    <a href="../../about.html">about</a>
+  </div>
+</div></nav>
+
+<main>
+<header class="page-head"><div class="wrap g-wrap">
+  <p class="crumb"><a href="../">All guides</a><span class="tag on">Step 4 of 9</span></p>
+  <h1>Turn on backups</h1>
+  <p>Things break. A backup means you can undo it. This takes about 20 minutes, and then it runs by itself every night.</p>
+  <p class="goes">Goes with video 4, “Two laptops as servers”</p>
+</div></header>
+
+<div class="wrap g-wrap guide">
+<section class="start"><div><h2>What you'll end up with</h2><p>A copy of your whole app server, made every night, that you know works.</p></div><div><h2>What you need first</h2><ul><li>Your app server from <a href="../4b/">Step 3</a>.</li><li>The external USB drive from <a href="../1/">Step 1</a>, with nothing on it you want to keep.</li></ul></div></section>
+<section class="g-sec"><h2>What to do</h2><ol class="steps"><li id="s1"><h3 data-n="4.1">Get the external drive ready</h3><ol class="do" start="1"><li>Plug the external drive into the spare computer.</li><li>In Proxmox, click <b>pve</b>, then <b>Disks</b>. Find the drive by its size, and note its name, like <code>/dev/sdb</code>.</li><li>Make sure it's the right one. Unplug it and press <b>Reload</b>. That line should disappear.</li><li>Plug it back in, press <b>Reload</b>, and select that line.</li><li>Click <b>Wipe Disk</b>.</li><li>Click <b>Directory</b> under Disks, then <b>Create: Directory</b>.</li><li>Pick the drive, type <code>backups</code> as the name, and click <b>Create</b>.</li></ol><div class="note warn"><b>Careful</b><p>Wipe Disk erases the drive. Never use it on a line that stayed in the list when you unplugged yours.</p></div><p>Leave this drive plugged in from now on, so the backup can run every night.</p></li><li id="s2"><h3 data-n="4.2">Back up every night</h3><ol class="do" start="1"><li>Click <b>Datacenter</b> at the top left, then <b>Backup</b>, then <b>Add</b>.</li><li>Storage: <b>backups</b>. Schedule: <code>21:00</code>, or any time you like.</li><li>Tick <b>appserver</b> in the list.</li><li>Open the <b>Retention</b> tab. Set <b>Keep Daily</b> to 3 and <b>Keep Weekly</b> to 2.</li><li>Click <b>Create</b>. Then select the new line and click <b>Run now</b>.</li></ol><div class="note see"><b>You should see</b><p>In the list at the bottom, the backup job finishes with <b>OK</b>.</p></div><div class="note"><b>Good to know</b><p>Each backup holds the whole app server, movies included, and this keeps up to five. If your movies and photos add up to 150 GB, plan for a 1 TB drive.</p></div></li><li id="s3"><h3 data-n="4.3">Prove it works</h3><ol class="do" start="1"><li>Click <b>backups (pve)</b> on the left, then <b>Backups</b>.</li><li>Select the backup and click <b>Restore</b>. Leave the new number (VM ID) it suggests, and don't tick <b>Start</b>.</li><li>When it finishes, a second machine appears on the left. Your backup works.</li><li>Click that <b>copy</b>, check its number, then choose <b>More, Remove</b>.</li></ol><div class="note warn"><b>Careful</b><p>Remove only the copy, which has the newer number. Don't remove <b>appserver</b>.</p></div></li></ol></section>
+<section class="g-sec ok"><h2>You're done when</h2><ul><li>The backup you just ran says OK.</li><li>You restored a copy and removed it.</li><li>You check again tomorrow, and last night's backup says OK too.</li></ul></section>
+<a class="next" href="../security/"><span>Next</span><b>Step 5: Lock it down</b><em>Do this before you add apps or open it from outside.</em></a>
+<section class="g-sec"><h2>If something goes wrong</h2><p class="fine">Tap the line that matches.</p><details class="deep"><summary>The external drive isn't in the list when I create the directory.</summary><div><p>It still has something on it. If it's nothing you need, go back to <b>Disks</b> and wipe it first. If it holds backups, don't. Use <a href="../restore/">Restore a backup</a> instead.</p></div></details><details class="deep"><summary>The backup failed.</summary><div><p>Double-click the failed line to read why. The usual causes are a full drive or an unplugged one.</p></div></details></section>
+<section class="g-sec"><h2>Extra, if you want it</h2><p class="fine">You can skip all of this.</p><details class="deep"><summary>Back up to a NAS instead of a USB drive</summary><div><p>In <b>Datacenter, Storage, Add</b>, choose <b>SMB/CIFS</b>. Enter the NAS address, a login made just for this, and the shared folder. Set Content to <b>Backup</b>. Then pick it as the storage in the backup job.</p></div></details></section>
+<section class="g-sec"><details class="deep"><summary>Official instructions these steps come from</summary><div><ul><li><a href="https://pve.proxmox.com/wiki/Backup_and_Restore" target="_blank" rel="noopener">Proxmox: backup and restore</a></li></ul><p class="fine">Checked on December 24, 2026. If a screen looks different from what's here, trust the official page.</p></div></details></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> TECHDADDY // VIK QAZI</span>
+  <a href="#">↑ back to top</a>
+</div></footer>
+
+<script src="../../site.js?v=20261225e"></script>
+<script src="../guide.js?v=20261225e"></script>
+</body>
+</html>

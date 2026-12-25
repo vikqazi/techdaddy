@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up Frigate (home lab step 6) · TechDaddy</title>
+<meta name="description" content="Frigate records your security cameras on your own drives, and can tell a person from a passing car.">
+<meta property="og:title" content="Set up Frigate (home lab step 6)">
+<meta property="og:description" content="Frigate records your security cameras on your own drives, and can tell a person from a passing car.">
+<meta name="theme-color" content="#f3eee2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css?v=20261225e">
+<link rel="stylesheet" href="../guide.css?v=20261225e">
+</head>
+<body>
+<div class="noise"></div>
+
+<nav><div class="bar">
+  <a class="logo" href="../../"><span class="mark">TD</span><span>tech<b>daddy</b></span></a>
+  <div class="links">
+    <a href="../../builds.html">builds</a>
+    <a href="../../services.html">services</a>
+    <a href="../" aria-current="page">guides</a>
+    <a href="../../log.html">log</a>
+    <a href="../../about.html">about</a>
+  </div>
+</div></nav>
+
+<main>
+<header class="page-head"><div class="wrap g-wrap">
+  <p class="crumb"><a href="../">All guides</a><span class="tag on">Step 6 of 9</span></p>
+  <h1>Set up Frigate</h1>
+  <p>Frigate records your security cameras on your own drives, and can tell a person from a passing car.</p>
+  <p class="goes">Goes with video 5, “What I actually run”</p>
+</div></header>
+
+<div class="wrap g-wrap guide">
+<section class="start"><div><h2>What you'll end up with</h2><p>A live view of your camera, with recordings kept at home.</p></div><div><h2>What you need first</h2><ul><li>Your app server from <a href="../4b/">Step 3</a>, with a disk of 200 GB or more. Recordings are stored there, and they go into your nightly backup too.</li><li>A wired camera that supports <b>RTSP</b>, a common way to share video. Check its specs.</li><li>A processor with <b>AVX2</b>. Search for your processor's name plus “AVX2”. Many older budget chips don't have it.</li></ul></div></section>
+<section class="g-sec"><h2>What to do</h2><ol class="steps"><li id="s1"><h3 data-n="6.1">Find your camera&#x27;s video address</h3><p>Search the web for your camera's model plus “RTSP URL”. It looks something like this:</p><div class="code"><div class="code-hd"><span>Example</span><button type="button" class="copy">Copy</button></div><pre><code>rtsp://CAMERA-USER:CAMERA-PASSWORD@CAMERA-IP:554/stream1</code></pre></div><p>Test it with the free VLC app. Choose <b>Media, Open Network Stream</b> and paste it in. Don't go on until you see the picture.</p></li><li id="s2"><h3 data-n="6.2">Start Frigate</h3><p>On your <b>everyday computer</b>, open Terminal and sign in to your app server:</p><div class="code"><div class="code-hd"><span>On your everyday computer</span><button type="button" class="copy">Copy</button></div><pre><code>ssh YOU@APPS-IP</code></pre></div><p>Paste all of this and press Enter:</p><div class="code"><div class="code-hd"><span>On the app server</span><button type="button" class="copy">Copy</button></div><pre><code>mkdir -p ~/apps/frigate/config ~/apps/frigate/storage
+cd ~/apps/frigate
+cat &gt; compose.yaml &lt;&lt;&#x27;EOF&#x27;
+services:
+  frigate:
+    image: ghcr.io/blakeblackshear/frigate:stable
+    container_name: frigate
+    restart: unless-stopped
+    stop_grace_period: 30s
+    shm_size: &quot;512mb&quot;
+    ports:
+      - &quot;8971:8971&quot;
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ./config:/config
+      - ./storage:/media/frigate
+      - type: tmpfs
+        target: /tmp/cache
+        tmpfs:
+          size: 1000000000
+EOF
+sudo docker compose up -d</code></pre></div></li><li id="s3"><h3 data-n="6.3">Get your first password</h3><p>Wait a minute, then run this and look for the admin password in the text:</p><div class="code"><div class="code-hd"><span>On the app server</span><button type="button" class="copy">Copy</button></div><pre><code>sudo docker logs frigate</code></pre></div><p>Open this address, accept the browser's warning, and sign in as <code>admin</code>:</p><div class="code"><div class="code-hd"><span>Browser address</span><button type="button" class="copy">Copy</button></div><pre><code>https://APPS-IP:8971</code></pre></div></li><li id="s4"><h3 data-n="6.4">Add your camera</h3><ol class="do" start="1"><li>Go to <b>Settings, Global configuration, Camera management</b>, and click <b>Add Camera</b>.</li><li>Choose <b>Manual selection</b>, then <b>Other</b>. Paste the video address you tested in VLC, and follow the wizard.</li></ol><div class="note see"><b>You should see</b><p>A live picture from your camera.</p></div></li><li id="s5"><h3 data-n="6.5">Turn on recording</h3><p>Still under <b>Settings, Global configuration</b>:</p><ol class="do" start="1"><li>Open <b>Object detection</b> and turn it on. Frigate needs this to spot people.</li><li>Open <b>Recording</b> and turn on <b>Enable recording</b>.</li><li>Under <b>Motion retention</b>, set <b>Retention days</b> to 3.</li><li>Save, then restart Frigate with the command below.</li></ol><div class="code"><div class="code-hd"><span>On the app server</span><button type="button" class="copy">Copy</button></div><pre><code>sudo docker restart frigate</code></pre></div><div class="note see"><b>You should see</b><p>Walk past the camera. A minute later, there's a clip of you.</p></div></li><li id="s6"><h3 data-n="6.6">Keep the camera private</h3><ul><li>Change the camera's default password.</li><li>In your router, block the camera from the internet. It will still talk to Frigate.</li><li>Point it at your own property. Rules on filming neighbors and recording sound vary, so check yours.</li></ul></li></ol></section>
+<section class="g-sec ok"><h2>You're done when</h2><ul><li>You can see the live picture.</li><li>You can play back a clip from an hour ago.</li><li>The camera's default password is gone.</li></ul></section>
+<a class="next" href="../6/"><span>Next</span><b>Step 7: Get alerts</b><em>Know when something stops working.</em></a>
+<p class="alt"><a href="../5/">Back to the three apps</a></p>
+<section class="g-sec"><h2>If something goes wrong</h2><p class="fine">Tap the line that matches.</p><details class="deep"><summary>Frigate keeps restarting.</summary><div><p>Run <code>sudo docker logs frigate --tail 30</code>. “Illegal instruction” usually means the processor lacks AVX2. “Bus error” means you should raise <code>shm_size</code> to <code>1gb</code>.</p></div></details><details class="deep"><summary>The camera shows a gray box.</summary><div><p>Test its address in VLC again. A wrong password or a wrong stream name is the usual cause.</p></div></details><details class="deep"><summary>The disk filled up.</summary><div><p>Give the recordings more room. The section below shows how much you need.</p></div></details></section>
+<section class="g-sec"><h2>Extra, if you want it</h2><p class="fine">You can skip all of this.</p><details class="deep"><summary>How much space do recordings need?</summary><div><div class="code"><div class="code-hd"><span>The sum</span><button type="button" class="copy">Copy</button></div><pre><code>camera&#x27;s Mbps x 10.8 = GB per day, recording all day
+
+4 Mbps x 10.8 = about 43 GB a day for one camera</code></pre></div><p>Recording only when something moves uses far less. For all-day recording, keep the files on a NAS or a big separate drive.</p></div></details><details class="deep"><summary>I have more than two cameras</summary><div><p>Use a recent Intel computer, whose graphics chip can do the detecting. Frigate no longer recommends buying a Google Coral stick for new setups.</p></div></details></section>
+<section class="g-sec"><details class="deep"><summary>Official instructions these steps come from</summary><div><ul><li><a href="https://docs.frigate.video/guides/getting_started/" target="_blank" rel="noopener">Frigate: getting started</a></li><li><a href="https://docs.frigate.video/frigate/hardware/" target="_blank" rel="noopener">Frigate: recommended hardware</a></li></ul><p class="fine">Checked on December 24, 2026. If a screen looks different from what's here, trust the official page.</p></div></details></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> TECHDADDY // VIK QAZI</span>
+  <a href="#">↑ back to top</a>
+</div></footer>
+
+<script src="../../site.js?v=20261225e"></script>
+<script src="../guide.js?v=20261225e"></script>
+</body>
+</html>

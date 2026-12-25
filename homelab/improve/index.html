@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make it better (home lab) · TechDaddy</title>
+<meta name="description" content="Your lab works, it&#x27;s backed up and it&#x27;s locked down. Here are upgrades to pick from. They aren&#x27;t in order. Choose one that solves a problem you have.">
+<meta property="og:title" content="Make it better (home lab)">
+<meta property="og:description" content="Your lab works, it&#x27;s backed up and it&#x27;s locked down. Here are upgrades to pick from. They aren&#x27;t in order. Choose one that solves a problem you have.">
+<meta name="theme-color" content="#f3eee2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css?v=20261225e">
+<link rel="stylesheet" href="../guide.css?v=20261225e">
+</head>
+<body>
+<div class="noise"></div>
+
+<nav><div class="bar">
+  <a class="logo" href="../../"><span class="mark">TD</span><span>tech<b>daddy</b></span></a>
+  <div class="links">
+    <a href="../../builds.html">builds</a>
+    <a href="../../services.html">services</a>
+    <a href="../" aria-current="page">guides</a>
+    <a href="../../log.html">log</a>
+    <a href="../../about.html">about</a>
+  </div>
+</div></nav>
+
+<main>
+<header class="page-head"><div class="wrap g-wrap">
+  <p class="crumb"><a href="../">All guides</a><span class="tag">Later projects</span></p>
+  <h1>Make it better</h1>
+  <p>Your lab works, it's backed up and it's locked down. Here are upgrades to pick from. They aren't in order. Choose one that solves a problem you have.</p>
+</div></header>
+
+<div class="wrap g-wrap guide">
+<section class="g-sec"><h2>Pick a project</h2><details class="deep big"><summary>Back up your phone&#x27;s photos at home</summary><div><p>Immich is a free app that saves your phone's photos to your own server. Your app server needs <b>8 GB of memory</b> and room for all your photos, so this suits a server with 16 GB and a big drive.</p><div class="code"><div class="code-hd"><span>On the app server</span><button type="button" class="copy">Copy</button></div><pre><code>mkdir -p ~/apps/immich &amp;&amp; cd ~/apps/immich
+wget -O docker-compose.yml https://github.com/immich-app/immich/releases/latest/download/docker-compose.yml
+wget -O .env https://github.com/immich-app/immich/releases/latest/download/example.env
+nano .env</code></pre></div><ol class="do" start="1"><li>Change <code>DB_PASSWORD</code> to letters and numbers only. Press <b>Ctrl + O</b>, Enter, then <b>Ctrl + X</b> to save and leave.</li><li>Run <code>sudo docker compose up -d</code>.</li><li>Open <code>http://APPS-IP:2283</code> and make your account.</li><li>Install the Immich app on your phone and enter the same address.</li></ol><div class="note warn"><b>Careful</b><p>Don't delete photos from your phone until your nightly backup covers them and you've tested a restore.</p></div></div></details><details class="deep big"><summary>Block ads for the whole house</summary><div><p>Pi-hole blocks known ad addresses for every device at home.</p><div class="code"><div class="code-hd"><span>On the app server</span><button type="button" class="copy">Copy</button></div><pre><code>mkdir -p ~/apps/pihole &amp;&amp; cd ~/apps/pihole
+cat &gt; compose.yaml &lt;&lt;&#x27;EOF&#x27;
+services:
+  pihole:
+    image: pihole/pihole:latest
+    container_name: pihole
+    restart: unless-stopped
+    ports:
+      - &quot;53:53/tcp&quot;
+      - &quot;53:53/udp&quot;
+      - &quot;8081:80/tcp&quot;
+    environment:
+      TZ: America/New_York
+      FTLCONF_webserver_api_password: &#x27;CHOOSE-A-PASSWORD&#x27;
+      FTLCONF_dns_listeningMode: ALL
+    volumes:
+      - ./etc-pihole:/etc/pihole
+EOF
+nano compose.yaml</code></pre></div><ol class="do" start="1"><li>Change the password (keep the quote marks) and time zone, then press <b>Ctrl + O</b>, Enter, <b>Ctrl + X</b>.</li><li>Run <code>sudo docker compose up -d</code>, and open <code>http://APPS-IP:8081/admin</code>.</li><li>On <b>one</b> computer, set the DNS server to APPS-IP, and use it for a few days.</li><li>Happy with it? Change the DNS setting in your router, so the whole house uses it.</li></ol><div class="note warn"><b>Careful</b><p>If this server stops, websites stop loading for everyone who uses it. To undo it, set your router's DNS back to automatic.</p></div></div></details><details class="deep big"><summary>Get easier addresses for your apps</summary><div><p>With Tailscale from <a href="../7/">Step 8</a>, you can give an app a proper secure address that works only on your own devices.</p><div class="code"><div class="code-hd"><span>On the app server</span><button type="button" class="copy">Copy</button></div><pre><code>sudo tailscale serve --bg 8096
+sudo tailscale serve status</code></pre></div><p>It shows an address that ends in <code>.ts.net</code>. The first time, it may ask you to turn on HTTPS. To undo it, run <code>sudo tailscale serve reset</code>.</p></div></details><details class="deep big"><summary>Keep better backups</summary><div><p>Proxmox Backup Server is a free companion to Proxmox. It stores only what changed, so you can keep many more versions, and it checks that they still work.</p><ol class="do" start="1"><li>Install it on a <b>separate</b> computer from its own ISO, the same way as Proxmox.</li><li>Open it at port <code>8007</code>, and make a datastore on its drive.</li><li>In Proxmox, go to <b>Datacenter, Storage, Add, Proxmox Backup Server</b>, and enter its details. Copy the fingerprint from its dashboard.</li><li>Change your nightly backup job to use it.</li><li>On the backup server, schedule <b>prune</b>, <b>garbage collection</b> and <b>verify</b> jobs.</li></ol></div></details><details class="deep big"><summary>Put gadgets in their own zone</summary><div><p>A managed router and switch can split your network into zones called VLANs, so a hacked light bulb can't reach your files.</p><table class="gt"><thead><tr><th>Zone</th><th>What goes in it</th><th>What it can reach</th></tr></thead><tbody><tr><td data-l="Zone"><div>Main</div></td><td data-l="What goes in it"><div>Computers and phones</div></td><td data-l="What it can reach"><div>Everything</div></td></tr><tr><td data-l="Zone"><div>Gadgets</div></td><td data-l="What goes in it"><div>TVs, plugs, speakers</div></td><td data-l="What it can reach"><div>The internet only</div></td></tr><tr><td data-l="Zone"><div>Cameras</div></td><td data-l="What goes in it"><div>Cameras</div></td><td data-l="What it can reach"><div>Your recorder only</div></td></tr><tr><td data-l="Zone"><div>Guests</div></td><td data-l="What goes in it"><div>Visitors</div></td><td data-l="What it can reach"><div>The internet only</div></td></tr></tbody></table><div class="note warn"><b>Careful</b><p>It's easy to lock yourself out. Save your router and switch settings to a file first, and move one device at a time.</p></div></div></details><details class="deep big"><summary>Practice losing everything</summary><div><p>Once a year, pretend your server is gone. Turn it off. On a spare computer, install Proxmox, then follow <a href="../restore/">Restore a backup</a> to bring <b>appserver</b> back.</p><p>Write down everything you had to look up. If you can do this, you're ready for the real thing.</p></div></details></section>
+<a class="next" href="../"><span>Done</span><b>All the guides</b><em>Back to the full list.</em></a>
+<section class="g-sec"><details class="deep"><summary>Official instructions these steps come from</summary><div><ul><li><a href="https://docs.immich.app/install/docker-compose/" target="_blank" rel="noopener">Immich: install</a></li><li><a href="https://docs.immich.app/administration/backup-and-restore/" target="_blank" rel="noopener">Immich: backup and restore</a></li><li><a href="https://docs.pi-hole.net/docker/" target="_blank" rel="noopener">Pi-hole: Docker</a></li><li><a href="https://tailscale.com/docs/reference/tailscale-cli/serve" target="_blank" rel="noopener">Tailscale: Serve</a></li><li><a href="https://pbs.proxmox.com/docs/installation.html" target="_blank" rel="noopener">Proxmox Backup Server: installation</a></li></ul><p class="fine">Checked on December 24, 2026. If a screen looks different from what's here, trust the official page.</p></div></details></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> TECHDADDY // VIK QAZI</span>
+  <a href="#">↑ back to top</a>
+</div></footer>
+
+<script src="../../site.js?v=20261225e"></script>
+<script src="../guide.js?v=20261225e"></script>
+</body>
+</html>

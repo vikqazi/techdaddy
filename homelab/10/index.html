@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Start yours for free (home lab part 10) · TechDaddy</title>
-<meta name="description" content="One spare computer, free software, one job and a backup. The short path from start to finish.">
-<meta property="og:title" content="Start yours for free (home lab part 10)">
-<meta property="og:description" content="One spare computer, free software, one job and a backup. The short path from start to finish.">
+<title>Check everything (home lab step 9) · TechDaddy</title>
+<meta name="description" content="Your last step. Make sure that it all works, and then keep it that way in 15 minutes a month.">
+<meta property="og:title" content="Check everything (home lab step 9)">
+<meta property="og:description" content="Your last step. Make sure that it all works, and then keep it that way in 15 minutes a month.">
 <meta name="theme-color" content="#f3eee2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../styles.css?v=20261225b">
-<link rel="stylesheet" href="../guide.css?v=20261225b">
+<link rel="stylesheet" href="../../styles.css?v=20261225e">
+<link rel="stylesheet" href="../guide.css?v=20261225e">
 </head>
 <body>
 <div class="noise"></div>
@@ -29,21 +29,18 @@
 
 <main>
 <header class="page-head"><div class="wrap g-wrap">
-  <div class="eyebrow">// HOME LAB · PART 10 OF 10</div>
-  <h1>Start yours for free</h1>
-  <p>No rack and no shopping list. This is the short path that ties the series together: one computer you already own, one job, and a backup from day one.</p>
+  <p class="crumb"><a href="../">All guides</a><span class="tag on">Step 9 of 9</span></p>
+  <h1>Check everything</h1>
+  <p>Your last step. Make sure that it all works, and then keep it that way in 15 minutes a month.</p>
+  <p class="goes">Goes with video 10, “Start yours for free”</p>
 </div></header>
 
 <div class="wrap g-wrap guide">
-<section class="g-sec need"><h2>What you need</h2><ul><li>A spare computer, 64-bit, with 8 GB of memory or more.</li><li>A USB stick you can erase, 8 GB or larger.</li><li>An external drive with room for the old computer's files.</li><li>A network cable to your router.</li></ul></section>
-<details class="toc"><summary>Jump to a step</summary><ol><li><a href="#s1">Rescue what&#x27;s on it</a></li><li><a href="#s2">Install Proxmox</a></li><li><a href="#s3">Set it up safely</a></li><li><a href="#s4">Run one thing</a></li><li><a href="#s5">Back it up the same day</a></li><li><a href="#s6">Grow it slowly</a></li></ol></details>
-<section class="g-sec"><h2>Steps</h2><ol class="steps"><li id="s1"><h3>Rescue what&#x27;s on it</h3><div class="note warn"><b>Careful</b><p>Installing Proxmox erases the computer. Finish this step before you touch the next one.</p></div><p>Copy these to the external drive:</p><ul><li>Photos, documents, downloads and the desktop</li><li>Browser bookmarks and saved passwords</li><li>Phone backups, game saves and email stored on the computer</li><li>License keys for software you paid for</li><li>Anything in another person's account on the same computer</li></ul><p>Also move any authenticator app or sign-in that lives only on this computer. Then plug the drive into a <b>different</b> computer and open a few files from each folder. Only go on when they open.</p></li><li id="s2"><h3>Install Proxmox</h3><p>Follow steps 2 to 7 in <a href="../4/">Part 4</a>. You'll finish with a server you control from a browser on another computer.</p><div class="note"><b>Good to know</b><p>Not ready to erase anything? Install Docker or Jellyfin on the computer you already use, try it for a week, and come back.</p></div></li><li id="s3"><h3>Set it up safely</h3><ul><li>Long, unique password and two-factor sign-in.</li><li>Updates turned on and installed.</li><li>Nothing opened to the internet.</li></ul><p>The <a href="../security/">security checklist</a> covers the rest.</p></li><li id="s4"><h3>Run one thing</h3><p>Make the small app server from steps 8 and 9 of <a href="../4/">Part 4</a>, then pick <b>one</b>:</p><table class="gt"><thead><tr><th>If you want</th><th>Start with</th></tr></thead><tbody><tr><td data-l="If you want">Movies</td><td data-l="Start with"><a href="../5/">Jellyfin</a></td></tr><tr><td data-l="If you want">Smart home</td><td data-l="Start with"><a href="../5/">Home Assistant</a></td></tr><tr><td data-l="If you want">Alerts when things break</td><td data-l="Start with"><a href="../6/">Uptime Kuma</a></td></tr><tr><td data-l="If you want">A private AI chat</td><td data-l="Start with"><a href="../8/">Ollama and Open WebUI</a></td></tr></tbody></table><p>Use it for a week or two. If nobody misses it when it's off, try a different one.</p></li><li id="s5"><h3>Back it up the same day</h3><ul><li><b>No NAS yet?</b> Plug in an external drive, set it up under your server's <b>Disks, Directory</b>, and allow <b>Backup</b> content on it. Setting it up erases the drive, so don't use the one holding your rescued files.</li><li>Create a nightly job under <b>Datacenter, Backup</b>.</li><li>Run it now, and restore a copy to prove it works.</li><li>Keep a second copy of anything irreplaceable away from home. <a href="../3/">Part 3 explains the 3-2-1 plan</a>.</li></ul></li><li id="s6"><h3>Grow it slowly</h3><table class="gt"><thead><tr><th>When</th><th>Do this</th></tr></thead><tbody><tr><td data-l="When">Week 1</td><td data-l="Do this">One app, one backup, one restore test</td></tr><tr><td data-l="When">Month 1</td><td data-l="Do this"><a href="../6/">Add alerts</a> and <a href="../7/">private remote access</a></td></tr><tr><td data-l="When">Month 2</td><td data-l="Do this">Add a second app</td></tr><tr><td data-l="When">When space runs low</td><td data-l="Do this"><a href="../3/">Get a NAS</a></td></tr><tr><td data-l="When">When cables annoy you</td><td data-l="Do this"><a href="../2/">Get a rack</a></td></tr></tbody></table><p>Buy things to solve a problem you already have, not one you might have.</p></li></ol></section>
-<section class="g-sec ok"><h2>How to tell it worked</h2><ul><li>Your old files open on another computer.</li><li>One app works from your phone.</li><li>Last night's backup is there, and you've restored from one.</li></ul></section>
-<section class="g-sec"><h2>Common mistakes</h2><ul><li><b>Skipping the copy test.</b> Finding out that a copy failed after the erase is too late.</li><li><b>Spending first.</b> Learn what you need on free gear.</li><li><b>Leaving the backup for later.</b> Later usually comes just after something breaks.</li></ul></section>
-<section class="g-sec"><h2>Official docs</h2><ul class="docs"><li><a href="https://www.proxmox.com/en/proxmox-ve/get-started" target="_blank" rel="noopener">Proxmox VE: get started</a></li><li><a href="https://pve.proxmox.com/wiki/Backup_and_Restore" target="_blank" rel="noopener">Proxmox VE: backup and restore</a></li></ul>
-<p class="fine">Checked against these pages on December 24, 2026. Menus and commands change, so if something here doesn't match your screen, trust the official page.</p></section>
-
-<div class="pn"><a href="../9/"><em>← Back</em><b>Part 9: Mistakes I already made</b></a><a href="../security/"><em>Next →</em><b>Security checklist</b></a></div>
+<div class="skip"><p><b>Starting from zero?</b> This is the end of the path. Begin with <a href="../1/">Step 1</a>. The software is free. You need a spare computer, a USB stick, a network cable and two external drives.</p></div>
+<section class="g-sec"><h2>Is each of these true?</h2><div class="g-list"><a class="g-row" href="../1/"><i>1</i><span><b>Your lab card is filled in</b><span>Every address and username is on it.</span></span><em>→</em></a><a class="g-row" href="../4/"><i>2</i><span><b>Proxmox opens in your browser</b><span>From your everyday computer, at PROXMOX-IP.</span></span><em>→</em></a><a class="g-row" href="../4b/"><i>3</i><span><b>The app server starts by itself</b><span>Reboot pve, wait a few minutes, and it&#x27;s running.</span></span><em>→</em></a><a class="g-row" href="../4c/"><i>4</i><span><b>Last night&#x27;s backup says OK</b><span>And you&#x27;ve restored one once.</span></span><em>→</em></a><a class="g-row" href="../security/"><i>5</i><span><b>Proxmox asks for a six-digit code</b><span>And your router has a new password.</span></span><em>→</em></a><a class="g-row" href="../5/"><i>6</i><span><b>Your app opens on your phone at home</b><span>It also works after a reboot.</span></span><em>→</em></a><a class="g-row" href="../6/"><i>7</i><span><b>Your phone buzzes when an app stops</b><span>You&#x27;ve tested it.</span></span><em>→</em></a><a class="g-row" href="../7/"><i>8</i><span><b>Your app opens away from home</b><span>With Tailscale on, and not with it off.</span></span><em>→</em></a></div></section><section class="g-sec"><p>Is one of them not true? Tap it to go back to that step.</p></section>
+<section class="g-sec"><h2>Once a month</h2><p>Set a reminder. It takes about 15 minutes, and it keeps your lab safe and working.</p><ol class="do" start="1"><li>Check that last night's backup says OK.</li><li>Take a snapshot: click <b>appserver, Snapshots, Take Snapshot</b>. If an update breaks something, choose it there and click <b>Rollback</b>. That also undoes anything you added since.</li><li>Update the app server and your apps with the commands below. Then open each app and check it. Home Assistant updates from its own <b>Settings</b> page.</li><li>In Proxmox, click <b>pve, Updates</b>, then <b>Refresh</b> and <b>Upgrade</b>. Reboot when it's done.</li><li>Update your router, and your NAS if you have one.</li><li>Copy your new photos and documents to the unplugged drive.</li><li>After a few good days, delete the snapshot.</li></ol><p>On your <b>everyday computer</b>, open Terminal and sign in to your app server:</p><div class="code"><div class="code-hd"><span>On your everyday computer</span><button type="button" class="copy">Copy</button></div><pre><code>ssh YOU@APPS-IP</code></pre></div><div class="code"><div class="code-hd"><span>On the app server: update Debian and Docker</span><button type="button" class="copy">Copy</button></div><pre><code>sudo apt update &amp;&amp; sudo apt upgrade -y</code></pre></div><div class="code"><div class="code-hd"><span>On the app server: update every app</span><button type="button" class="copy">Copy</button></div><pre><code>for app in ~/apps/*/; do (cd &quot;$app&quot; &amp;&amp; sudo docker compose pull &amp;&amp; sudo docker compose up -d); done</code></pre></div></section>
+<a class="next" href="../"><span>Done</span><b>You&#x27;re finished</b><em>See the optional extras, for when you want more.</em></a>
+<p class="alt"><a href="../9/">Something not working? Fix common problems</a></p>
 </div>
 </main>
 
@@ -52,7 +49,7 @@
   <a href="#">↑ back to top</a>
 </div></footer>
 
-<script src="../../site.js?v=20261225b"></script>
-<script src="../guide.js?v=20261225b"></script>
+<script src="../../site.js?v=20261225e"></script>
+<script src="../guide.js?v=20261225e"></script>
 </body>
 </html>

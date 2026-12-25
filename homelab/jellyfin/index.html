@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up Jellyfin (home lab step 6) · TechDaddy</title>
+<meta name="description" content="Jellyfin plays movies and shows you own, on your phone, tablet, TV or computer.">
+<meta property="og:title" content="Set up Jellyfin (home lab step 6)">
+<meta property="og:description" content="Jellyfin plays movies and shows you own, on your phone, tablet, TV or computer.">
+<meta name="theme-color" content="#f3eee2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css?v=20261225e">
+<link rel="stylesheet" href="../guide.css?v=20261225e">
+</head>
+<body>
+<div class="noise"></div>
+
+<nav><div class="bar">
+  <a class="logo" href="../../"><span class="mark">TD</span><span>tech<b>daddy</b></span></a>
+  <div class="links">
+    <a href="../../builds.html">builds</a>
+    <a href="../../services.html">services</a>
+    <a href="../" aria-current="page">guides</a>
+    <a href="../../log.html">log</a>
+    <a href="../../about.html">about</a>
+  </div>
+</div></nav>
+
+<main>
+<header class="page-head"><div class="wrap g-wrap">
+  <p class="crumb"><a href="../">All guides</a><span class="tag on">Step 6 of 9</span></p>
+  <h1>Set up Jellyfin</h1>
+  <p>Jellyfin plays movies and shows you own, on your phone, tablet, TV or computer.</p>
+  <p class="goes">Goes with video 5, “What I actually run”</p>
+</div></header>
+
+<div class="wrap g-wrap guide">
+<section class="start"><div><h2>What you'll end up with</h2><p>A private streaming app at home, with your first movie in it.</p></div><div><h2>What you need first</h2><ul><li>Your app server from <a href="../4b/">Step 3</a>.</li><li>One movie file that's yours, to test with.</li></ul></div></section>
+<section class="g-sec"><h2>What to do</h2><ol class="steps"><li id="s1"><h3 data-n="6.1">Sign in to your app server</h3><p>On your <b>everyday computer</b>, open Terminal and sign in to your app server:</p><div class="code"><div class="code-hd"><span>On your everyday computer</span><button type="button" class="copy">Copy</button></div><pre><code>ssh YOU@APPS-IP</code></pre></div></li><li id="s2"><h3 data-n="6.2">Start Jellyfin</h3><p>Paste all of this and press Enter. Enter your password if it asks.</p><div class="code"><div class="code-hd"><span>On the app server</span><button type="button" class="copy">Copy</button></div><pre><code>mkdir -p ~/apps/jellyfin/config ~/apps/jellyfin/cache ~/apps/jellyfin/media
+cd ~/apps/jellyfin
+cat &gt; compose.yaml &lt;&lt;&#x27;EOF&#x27;
+services:
+  jellyfin:
+    image: jellyfin/jellyfin
+    container_name: jellyfin
+    user: &quot;1000:1000&quot;
+    ports:
+      - 8096:8096/tcp
+      - 7359:7359/udp
+    volumes:
+      - ./config:/config
+      - ./cache:/cache
+      - ./media:/media
+    restart: unless-stopped
+EOF
+sudo docker compose up -d</code></pre></div><div class="note see"><b>You should see</b><p>A line that says the jellyfin container was <b>Started</b>.</p></div></li><li id="s3"><h3 data-n="6.3">Copy a movie to it</h3><ol class="do" start="1"><li>Rename the movie like this, so Jellyfin can find its poster: <code>Movie Name (2020).mp4</code>.</li><li>Open a <b>second</b> Terminal window on your everyday computer.</li><li>Type <code>scp</code> and a space. Don't press Enter yet.</li><li>Drag the movie file into the window. Its location appears.</li><li>Type a space, then add this ending with your own details, and press Enter:</li></ol><div class="code"><div class="code-hd"><span>The ending</span><button type="button" class="copy">Copy</button></div><pre><code>YOU@APPS-IP:apps/jellyfin/media/</code></pre></div><p>The whole line looks like this. Enter your app server password when it asks.</p><div class="code"><div class="code-hd"><span>Example, don&#x27;t copy this one</span><button type="button" class="copy">Copy</button></div><pre><code>scp &quot;C:\Movies\Movie Name (2020).mp4&quot; sam@192.168.1.57:apps/jellyfin/media/</code></pre></div><div class="note see"><b>You should see</b><p>A counter that reaches 100%.</p></div></li><li id="s4"><h3 data-n="6.4">Set it up in your browser</h3><p>On your everyday computer, open:</p><div class="code"><div class="code-hd"><span>Browser address</span><button type="button" class="copy">Copy</button></div><pre><code>http://APPS-IP:8096</code></pre></div><ol class="do" start="1"><li>Choose your language, and make a username and password.</li><li>Click <b>Add Media Library</b>. Choose <b>Movies</b>, click the <b>+</b> next to Folders, pick <code>/media</code>, and click <b>OK</b>.</li><li>Click <b>Next</b> until it's finished, then sign in.</li></ol><div class="note see"><b>You should see</b><p>Your movie, with its poster. Press play.</p></div></li><li id="s5"><h3 data-n="6.5">Add it to your TV and phone</h3><p>Install the free Jellyfin app, and enter the same address when it asks for a server.</p></li></ol></section>
+<section class="g-sec ok"><h2>You're done when</h2><ul><li>Your movie plays on your phone at home.</li><li>It still works after you restart <b>appserver</b> in Proxmox.</li></ul></section>
+<a class="next" href="../6/"><span>Next</span><b>Step 7: Get alerts</b><em>Know when something stops working.</em></a>
+<p class="alt"><a href="../5/">Back to the three apps</a></p>
+<section class="g-sec"><h2>If something goes wrong</h2><p class="fine">Tap the line that matches.</p><details class="deep"><summary>The page won't open.</summary><div><p>On the app server, run <code>sudo docker ps</code>. If jellyfin isn't in the list, run <code>sudo docker logs jellyfin --tail 30</code> and read the last lines.</p></div></details><details class="deep"><summary>The library is empty.</summary><div><p>Run <code>ls ~/apps/jellyfin/media</code> on the app server. If your movie is there, open Jellyfin's <b>Dashboard</b> and click <b>Scan All Libraries</b>.</p></div></details><details class="deep"><summary>The logs say “permission denied”.</summary><div><p>Run <code>sudo chown -R 1000:1000 ~/apps/jellyfin</code>, then <code>sudo docker restart jellyfin</code>.</p></div></details><details class="deep"><summary>The movie stutters.</summary><div><p>In the Jellyfin app, set the quality to the highest choice while you're at home. This stops the server from converting the video, which is slow on older computers.</p></div></details></section>
+<section class="g-sec"><h2>Extra, if you want it</h2><p class="fine">You can skip all of this.</p><details class="deep"><summary>Use movies that are on a NAS</summary><div><p>Make a NAS login that can only read the movie folder. On the app server, make a private file for that login:</p><div class="code"><div class="code-hd"><span>On the app server</span><button type="button" class="copy">Copy</button></div><pre><code>sudo apt install -y cifs-utils
+sudo mkdir -p /mnt/media
+sudo touch /root/.nas-media &amp;&amp; sudo chmod 600 /root/.nas-media
+sudo nano /root/.nas-media</code></pre></div><p>Type these two lines with your own details. Press <b>Ctrl + O</b>, Enter, then <b>Ctrl + X</b> to save and leave.</p><div class="code"><div class="code-hd"><span>What goes in the file</span><button type="button" class="copy">Copy</button></div><pre><code>username=NAS-LOGIN
+password=NAS-PASSWORD</code></pre></div><p>Then connect the folder, with your NAS address and folder name:</p><div class="code"><div class="code-hd"><span>On the app server</span><button type="button" class="copy">Copy</button></div><pre><code>echo &#x27;//NAS-IP/Movies /mnt/media cifs credentials=/root/.nas-media,ro,_netdev,nofail,x-systemd.before=docker.service 0 0&#x27; | sudo tee -a /etc/fstab
+sudo systemctl daemon-reload
+sudo mount /mnt/media
+ls /mnt/media</code></pre></div><p>When you see your movies listed, run <code>nano ~/apps/jellyfin/compose.yaml</code>, change <code>./media:/media</code> to <code>/mnt/media:/media:ro</code>, save it, and run <code>cd ~/apps/jellyfin &amp;&amp; sudo docker compose up -d</code>.</p></div></details><details class="deep"><summary>Make conversion faster</summary><div><p>If your server has Intel graphics, Jellyfin can use it. Inside Proxmox this takes extra work, so try the quality setting first. Jellyfin's <a href="https://jellyfin.org/docs/general/post-install/transcoding/hardware-acceleration/intel/" target="_blank" rel="noopener">Intel guide</a> has the steps.</p></div></details></section>
+<section class="g-sec"><details class="deep"><summary>Official instructions these steps come from</summary><div><ul><li><a href="https://jellyfin.org/docs/general/installation/container/" target="_blank" rel="noopener">Jellyfin: container install</a></li><li><a href="https://jellyfin.org/docs/general/server/media/movies/" target="_blank" rel="noopener">Jellyfin: naming movies</a></li></ul><p class="fine">Checked on December 24, 2026. If a screen looks different from what's here, trust the official page.</p></div></details></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> TECHDADDY // VIK QAZI</span>
+  <a href="#">↑ back to top</a>
+</div></footer>
+
+<script src="../../site.js?v=20261225e"></script>
+<script src="../guide.js?v=20261225e"></script>
+</body>
+</html>

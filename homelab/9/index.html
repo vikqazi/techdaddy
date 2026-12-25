@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mistakes I already made (home lab part 9) · TechDaddy</title>
-<meta name="description" content="Find a bad cable, cool down a hot machine, and update without breaking things.">
-<meta property="og:title" content="Mistakes I already made (home lab part 9)">
-<meta property="og:description" content="Find a bad cable, cool down a hot machine, and update without breaking things.">
+<title>Fix common problems (home lab) · TechDaddy</title>
+<meta name="description" content="Something slow, hot or broken? Find your problem below. You don&#x27;t need to read this page in order.">
+<meta property="og:title" content="Fix common problems (home lab)">
+<meta property="og:description" content="Something slow, hot or broken? Find your problem below. You don&#x27;t need to read this page in order.">
 <meta name="theme-color" content="#f3eee2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../styles.css?v=20261225b">
-<link rel="stylesheet" href="../guide.css?v=20261225b">
+<link rel="stylesheet" href="../../styles.css?v=20261225e">
+<link rel="stylesheet" href="../guide.css?v=20261225e">
 </head>
 <body>
 <div class="noise"></div>
@@ -29,45 +29,20 @@
 
 <main>
 <header class="page-head"><div class="wrap g-wrap">
-  <div class="eyebrow">// HOME LAB · PART 9 OF 10</div>
-  <h1>Mistakes I already made</h1>
-  <p>Most home lab problems have boring causes. Here's how to find and fix the three from the video, plus an order to check things in when you're stuck.</p>
+  <p class="crumb"><a href="../">All guides</a><span class="tag">When you need it</span></p>
+  <h1>Fix common problems</h1>
+  <p>Something slow, hot or broken? Find your problem below. You don't need to read this page in order.</p>
+  <p class="goes">Goes with video 9, “Mistakes I already made”</p>
 </div></header>
 
 <div class="wrap g-wrap guide">
-<section class="g-sec need"><h2>What you need</h2><ul><li>A spare network cable you know is good.</li><li>A way to open a command line on the machine that's misbehaving.</li><li>A recent backup before you change anything.</li></ul></section>
-<details class="toc"><summary>Jump to a step</summary><ol><li><a href="#s1">Slow files? Check the link speed</a></li><li><a href="#s2">Swap one thing at a time</a></li><li><a href="#s3">Measure the network by itself</a></li><li><a href="#s4">Too hot? Measure first</a></li><li><a href="#s5">Cap the power</a></li><li><a href="#s6">Update without surprises</a></li><li><a href="#s7">Stuck? Check in this order</a></li></ol></details>
-<section class="g-sec"><h2>Steps</h2><ol class="steps"><li id="s1"><h3>Slow files? Check the link speed</h3><p>One damaged wire in a cable can quietly drop a gigabit link to 100 megabits, ten times slower. Everything still works, so it's easy to miss.</p><div class="code"><div class="code-hd"><span>Linux (the first line lists port names)</span><button type="button" class="copy">Copy</button></div><pre><code>ip -br link
-sudo apt install ethtool
-sudo ethtool YOUR-PORT-NAME | grep Speed</code></pre></div><p>On Windows, open <b>Settings, Network & internet, Ethernet</b> and look for the link speed.</p><table class="gt"><thead><tr><th>Link</th><th>Best real-world copy speed</th></tr></thead><tbody><tr><td data-l="Link">100 Mb/s</td><td data-l="Best real-world copy speed">About 11 MB a second</td></tr><tr><td data-l="Link">1,000 Mb/s (gigabit)</td><td data-l="Best real-world copy speed">About 110 MB a second</td></tr><tr><td data-l="Link">2,500 Mb/s</td><td data-l="Best real-world copy speed">About 280 MB a second</td></tr></tbody></table></li><li id="s2"><h3>Swap one thing at a time</h3><p>If the speed is too low, change the cable first. Then try another switch port, then another device. The one that fixes it is your culprit. Cut the plug off a bad cable so it can't sneak back into the drawer.</p></li><li id="s3"><h3>Measure the network by itself</h3><p>This tells you whether the network or the drive is slow. Install iperf3 on both machines.</p><div class="code"><div class="code-hd"><span>Test both directions</span><button type="button" class="copy">Copy</button></div><pre><code># on the server
-sudo apt install iperf3
-iperf3 -s
-
-# on the other machine
-iperf3 -c SERVER-IP
-iperf3 -c SERVER-IP -R</code></pre></div><p>A healthy gigabit link shows roughly 940 Mbits/sec. If that's fine and copies are still slow, look at the drives.</p></li><li id="s4"><h3>Too hot? Measure first</h3><div class="code"><div class="code-hd"><span>See the temperatures</span><button type="button" class="copy">Copy</button></div><pre><code>sudo apt install lm-sensors
-sensors
-
-# Nvidia graphics cards
-nvidia-smi</code></pre></div><ul><li>Clean the vents and fans. Stand a laptop up so air can get underneath.</li><li>Give it space. A cabinet door left open can make a real difference.</li><li>Look for something stuck using 100% of the processor, with <code>top</code>.</li></ul></li><li id="s5"><h3>Cap the power</h3><p>Long AI jobs keep a graphics card flat out. A lower limit usually costs a little speed and takes away a lot of heat. Check the allowed range first, then choose a number inside it.</p><div class="code"><div class="code-hd"><span>Nvidia cards (100 means 100 watts)</span><button type="button" class="copy">Copy</button></div><pre><code>nvidia-smi -q -d POWER
-sudo nvidia-smi -pl 100</code></pre></div><p>Many laptop cards don't allow this. If yours refuses, look for a quiet or balanced mode in the BIOS or the maker's settings. On many cards the limit goes back to normal after a restart, so set it again at startup:</p><div class="code"><div class="code-hd"><span>/etc/systemd/system/gpu-power.service</span><button type="button" class="copy">Copy</button></div><pre><code>[Unit]
-Description=Limit graphics card power
-
-[Service]
-Type=oneshot
-ExecStart=/usr/bin/nvidia-smi -pl 100
-
-[Install]
-WantedBy=multi-user.target</code></pre></div><div class="code"><div class="code-hd"><span>Turn it on</span><button type="button" class="copy">Copy</button></div><pre><code>sudo systemctl daemon-reload
-sudo systemctl enable --now gpu-power.service</code></pre></div></li><li id="s6"><h3>Update without surprises</h3><ul><li><b>Read</b> the release notes. Look for “breaking changes”.</li><li><b>Save a way back.</b> Take a Proxmox snapshot or a fresh backup.</li><li><b>Update one thing</b>, not everything.</li><li><b>Test what you use.</b> Keep a short list for each app. For a chat: does it answer, does search work, does voice work?</li><li><b>Delete the snapshot</b> after a few good days. Old ones fill the disk.</li></ul><div class="code"><div class="code-hd"><span>Update one Docker app, from its folder</span><button type="button" class="copy">Copy</button></div><pre><code>sudo docker compose pull
-sudo docker compose up -d
-sudo docker compose logs --tail 50</code></pre></div><div class="note"><b>Good to know</b><p>Write a version number in <code>compose.yaml</code> instead of <code>latest</code>. Then updates happen when you choose, and going back is usually a matter of changing the number. If the app changed its database, you'll need the backup too.</p></div></li><li id="s7"><h3>Stuck? Check in this order</h3><ol class="plain"><li>What changed last? Undo it.</li><li>Is it plugged in, with a link light?</li><li>Can you ping it?</li><li>Is the disk full? <code>df -h</code></li><li>Is it out of memory? <code>free -h</code></li><li>What do the logs say? <code>sudo docker logs APP --tail 50</code> or <code>journalctl -p err -b</code></li><li>Does a restart fix it? If so, write down what happened anyway.</li></ol></li></ol></section>
-<section class="g-sec ok"><h2>How to tell it worked</h2><ul><li>Every wired device reports the speed you expect.</li><li>The machine holds a steady temperature through a long job.</li><li>Your last update has a note saying what you tested.</li></ul></section>
-<section class="g-sec"><h2>Common mistakes</h2><ul><li><b>Changing five things at once.</b> You may fix it, but you won't know how.</li><li><b>Updating right before bed, or a trip.</b> Do it when you have an hour to put things right.</li><li><b>Not writing it down.</b> The same problem comes back in six months, and you'll have forgotten the answer.</li></ul></section>
-<section class="g-sec"><h2>Official docs</h2><ul class="docs"><li><a href="https://www.intel.com/content/www/us/en/support/articles/000058908.html" target="_blank" rel="noopener">Intel: gigabit port running at 100 Mbps</a></li><li><a href="https://docs.nvidia.com/deploy/nvidia-smi/index.html" target="_blank" rel="noopener">Nvidia: nvidia-smi manual</a></li><li><a href="https://pve.proxmox.com/wiki/Backup_and_Restore" target="_blank" rel="noopener">Proxmox VE: backup and restore</a></li></ul>
-<p class="fine">Checked against these pages on December 24, 2026. Menus and commands change, so if something here doesn't match your screen, trust the official page.</p></section>
-
-<div class="pn"><a href="../8/"><em>← Back</em><b>Part 8: The AI that runs at home</b></a><a href="../10/"><em>Next →</em><b>Part 10: Start yours for free</b></a></div>
+<section class="g-sec"><h2>What's wrong?</h2><details class="deep big"><summary>An app or page won&#x27;t open</summary><div><ol class="do" start="1"><li>Can you open Proxmox? If you can't, check the server's power and network cable.</li><li>In Proxmox, is <b>appserver</b> running? If not, click it and press <b>Start</b>.</li><li>Connect with <code>ssh YOU@APPS-IP</code> and see what's running:</li></ol><div class="code"><div class="code-hd"><span>On the app server</span><button type="button" class="copy">Copy</button></div><pre><code>sudo docker ps -a</code></pre></div><ol class="do" start="4"><li>If your app says <b>Exited</b> or <b>Restarting</b>, read its last messages. Change <code>jellyfin</code> to your app's name:</li></ol><div class="code"><div class="code-hd"><span>On the app server</span><button type="button" class="copy">Copy</button></div><pre><code>sudo docker logs jellyfin --tail 30</code></pre></div><p>The last few lines usually name the problem. Search the web for that exact line.</p><ol class="do" start="5"><li>Check that the disk isn't full. If <b>Use%</b> is at 95% or more, free some space.</li></ol><div class="code"><div class="code-hd"><span>On the app server</span><button type="button" class="copy">Copy</button></div><pre><code>df -h /</code></pre></div></div></details><details class="deep big"><summary>Copying files is slow</summary><div><p>A damaged cable can quietly make a connection ten times slower. This was the first mistake in the video.</p><ol class="do" start="1"><li>Check the speed. In Proxmox, click <b>pve, Shell</b>, and run the command below.</li><li><b>1000Mb/s</b> or more is good. <b>100Mb/s</b> means there's a problem.</li><li>Swap the cable for a new one marked Cat 6, and check again.</li><li>Still 100? Try a different port on the router or switch.</li></ol><div class="code"><div class="code-hd"><span>In the Proxmox Shell</span><button type="button" class="copy">Copy</button></div><pre><code>apt install -y ethtool
+for i in $(ls /sys/class/net | grep -E &#x27;^(en|eth|nic)&#x27;); do echo $i; ethtool $i | grep Speed; done</code></pre></div><p>On Windows, look in <b>Settings, Network &amp; internet, Ethernet</b> for the link speed.</p></div></details><details class="deep big"><summary>The computer is hot or loud</summary><div><ol class="do" start="1"><li>Turn it off, unplug it, and clean the vents and fans.</li><li>Give it space. Stand a laptop up, or open it, so air gets underneath.</li><li>Check the temperature. Under about 80°C is fine for a processor.</li></ol><div class="code"><div class="code-hd"><span>In the Proxmox Shell</span><button type="button" class="copy">Copy</button></div><pre><code>apt install -y lm-sensors
+sensors</code></pre></div><ol class="do" start="4"><li>If it's hot while doing nothing, something is keeping it busy. Click <b>pve, Summary</b> and look at the CPU use, then at each machine's.</li></ol><div class="note warn"><b>Careful</b><p>If a laptop's battery is swollen, stop using it. Don't press on it. Take it to a battery recycler.</p></div></div></details><details class="deep big"><summary>Something broke after an update</summary><div><p>If you took a snapshot first, going back is easy. In Proxmox, click <b>appserver</b>, then <b>Snapshots</b>, choose it, and click <b>Rollback</b>.</p><p>If you didn't, <a href="../restore/">restore last night's backup</a>.</p><div class="note warn"><b>Careful</b><p>Both take you back in time. Anything you added since then is gone, so copy off new files first if you can.</p></div><p><b>Next time, do these four things:</b></p><ol class="do" start="1"><li>Take a snapshot: <b>appserver, Snapshots, Take Snapshot</b>.</li><li>Update one app.</li><li>Open it and test the parts you use.</li><li>Delete the snapshot after a few good days.</li></ol></div></details><details class="deep big"><summary>I can&#x27;t get in</summary><div><ul><li><b>Proxmox:</b> check that the realm is <b>Linux PAM</b> and that you typed <code>https</code> and <code>:8006</code>.</li><li><b>App server:</b> use <b>Console</b> in Proxmox. It works even when SSH doesn't.</li><li><b>Two-factor codes:</b> check that your phone sets its time automatically. If the phone is lost, use a recovery key.</li></ul></div></details></section>
+<a class="next" href="../"><span>Done</span><b>All the guides</b><em>Back to the full list.</em></a>
+<section class="g-sec"><h2>Extra, if you want it</h2><p class="fine">You can skip all of this.</p><details class="deep"><summary>Cap a graphics card's power, like in the video</summary><div><p>Long AI jobs can keep a card very hot. A lower limit costs a little speed and removes a lot of heat. This works on many Nvidia cards, though not on most laptops. Check the allowed range first, then choose a number inside it.</p><div class="code"><div class="code-hd"><span>Linux (100 means 100 watts)</span><button type="button" class="copy">Copy</button></div><pre><code>nvidia-smi -q -d POWER
+sudo nvidia-smi -pl 100</code></pre></div><p>On many cards the limit goes back to normal after a restart.</p></div></details><details class="deep"><summary>Ask for help and get an answer</summary><div><ul><li>Say what you tried to do, and what happened instead.</li><li>Paste the exact error as text.</li><li>Say what you've already tried.</li><li>Remove passwords and your public IP address first.</li></ul></div></details></section>
+<section class="g-sec"><details class="deep"><summary>Official instructions these steps come from</summary><div><ul><li><a href="https://www.intel.com/content/www/us/en/support/articles/000058908.html" target="_blank" rel="noopener">Intel: gigabit port running at 100 Mbps</a></li><li><a href="https://docs.nvidia.com/deploy/nvidia-smi/index.html" target="_blank" rel="noopener">Nvidia: nvidia-smi manual</a></li></ul><p class="fine">Checked on December 24, 2026. If a screen looks different from what's here, trust the official page.</p></div></details></section>
 </div>
 </main>
 
@@ -76,7 +51,7 @@ sudo docker compose logs --tail 50</code></pre></div><div class="note"><b>Good t
   <a href="#">↑ back to top</a>
 </div></footer>
 
-<script src="../../site.js?v=20261225b"></script>
-<script src="../guide.js?v=20261225b"></script>
+<script src="../../site.js?v=20261225e"></script>
+<script src="../guide.js?v=20261225e"></script>
 </body>
 </html>

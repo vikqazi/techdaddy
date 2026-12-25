@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free home lab setup guides · TechDaddy</title>
-<meta name="description" content="Ten free, plain-English home lab guides: NAS and backups, Proxmox, Jellyfin, Home Assistant, alerts, remote access, local AI and security. No sign-up.">
+<meta name="description" content="Free, plain-English home lab guides in order: plan it, install Proxmox, turn on backups, lock it down, run your first app, get alerts and use it away from home. No sign-up.">
 <meta property="og:title" content="Free home lab setup guides">
-<meta property="og:description" content="Ten free, plain-English home lab guides: NAS and backups, Proxmox, Jellyfin, Home Assistant, alerts, remote access, local AI and security. No sign-up.">
+<meta property="og:description" content="Free, plain-English home lab guides in order: plan it, install Proxmox, turn on backups, lock it down, run your first app, get alerts and use it away from home. No sign-up.">
 <meta name="theme-color" content="#f3eee2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=20261225b">
-<link rel="stylesheet" href="guide.css?v=20261225b">
+<link rel="stylesheet" href="../styles.css?v=20261225e">
+<link rel="stylesheet" href="guide.css?v=20261225e">
 </head>
 <body>
 <div class="noise"></div>
@@ -29,21 +29,17 @@
 
 <main>
 <header class="page-head"><div class="wrap g-wrap">
-  <div class="eyebrow">// GUIDES</div>
-  <h1>Home lab setup guides.</h1>
-  <p>Ten free guides, one for each video in the home lab series, plus a security checklist. No sign-up, no email, no message needed.</p>
-  <div class="cta g-cta"><a class="btn primary" href="10/">New to this? Start with part 10 <span>→</span></a><a class="btn ghost" href="security/">Security checklist</a></div>
+  <p class="crumb"><span>Free. No sign-up, no message needed.</span></p>
+  <h1>Build your own home lab</h1>
+  <p>Turn a spare computer into your own home server. Start at Step 1 and go down the list.</p>
+  <div class="cta g-cta"><a class="btn primary" href="1/">Start with Step 1 <span>→</span></a></div>
 </div></header>
 
 <section class="g-hub"><div class="wrap g-wrap">
-  <div class="g-list"><a class="g-row" href="1/"><i>1</i><span><b>What is a home lab?</b><span>Pick a first job, check what you already own, and make a simple plan.</span></span><em>→</em></a><a class="g-row" href="2/"><i>2</i><span><b>The rack, piece by piece</b><span>Switch, patch panel, battery and a tidy way to put them together.</span></span><em>→</em></a><a class="g-row" href="3/"><i>3</i><span><b>The box that holds my files</b><span>Set up a NAS, then back it up properly, because spare drives aren&#x27;t a backup.</span></span><em>→</em></a><a class="g-row" href="4/"><i>4</i><span><b>Two laptops as servers</b><span>The full Proxmox guide: install it, update it, make your first virtual machine, back it up, and link two machines.</span></span><em>→</em></a><a class="g-row" href="5/"><i>5</i><span><b>What I actually run</b><span>Jellyfin for movies, Home Assistant for smart devices, Frigate for cameras. Pick one first.</span></span><em>→</em></a><a class="g-row" href="6/"><i>6</i><span><b>The lab that watches itself</b><span>Get a message when something stops, when a strange device joins, and when the watcher itself goes quiet.</span></span><em>→</em></a><a class="g-row" href="7/"><i>7</i><span><b>Reaching it from outside</b><span>Use your lab from anywhere without opening a single door to the internet.</span></span><em>→</em></a><a class="g-row" href="8/"><i>8</i><span><b>The AI that runs at home</b><span>Your own AI chat on your own computer, with a model that fits your memory.</span></span><em>→</em></a><a class="g-row" href="9/"><i>9</i><span><b>Mistakes I already made</b><span>Find a bad cable, cool down a hot machine, and update without breaking things.</span></span><em>→</em></a><a class="g-row" href="10/"><i>10</i><span><b>Start yours for free</b><span>One spare computer, free software, one job and a backup. The short path from start to finish.</span></span><em>→</em></a>
-  <a class="g-row sec" href="security/"><i>✓</i><span><b>Home lab security checklist</b><span>Router, passwords, Proxmox, Docker, smart devices and a monthly routine, on one page.</span></span><em>→</em></a></div>
-  <h2 class="how">How to use these</h2>
-  <ul class="howl">
-    <li><b>They're general on purpose.</b> Swap in your own names and addresses wherever you see CAPITALS.</li>
-    <li><b>Red boxes matter.</b> They mark steps that can erase files or let strangers in.</li>
-    <li><b>Try it on spare gear.</b> Back up first, and never practice on a computer you need tomorrow.</li>
-  </ul>
+  <h2 class="how">The 9 steps, in order</h2><div class="g-list"><a class="g-row main" href="1/"><i>1</i><span><b>Plan your lab</b><span>Pick a spare computer, get a few small things, and check that you can sign in to your router.</span></span><small>Video 1</small></a><a class="g-row main" href="4/"><i>2</i><span><b>Install Proxmox</b><span>Save your old files, then turn the spare computer into a server.</span></span><small>Video 4</small></a><a class="g-row main" href="4b/"><i>3</i><span><b>Make your app server</b><span>The machine inside it where your apps live.</span></span><small>Video 4</small></a><a class="g-row main" href="4c/"><i>4</i><span><b>Turn on backups</b><span>A copy every night, tested once, before you add anything.</span></span><small>Video 4</small></a><a class="g-row main" href="security/"><i>5</i><span><b>Lock it down</b><span>Your router, your accounts and Proxmox, before you add apps or remote access.</span></span></a><a class="g-row main" href="5/"><i>6</i><span><b>Run your first app</b><span>Movies, smart home or cameras. Pick one.</span></span><small>Video 5</small></a><a class="g-row main" href="6/"><i>7</i><span><b>Get alerts</b><span>Your phone buzzes when something stops working.</span></span><small>Video 6</small></a><a class="g-row main" href="7/"><i>8</i><span><b>Use it away from home</b><span>Open your apps from anywhere, privately.</span></span><small>Video 7</small></a><a class="g-row main" href="10/"><i>9</i><span><b>Check everything</b><span>Make sure that it all works, then keep it that way.</span></span><small>Video 10</small></a></div>
+  <h2 class="how">Optional extras</h2><p class="sub">You don't need any of these to have a working lab.</p><div class="g-list"><a class="g-row x" href="3/"><span><b>Set up a NAS</b><span>Shared storage for the whole house.</span></span><small>Video 3</small></a><a class="g-row x" href="2/"><span><b>Build the rack</b><span>A switch and a battery, when you have three or more things to connect.</span></span><small>Video 2</small></a><a class="g-row x" href="8/"><span><b>Run your own AI</b><span>A private AI chat. Works on its own, with no lab needed.</span></span><small>Video 8</small></a><a class="g-row x" href="improve/"><span><b>Make it better</b><span>Phone photos, ad blocking, better backups and more.</span></span></a><a class="g-row x" href="two-servers/"><span><b>Link two servers</b><span>For later. Jobs restart on the second if the first one dies.</span></span><small>Video 4</small></a></div>
+  <h2 class="how">If something goes wrong</h2><div class="g-list"><a class="g-row x" href="9/"><span><b>Fix common problems</b><span>Slow, hot, broken or locked out.</span></span><small>Video 9</small></a><a class="g-row x" href="restore/"><span><b>Restore a backup</b><span>Bring your app server back.</span></span></a></div>
+  <h2 class="how">Came from a video?</h2><details class="deep vids"><summary>Find the guide for your video</summary><div><ul><li><a href="1/">Video 1: What is a home lab?</a></li><li><a href="2/">Video 2: The rack, piece by piece</a></li><li><a href="3/">Video 3: The box that holds my files</a></li><li><a href="4/">Video 4: Two laptops as servers</a></li><li><a href="5/">Video 5: What I actually run</a></li><li><a href="6/">Video 6: The lab that watches itself</a></li><li><a href="7/">Video 7: Reaching it from outside</a></li><li><a href="8/">Video 8: The AI that runs at home</a></li><li><a href="9/">Video 9: Mistakes I already made</a></li><li><a href="10/">Video 10: Start yours for free</a></li></ul></div></details>
 </div></section>
 </main>
 
@@ -52,7 +48,7 @@
   <a href="#">↑ back to top</a>
 </div></footer>
 
-<script src="../site.js?v=20261225b"></script>
-<script src="guide.js?v=20261225b"></script>
+<script src="../site.js?v=20261225e"></script>
+<script src="guide.js?v=20261225e"></script>
 </body>
 </html>
